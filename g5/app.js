@@ -232,22 +232,23 @@ function dialogOpen(title,html){$('dialogTitle').textContent=title;$('dialogBody
   const map=$('ecoMap'),chips=$('ecoChips'),det=$('ecoDetail');
   let flow=null,sel=null,step=-1,timer=null,part=null;
   const tile=c=>'<button type="button" class="etile" data-c="'+c+'" aria-label="'+APPS[c].name+' ('+c+')"><span class="lg">'+appMark(c)+'</span><b>'+APPS[c].name+'</b><small>'+c+'</small><i class="bd"></i></button>';
-  const card=(di,extra)=>{const d=domains[di];return '<article class="dcard d'+di+'" data-d="'+di+'" style="--ac:'+DOMS[di].c+'"><header><span class="no">0'+(di+1)+'</span><div><b>'+d.name+'</b><small>'+DOMS[di].en+' · '+d.apps.length+' app</small></div></header><p class="dtag">'+DOMS[di].tag+'</p><div class="tiles n'+d.apps.length+'">'+d.apps.map(tile).join('')+'</div>'+(extra||'')+'</article>'};
-  const axis=k=>'<button type="button" class="axis" data-ax="'+k+'"><i>'+AX[k][1]+'</i><span>'+AX[k][2]+'</span></button>';
+  const xs=di=>Object.entries(AX).filter(([k,v])=>v[0].includes(di)).map(([k,v])=>{const o=v[0].find(x=>x!==di);return '<button type="button" class="xchip" data-ax="'+k+'" style="--oc:'+DOMS[o].c+'"><i></i><span><b>'+v[1]+' '+domains[o].short+'</b>'+v[2]+'</span></button>'}).join('');
+  const card=(di)=>{const d=domains[di];return '<article class="dcard d'+di+'" data-d="'+di+'" style="--ac:'+DOMS[di].c+'"><header><span class="no">0'+(di+1)+'</span><div><b>'+d.name+'</b><small>'+DOMS[di].en+' · '+d.apps.length+' app</small></div></header><p class="dtag">'+DOMS[di].tag+'</p><div class="tiles n'+d.apps.length+'">'+d.apps.map(tile).join('')+'</div><div class="xs">'+xs(di)+'</div></article>'};
   const fin='<div class="fin-links">'+FIN.map(([di,t,s])=>'<div class="fl" data-hot="'+di+'" style="--ac:'+DOMS[di].c+'"><i></i><span><b>'+t+'</b><small>'+s+'</small></span></div>').join('')+'</div>';
-  map.innerHTML=card(0)+axis('cs')+card(1)+axis('cp')+card(2,fin)+axis('sk')+card(3)+axis('pk')+card(4);
+  const d2=domains[2];const finCard='<article class="dcard d2" data-d="2" style="--ac:'+DOMS[2].c+'"><div class="fw"><div><header><span class="no">03</span><div><b>'+d2.name+'</b><small>'+DOMS[2].en+' · 4 app · điểm hội tụ</small></div></header><p class="dtag">Dòng tiền của cả doanh nghiệp hội tụ về sổ cái</p><div class="tiles n4">'+d2.apps.map(tile).join('')+'</div></div>'+fin+'</div></article>';
+  map.innerHTML=card(0)+card(1)+finCard+card(3)+card(4);
   $('ecoBase').innerHTML='<button type="button" class="base ai" data-part="ai"><b>Lớp AI · 8 module</b><small>Ontology, knowledge graph, trợ lý, tool, agent, cảnh báo, quản trị AI</small></button><button type="button" class="base core" data-part="core"><b>Nền tảng lõi · 14 module</b><small>Master data, phân quyền, workflow, event bus, audit log, nhập xuất</small></button>';
   chips.innerHTML='<button type="button" class="on" data-f="">Tất cả</button>'+FLOWS.map(f=>'<button type="button" data-f="'+f.id+'"><b>'+f.name+'</b><small>'+f.sub+'</small></button>').join('')+'<button type="button" class="play" id="ecoPlay" disabled>▶ Chạy luồng</button>';
   function hot(ds){map.classList.toggle('focus',!!ds);map.querySelectorAll('.dcard').forEach(c=>c.classList.toggle('hot',!!ds&&ds.includes(+c.dataset.d)))}
-  map.addEventListener('mouseover',e=>{const a=e.target.closest('.axis'),f=e.target.closest('[data-hot]'),c=e.target.closest('.dcard');if(a)hot(AX[a.dataset.ax][0]);else if(f)hot([+f.dataset.hot,2]);else if(c&&!flow)hot([+c.dataset.d])});
+  map.addEventListener('mouseover',e=>{const a=e.target.closest('.xchip'),f=e.target.closest('[data-hot]'),c=e.target.closest('.dcard');if(a)hot(AX[a.dataset.ax][0]);else if(f)hot([+f.dataset.hot,2]);else if(c&&!flow)hot([+c.dataset.d])});
   map.addEventListener('mouseleave',()=>hot(null));
-  map.addEventListener('focusin',e=>{const a=e.target.closest('.axis');if(a)hot(AX[a.dataset.ax][0])});map.addEventListener('focusout',()=>hot(null));
+  map.addEventListener('focusin',e=>{const a=e.target.closest('.xchip');if(a)hot(AX[a.dataset.ax][0])});map.addEventListener('focusout',()=>hot(null));
   function paint(){
     const F=FLOWS.find(f=>f.id===flow),on=new Set(),order={};
     if(F)F.edges.forEach(([a,b])=>{[a,b].forEach(c=>{on.add(c);if(!(c in order))order[c]=Object.keys(order).length+1})});
     document.querySelectorAll('.etile').forEach(t=>{const c=t.dataset.c;t.classList.toggle('dim',!!F&&!on.has(c));t.classList.toggle('sel',sel===c);const cur=F&&step>=0&&(F.edges[step][0]===c||F.edges[step][1]===c);t.classList.toggle('pulse',!!cur);t.classList.toggle('has',!!(F&&order[c]));t.querySelector('.bd').textContent=F&&order[c]?order[c]:''});
     map.querySelectorAll('.dcard').forEach(c=>{const di=+c.dataset.d;c.classList.toggle('flowoff',!!F&&!domains[di].apps.some(a=>on.has(a)))});
-    map.querySelectorAll('.axis').forEach(a=>a.classList.toggle('flowoff',!!F));
+    map.querySelectorAll('.xchip').forEach(a=>a.classList.toggle('flowoff',!!F));
     chips.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===(flow||'')));
     $('ecoPlay').disabled=!F;$('ecoPlay').textContent=timer?'Ⅱ Dừng':'▶ Chạy luồng';
     document.querySelectorAll('.base').forEach(b=>b.classList.toggle('sel',b.dataset.part===part));
@@ -272,35 +273,46 @@ function dialogOpen(title,html){$('dialogTitle').textContent=title;$('dialogBody
   const qp=new URLSearchParams(location.search);if(qp.get('flow')){setFlow(qp.get('flow'));if(qp.get('step')){step=+qp.get('step');paint()}}
 })();
 
-/* ===== Architecture: 5 tầng theo Product Blueprint, dạng khối isometric với chú thích hai bên ===== */
+
+/* ===== Architecture: 5 tầng theo Product Blueprint, khối kính 3D dày với nội dung nằm trên mặt khối ===== */
 (function(){
+  const DC=['#7FA2FF','#4ADE9E','#B79BFF','#FFB26A','#59D0F0'];
   const T=[
-   {k:'ch',sn:'KÊNH TRUY CẬP',n:'Kênh truy cập',code:'',d:'Web, ứng dụng di động, cổng khách hàng và nhà cung cấp, chat, API.',c:['#4FE3FF','#17B8DD','#0F7F9E'],side:'r'},
-   {k:'ai',sn:'LỚP AI',n:'Lớp AI',code:'AI-04 → AI-08',d:'Trợ lý hội thoại, tool và hành động, agent tự động, cảnh báo chủ động, quản trị AI. Hành động ghi cần người dùng xác nhận.',c:['#B79BFF','#8E6CF0','#6446C4'],side:'r'},
-   {k:'on',sn:'ONTOLOGY & NGỮ NGHĨA',n:'Ontology & dữ liệu ngữ nghĩa',code:'AI-01 → AI-03 · BI-01',d:'Lớp khái niệm, knowledge graph, chỉ mục vector, lớp chỉ số. AI đọc dữ liệu qua ontology thay vì đọc thẳng từng app.',c:['#4ADEC8','#22B8A4','#12857A'],side:'r'},
-   {k:'ap',sn:'ỨNG DỤNG · 5 MIỀN',n:'Ứng dụng nghiệp vụ theo 5 miền',code:'17 app',d:'Khách hàng, Chuỗi cung ứng, Tài chính, Con người, Tri thức và BI. Bật tắt từng app theo nhu cầu triển khai.',c:['#5A86FF','#3D63E6','#2547B8'],side:'l'},
-   {k:'co',sn:'NỀN TẢNG LÕI',n:'Nền tảng lõi',code:'CORE-01 → CORE-14',d:'Master data, phân quyền, workflow, đánh số, thông báo, event bus, audit log, nhập xuất.',c:['#3A57C9','#2A429F','#1B2F78'],side:'l'}];
-  const W=190,Hh=110,TH=22,STEP=104,CX=600,Y0=40;
+   {k:'ch',sn:'KÊNH TRUY CẬP',n:'Kênh truy cập',code:'Web · Mobile · Portal · Chat · API',d:'Web, ứng dụng di động, cổng khách hàng và nhà cung cấp, chat, API.',c:['#6BEBFF','#1CBFE6','#0B6F94','#0a3d63'],side:'r'},
+   {k:'ai',sn:'LỚP AI',n:'Lớp AI',code:'AI-04 → AI-08',d:'Trợ lý hội thoại, tool và hành động, agent tự động, cảnh báo chủ động, quản trị AI. Hành động ghi cần người dùng xác nhận.',c:['#C8B2FF','#8E6CF0','#5B3FC0','#2e2070'],side:'r'},
+   {k:'on',sn:'ONTOLOGY',n:'Ontology & dữ liệu ngữ nghĩa',code:'AI-01 → AI-03 · BI-01',d:'Lớp khái niệm, knowledge graph, chỉ mục vector, lớp chỉ số. AI đọc dữ liệu qua ontology thay vì đọc thẳng từng app.',c:['#6DF0D8','#20B9A5','#0E7A72','#0a4a4c'],side:'r'},
+   {k:'ap',sn:'ỨNG DỤNG · 5 MIỀN',n:'Ứng dụng nghiệp vụ theo 5 miền',code:'17 app',d:'Khách hàng, Chuỗi cung ứng, Tài chính, Con người, Tri thức và BI. Bật tắt từng app theo nhu cầu triển khai.',c:['#8FB0FF','#4B73F0','#2547B8','#142a7a'],side:'l'},
+   {k:'co',sn:'NỀN TẢNG LÕI',n:'Nền tảng lõi',code:'CORE-01 → CORE-14',d:'Master data, phân quyền, workflow, đánh số, thông báo, event bus, audit log, nhập xuất.',c:['#7C93E8','#3A55C4','#223C9A','#101f5c'],side:'l'}];
+  const S=260,TH=44,STEP=132,CX=600,Y0=34,HH=880,R=36;
+  const M='matrix(.866 .5 -.866 .5 0 0)';
   const slabs=T.map((t,i)=>({...t,i,y:Y0+i*STEP}));
-  let h='<defs><linearGradient id="slabglass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
-  for(let i=0;i<4;i++){h+='<path class="vc" d="M'+(CX-60)+' '+(slabs[i].y+Hh*1.7)+' V'+(slabs[i+1].y+Hh*0.45)+' M'+(CX+60)+' '+(slabs[i].y+Hh*1.7)+' V'+(slabs[i+1].y+Hh*0.45)+'"/>'}
-  [...slabs].reverse().forEach(s=>{const y=s.y,c=s.c;
-    h+='<g class="slab" data-k="'+s.k+'" tabindex="0" role="button" aria-label="'+s.n+'">'
-     +'<polygon points="'+(CX-W)+','+(y+Hh)+' '+CX+','+(y+2*Hh)+' '+CX+','+(y+2*Hh+TH)+' '+(CX-W)+','+(y+Hh+TH)+'" fill="'+c[2]+'"/>'
-     +'<polygon points="'+(CX+W)+','+(y+Hh)+' '+CX+','+(y+2*Hh)+' '+CX+','+(y+2*Hh+TH)+' '+(CX+W)+','+(y+Hh+TH)+'" fill="'+c[1]+'"/>'
-     +'<polygon points="'+CX+','+y+' '+(CX+W)+','+(y+Hh)+' '+CX+','+(y+2*Hh)+' '+(CX-W)+','+(y+Hh)+'" fill="#0a1a4a" stroke="'+c[0]+'" stroke-width="2" stroke-linejoin="round"/>'
-     +'<polygon points="'+CX+','+y+' '+(CX+W)+','+(y+Hh)+' '+CX+','+(y+2*Hh)+' '+(CX-W)+','+(y+Hh)+'" fill="url(#slabglass)" opacity=".6"/>'
-     +'<polygon points="'+CX+','+(y+14)+' '+(CX+W-24)+','+(y+Hh)+' '+CX+','+(y+2*Hh-14)+' '+(CX-W+24)+','+(y+Hh)+'" fill="none" stroke="'+c[0]+'" stroke-opacity=".35" stroke-dasharray="3 5"/>'
-     +'<text transform="matrix(.866 .5 -.866 .5 '+(CX-W+86)+' '+(y+Hh-6)+')" class="st">'+s.sn+'</text></g>'});
-  const cards=slabs.map(s=>{const right=s.side==='r';const idx=slabs.filter(x=>x.side===s.side).indexOf(s);const cy=right?(130+idx*186):(330+idx*190);return {s,right,cy,cornerY:s.y+Hh}});
-  cards.forEach(({s,right,cy,cornerY})=>{const x1=right?860:340,x2=right?CX+W:CX-W;h+='<g class="lead" data-k="'+s.k+'"><path d="M'+x1+' '+cy+' H'+(right?820:380)+' L'+x2+' '+cornerY+'"/><rect x="'+(x1-5)+'" y="'+(cy-5)+'" width="10" height="10" transform="rotate(45 '+x1+' '+cy+')"/><rect x="'+(x2-4)+'" y="'+(cornerY-4)+'" width="8" height="8" transform="rotate(45 '+x2+' '+cornerY+')"/></g>'});
-  const svg='<svg class="arch-svg" viewBox="0 0 1200 700" aria-label="Kiến trúc 5 tầng của AgentFlow">'+h+'</svg>';
-  const cardHtml=cards.map(({s,right,cy})=>'<button type="button" class="acard '+(right?'r':'l')+'" data-k="'+s.k+'" style="top:'+(cy-62)+'px;--ac:'+s.c[0]+'"><span class="at">'+s.n+'</span>'+(s.code?'<i>'+s.code+'</i>':'')+'<span class="ad">'+s.d+'</span></button>').join('');
-  const hdr='<div class="ahead r" style="top:28px">AI &amp; truy cập</div><div class="ahead l" style="top:226px">Nghiệp vụ &amp; dữ liệu</div>';
+  let h='<defs>'+T.map(t=>'<linearGradient id="top-'+t.k+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+t.c[1]+'" stop-opacity=".95"/><stop offset=".55" stop-color="'+t.c[2]+'"/><stop offset="1" stop-color="'+t.c[3]+'"/></linearGradient><linearGradient id="sd-'+t.k+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="'+t.c[1]+'"/><stop offset=".5" stop-color="'+t.c[2]+'"/><stop offset="1" stop-color="'+t.c[3]+'"/></linearGradient><linearGradient id="gl-'+t.k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>').join('')+'<radialGradient id="floor"><stop offset="0" stop-color="#3a6bff" stop-opacity=".45"/><stop offset="1" stop-color="#3a6bff" stop-opacity="0"/></radialGradient><filter id="soft"><feGaussianBlur stdDeviation="14"/></filter></defs>';
+  h+='<ellipse cx="'+CX+'" cy="'+(Y0+4*STEP+S*.5+TH+10)+'" rx="330" ry="70" fill="url(#floor)"/>';
+  /* các đường dữ liệu chạy dọc giữa các tầng, nằm sau khối */
+  h+='<g class="pipes">'+[-150,0,150].map((dx,i)=>'<path d="M'+(CX+dx)+' '+(Y0+120)+' V'+(Y0+4*STEP+S*.5+10)+'"/><circle r="3.5" class="pd"><animate attributeName="cy" values="'+(Y0+120)+';'+(Y0+4*STEP+S*.5)+'" dur="'+(3+i*.7)+'s" repeatCount="indefinite"/><animate attributeName="cx" values="'+(CX+dx)+';'+(CX+dx)+'" dur="1s" repeatCount="indefinite"/></circle>').join('')+'</g>';
+  const decor={
+   ch:c=>[0,1,2,3,4].map(i=>'<rect x="'+(30+i*42)+'" y="96" width="34" height="34" rx="10" fill="#fff" fill-opacity=".14" stroke="'+c+'" stroke-opacity=".8"/><circle cx="'+(47+i*42)+'" cy="113" r="5" fill="'+c+'"/>').join('')+'<rect x="30" y="148" width="190" height="8" rx="4" fill="#fff" fill-opacity=".16"/><rect x="30" y="166" width="130" height="8" rx="4" fill="#fff" fill-opacity=".1"/>',
+   ai:c=>'<circle cx="130" cy="138" r="46" fill="none" stroke="'+c+'" stroke-opacity=".55"/><circle cx="130" cy="138" r="30" fill="'+c+'" fill-opacity=".2" stroke="'+c+'"/><circle cx="130" cy="138" r="8" fill="'+c+'"/><circle cx="196" cy="110" r="5" fill="'+c+'"/><circle cx="68" cy="196" r="4" fill="'+c+'" fill-opacity=".8"/><circle cx="190" cy="205" r="3" fill="'+c+'" fill-opacity=".7"/>',
+   on:c=>{const p=[[62,118],[128,100],[192,142],[112,186],[66,206]],e=[[0,1],[1,2],[1,3],[3,4],[0,3],[2,3]];return e.map(([a,b])=>'<path d="M'+p[a][0]+' '+p[a][1]+' L'+p[b][0]+' '+p[b][1]+'" stroke="'+c+'" stroke-opacity=".6"/>').join('')+p.map((q,i)=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(i===1?10:7)+'" fill="'+c+'"/>').join('')},
+   ap:c=>DC.map((col,i)=>{const r=i<3?0:1,cc=i<3?i:i-3,x=30+cc*70+(r?35:0),y=84+r*52;return '<rect x="'+x+'" y="'+y+'" width="60" height="44" rx="12" fill="'+col+'" fill-opacity=".85"/><rect x="'+(x+10)+'" y="'+(y+12)+'" width="28" height="5" rx="2.5" fill="#fff" fill-opacity=".85"/><rect x="'+(x+10)+'" y="'+(y+24)+'" width="40" height="5" rx="2.5" fill="#fff" fill-opacity=".5"/>'}).join(''),
+   co:c=>Array.from({length:14},(_,i)=>{const r=Math.floor(i/7),cc=i%7;return '<rect x="'+(30+cc*30)+'" y="'+(104+r*34)+'" width="24" height="24" rx="7" fill="'+c+'" fill-opacity="'+(i===10||i===5?1:.45)+'"/>'}).join('')+'<rect x="30" y="178" width="204" height="10" rx="5" fill="#fff" fill-opacity=".16"/>'};
+  [...slabs].reverse().forEach(s=>{const y=s.y,c=s.c;let ext='';
+    for(let d=TH;d>=2;d-=2)ext+='<rect width="'+S+'" height="'+S+'" rx="'+R+'" transform="translate('+CX+' '+(y+d)+') '+M+'" fill="url(#sd-'+s.k+')"/>';
+    h+='<g class="slab" data-k="'+s.k+'" tabindex="0" role="button" aria-label="'+s.n+'"><g class="fl" style="animation-delay:'+(-s.i*1.1)+'s">'
+     +ext
+     +'<g transform="translate('+CX+' '+y+') '+M+'"><rect width="'+S+'" height="'+S+'" rx="'+R+'" fill="url(#top-'+s.k+')" stroke="'+c[0]+'" stroke-width="2.2"/>'
+     +'<rect x="8" y="8" width="'+(S-16)+'" height="'+(S-16)+'" rx="'+(R-8)+'" fill="url(#gl-'+s.k+')" stroke="'+c[0]+'" stroke-opacity=".35"/>'
+     +'<text x="66" y="214" class="st">'+s.sn+'</text><text x="66" y="233" class="sc" fill="'+c[0]+'">'+s.code+'</text>'+decor[s.k](c[0])+'</g></g></g>'});
+  const cards=slabs.map(s=>{const right=s.side==='r';const idx=slabs.filter(x=>x.side===s.side).indexOf(s);const cy=right?(150+idx*165):(545+idx*165);return {s,right,cy,cornerY:s.y+S*.5}});
+  const cx2=S*.866;
+  cards.forEach(({s,right,cy,cornerY})=>{const x1=right?868:332,x2=right?CX+cx2+4:CX-cx2-4;h+='<g class="lead" data-k="'+s.k+'"><path d="M'+x1+' '+cy+' H'+(right?(x2+50):(x2-50))+' L'+x2+' '+cornerY+'"/><rect x="'+(x1-5)+'" y="'+(cy-5)+'" width="10" height="10" transform="rotate(45 '+x1+' '+cy+')"/><rect x="'+(x2-4)+'" y="'+(cornerY-4)+'" width="8" height="8" transform="rotate(45 '+x2+' '+cornerY+')"/></g>'});
+  const svg='<svg class="arch-svg" viewBox="0 0 1200 '+HH+'" aria-label="Kiến trúc 5 tầng của AgentFlow">'+h+'</svg>';
+  const cardHtml=cards.map(({s,right,cy})=>'<button type="button" class="acard '+(right?'r':'l')+'" data-k="'+s.k+'" style="top:'+(cy-62)+'px;--ac:'+s.c[0]+'"><span class="at">'+s.n+'</span>'+(s.k==='ch'||s.k==='ap'?'':'<i>'+s.code+'</i>')+'<span class="ad">'+s.d+'</span></button>').join('');
+  const hdr='<div class="ahead r" style="top:36px">AI &amp; truy cập</div><div class="ahead l" style="top:438px">Nghiệp vụ &amp; dữ liệu</div>';
   $('archStage').innerHTML='<div class="arch-inner" id="archInner">'+svg+hdr+cardHtml+'</div>';
-  $('archList').innerHTML=slabs.map(s=>'<div class="acard m" style="--ac:'+s.c[0]+'"><span class="at">'+s.n+'</span>'+(s.code?'<i>'+s.code+'</i>':'')+'<span class="ad">'+s.d+'</span></div>').join('');
+  $('archList').innerHTML=slabs.map(s=>'<div class="acard m" style="--ac:'+s.c[0]+'"><span class="at">'+s.n+'</span>'+(s.k==='ch'||s.k==='ap'?'':'<i>'+s.code+'</i>')+'<span class="ad">'+s.d+'</span></div>').join('');
   const stage=$('archStage'),inner=$('archInner');
-  function fit(){const s=Math.min(1,stage.clientWidth/1200);inner.style.transform='scale('+s+')';stage.style.height=(700*s)+'px'}
+  function fit(){const s=Math.min(1,stage.clientWidth/1200);inner.style.transform='scale('+s+')';stage.style.height=(HH*s)+'px'}
   new ResizeObserver(fit).observe(stage);fit();
   let cur=null;
   function on(k){cur=k;inner.classList.toggle('has',!!k);inner.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===k))}
