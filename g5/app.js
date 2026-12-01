@@ -375,57 +375,79 @@ function dialogOpen(title,html){$('dialogTitle').textContent=title;$('dialogBody
 
 /* ===== Architecture: lớp kính isometric, di chuột để "zoom" vào từng tầng và xem thành phần bên trong ===== */
 (function(){
-  const G={web:'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',mobile:'M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1zM11 18h2',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0',truck:'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17 19.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z',chat:'M4 5h16v11H9l-5 4z',api:'M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12',spark:'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z',tool:'M14 6l4 4-8 8H6v-4zM12 8l4 4',bot:'M12 3v3M5 8h14v10H5zM9 13h.01M15 13h.01',alert:'M12 4l9 16H3zM12 10v4M12 17h.01',shield:'M12 3l8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6z',graph:'M12 4a3 3 0 100 6 3 3 0 000-6zM5 20a3 3 0 100-6 3 3 0 000 6zM19 20a3 3 0 100-6 3 3 0 000 6zM12 10v4M9.5 16.5L7 15M14.5 16.5L17 15',nodes:'M5 6h.01M19 6h.01M12 18h.01M6 7l5 10M18 7l-5 10M6 6h12',vector:'M4 12h16M12 4v16M7 7l10 10M17 7L7 17',metric:'M5 20V10M12 20V4M19 20v-7',db:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6',lock:'M6 11h12v9H6zM9 11V8a3 3 0 016 0v3',flow:'M5 5h5v4H5zM14 15h5v4h-5zM7.5 9v3a2 2 0 002 2H14',hash:'M9 4L7 20M17 4l-2 16M4 9h16M3 15h16',bell:'M6 17h12l-2-3v-4a4 4 0 00-8 0v4zM10 20h4',bus:'M4 8h16M4 12h16M4 16h16M8 6v12M16 6v12',log:'M6 4h9l3 3v13H6zM9 12h6M9 16h6',io:'M12 4v10M8 10l4 4 4-4M5 19h14'};
+  const G={web:'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',mobile:'M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1zM11 18h2',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0',truck:'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17 19.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z',chat:'M4 5h16v11H9l-5 4z',api:'M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12',spark:'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z',tool:'M14 6l4 4-8 8H6v-4zM12 8l4 4',bot:'M12 3v3M5 8h14v10H5zM9 13h.01M15 13h.01',alert:'M12 4l9 16H3zM12 10v4M12 17h.01',shield:'M12 3l8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6z',graph:'M12 4a3 3 0 100 6 3 3 0 000-6zM5 20a3 3 0 100-6 3 3 0 000 6zM19 20a3 3 0 100-6 3 3 0 000 6zM12 10v4M9.5 16.5L7 15M14.5 16.5L17 15',nodes:'M5 6h.01M19 6h.01M12 18h.01M6 7l5 10M18 7l-5 10M6 6h12',vector:'M4 12h16M12 4v16M7 7l10 10M17 7L7 17',metric:'M5 20V10M12 20V4M19 20v-7',db:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6',lock:'M6 11h12v9H6zM9 11V8a3 3 0 016 0v3',flow:'M5 5h5v4H5zM14 15h5v4h-5zM7.5 9v3a2 2 0 002 2H14',hash:'M9 4L7 20M17 4l-2 16M4 9h16M3 15h16',bell:'M6 17h12l-2-3v-4a4 4 0 00-8 0v4zM10 20h4',bus:'M4 8h16M4 12h16M4 16h16M8 6v12M16 6v12',log:'M6 4h9l3 3v13H6zM9 12h6M9 16h6',io:'M12 4v10M8 10l4 4 4-4M5 19h14',usd:'M12 3v18M16 7H10a3 3 0 000 6h4a3 3 0 010 6H8',team:'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20a6 6 0 0112 0M17 8a2.5 2.5 0 110 5M17 15a5 5 0 014 5',book:'M4 5h7a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-7v15a2 2 0 012-2h5z',check:'M5 12l5 5 9-10'};
   const IT={
    ch:{cols:3,sp:84,tile:46,items:[['Web','web'],['Mobile','mobile'],['Cổng KH','user'],['Cổng NCC','truck'],['Chat','chat'],['API','api']]},
    ai:{cols:3,sp:84,tile:46,items:[['Trợ lý','spark'],['Tool','tool'],['Agent','bot'],['Cảnh báo','alert'],['Quản trị AI','shield']]},
    on:{cols:2,sp:96,tile:48,items:[['Khái niệm','graph'],['Knowledge graph','nodes'],['Chỉ mục vector','vector'],['Lớp chỉ số','metric']]},
    co:{cols:4,sp:72,tile:42,items:[['Master data','db'],['Phân quyền','lock'],['Workflow','flow'],['Đánh số','hash'],['Thông báo','bell'],['Event bus','bus'],['Audit log','log'],['Nhập xuất','io']]}};
+
+  const REST={ch:['web','mobile','user','truck','chat','api'],ai:['spark','tool','bot','alert','shield'],on:['graph','nodes','vector','metric'],ap:['user','truck','usd','team','book'],co:['db','lock','flow','hash','bell','bus','log','io']};
   const T=[
-   {k:'ch',sn:'KÊNH TRUY CẬP',n:'Kênh truy cập',code:'',d:'Web, di động, cổng khách hàng và nhà cung cấp, chat, API.',c:['#6FDDFB','#2BB8E4','#127FA8'],side:'r'},
-   {k:'ai',sn:'LỚP AI',n:'Lớp AI',code:'AI-04 → AI-08',d:'Trợ lý, tool, agent, cảnh báo và quản trị AI. Hành động ghi cần người dùng xác nhận.',c:['#B7A8FA','#8B7CF6','#5A4BC4'],side:'r'},
-   {k:'on',sn:'ONTOLOGY',n:'Ontology & dữ liệu ngữ nghĩa',code:'AI-01 → AI-03 · BI-01',d:'AI đọc dữ liệu qua ontology, không đọc thẳng từng app.',c:['#8FB2FB','#5B8DF6','#3B63C4'],side:'r'},
-   {k:'ap',sn:'ỨNG DỤNG · 5 MIỀN',n:'Ứng dụng nghiệp vụ',code:'17 app · 5 miền',d:'17 ứng dụng trong 5 miền, bật tắt theo nhu cầu triển khai.',c:['#7391F3','#3D63E6','#2742B0'],side:'l'},
-   {k:'co',sn:'NỀN TẢNG LÕI',n:'Nền tảng lõi',code:'CORE-01 → CORE-14',d:'Master data, phân quyền, workflow, event bus, audit log.',c:['#5A72CE','#2F449C','#1D2C6E'],side:'l'}];
-  const S=270,TH=22,STEP=108,CX=600,Y0=110,HH=920,R=32,SH=48,ACT=1.14;
+   {k:'ch',n:'Kênh truy cập',code:'ACCESS CHANNELS',d:'Web, di động, cổng khách hàng và nhà cung cấp, chat, API.',c:['#8BE8FF','#3CC4EE','#0F7FAE'],side:'r'},
+   {k:'ai',n:'Lớp AI',code:'AI-04 → AI-08',d:'Trợ lý, tool, agent, cảnh báo và quản trị AI. Hành động ghi cần người dùng xác nhận.',c:['#CDBBFF','#9B8AF8','#5F4FC8'],side:'r'},
+   {k:'on',n:'Ontology & dữ liệu ngữ nghĩa',code:'AI-01 → AI-03 · BI-01',d:'AI đọc dữ liệu qua ontology, không đọc thẳng từng app.',c:['#9BBBFF','#5F90F7','#3A66C8'],side:'r'},
+   {k:'ap',n:'Ứng dụng nghiệp vụ',code:'17 APP · 5 MIỀN',d:'17 ứng dụng trong 5 miền, bật tắt theo nhu cầu triển khai.',c:['#86A4FF','#4A70EE','#2A47B8'],side:'l'},
+   {k:'co',n:'Nền tảng lõi',code:'CORE-01 → CORE-14',d:'Master data, phân quyền, workflow, event bus, audit log.',c:['#6F86E6','#3550C2','#1F2F7A'],side:'l'}];
+  const S=280,TH=26,STEP=104,CX=600,Y0=70,HH=880,R=38,SH=46,ACT=1.1,TILE=30,TH2=9;
   const M='matrix(.866 .5 -.866 .5 0 0)';
   const slabs=T.map((t,i)=>({...t,i,y:Y0+i*STEP}));
   const idx={};slabs.forEach(s=>idx[s.k]=s.i);
   const sx=(x,y)=>CX+(x-y)*.866,sy=(Y,x,y)=>Y+(x+y)*.5;
+  /* chi tiết khi zoom */
   function layout(it,n){const rows=Math.ceil(n/it.cols),pts=[];for(let i=0;i<n;i++){const r=Math.floor(i/it.cols),c=i%it.cols,cnt=Math.min(it.cols,n-r*it.cols);pts.push([S/2+(c-(cnt-1)/2)*it.sp,S/2+(r-(rows-1)/2)*(it.rs||it.sp*.95)+4])}return pts}
-  function itemsOf(s){let plane='',lab='';const Y=s.y;
-    if(s.k==='ap'){const sp=44;
-      domains.forEach((d,di)=>{d.apps.forEach((c,i)=>{const x=S/2+(i-(d.apps.length-1)/2)*sp,y=S/2+(di-2)*sp*.98+2;
-        plane+='<g transform="translate('+(x-17)+' '+(y-17)+') scale(.354)"><title>'+APPS[c].name+' ('+c+')</title>'+LOGOB[c]+'</g>'})});
-      return {plane,lab}}
+  function detailOf(s){let plane='',lab='';const Y=s.y;
+    if(s.k==='ap'){const sp=42;domains.forEach((d,di)=>{d.apps.forEach((c,i)=>{const x=S/2+(i-(d.apps.length-1)/2)*sp,y=S/2+(di-2)*sp*.98+2;plane+='<g transform="translate('+(x-16)+' '+(y-16)+') scale(.333)"><title>'+APPS[c].name+' ('+c+')</title>'+LOGOB[c]+'</g>'})});return {plane,lab}}
     const it=IT[s.k],n=it.items.length,pts=layout(it,n);
     it.items.forEach((m,i)=>{const [x,y]=pts[i],t=it.tile,g=G[m[1]];
-      plane+='<rect x="'+(x-t/2)+'" y="'+(y-t/2)+'" width="'+t+'" height="'+t+'" rx="'+(t*.26)+'" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".55"/>'+(g?'<g transform="translate('+(x-t*.32)+' '+(y-t*.32)+') scale('+(t*.64/24)+')" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+g+'"/></g>':'<text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" class="in">'+m[1]+'</text>');
+      plane+='<rect x="'+(x-t/2)+'" y="'+(y-t/2)+'" width="'+t+'" height="'+t+'" rx="'+(t*.26)+'" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".6"/>'+(g?'<g transform="translate('+(x-t*.32)+' '+(y-t*.32)+') scale('+(t*.64/24)+')" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+g+'"/></g>':'');
       lab+='<text x="'+sx(x,y)+'" y="'+(sy(Y,x,y)+t*.5+13)+'" class="il">'+m[0]+'</text>'});
     return {plane,lab}}
-  let h='<ellipse cx="'+CX+'" cy="'+(Y0+4*STEP+S*.5+TH+20)+'" rx="250" ry="44" fill="#3a6bff" opacity=".09"/>';
+  /* các khối icon 3D nổi trên mặt kính (trạng thái nghỉ), xếp dọc theo cạnh trước hình chữ L */
+  function restOf(s){const arr=REST[s.k],n=arr.length,L=2*(S-92);let out='',top='';
+    for(let i=0;i<n;i++){const t=n===1?0:i/(n-1)*L;let x,y;if(t<=S-92){x=46+t;y=S-48}else{x=S-46;y=S-48-(t-(S-92))}
+      const px=sx(x,y),py=sy(s.y,x,y),g=G[arr[i]];
+      out+='<ellipse cx="'+px+'" cy="'+(py+4)+'" rx="22" ry="12" fill="#06103a" opacity=".28"/>';
+      for(let d=0;d<=TH2;d+=1.5)out+='<rect x="'+(-TILE/2)+'" y="'+(-TILE/2)+'" width="'+TILE+'" height="'+TILE+'" rx="9" transform="translate('+px+' '+(py-d)+') '+M+'" fill="'+(d>=TH2-.01?'#f2f7ff':s.c[2])+'"/>';
+      const by=py-TH2-30;
+      top+='<path d="M'+px+' '+(by+13)+' V'+(py-TH2-1)+'" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><circle cx="'+px+'" cy="'+by+'" r="17" fill="'+s.c[1]+'" stroke="#fff" stroke-opacity=".85" stroke-width="1.6"/><g transform="translate('+(px-10.5)+' '+(by-10.5)+') scale(.875)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+g+'"/></g>'}
+    return {out,top}}
+  /* Human in the loop */
+  const HX=170,HY=300;
+  let hh='<ellipse cx="'+HX+'" cy="'+(HY+22)+'" rx="62" ry="30" fill="#3a6bff" opacity=".18"/>';
+  for(let d=0;d<=10;d+=2)hh+='<rect x="-48" y="-48" width="96" height="96" rx="20" transform="translate('+HX+' '+(HY-d)+') '+M+'" fill="'+(d>=10?'#dfe9ff':'#3b57c9')+'"/>';
+  hh+='<circle cx="'+HX+'" cy="'+(HY-46)+'" r="26" fill="#3b6df0" stroke="#fff" stroke-opacity=".85" stroke-width="2"/><g transform="translate('+(HX-16)+' '+(HY-62)+') scale(1.33)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+G.user+'"/></g>';
+  hh+='<g transform="translate('+(HX+44)+' '+(HY-58)+')"><rect x="-13" y="-13" width="26" height="26" rx="8" fill="#3b82f6"/><path d="M-6 0l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate('+(HX-40)+' '+(HY-62)+')"><rect x="-13" y="-13" width="26" height="26" rx="8" fill="#4f6ae8"/><path d="M-5 -5l10 10M5 -5l-10 10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>';
+  let h='<defs>'+T.map(t=>'<linearGradient id="gt-'+t.k+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+t.c[0]+'"/><stop offset=".6" stop-color="'+t.c[1]+'"/><stop offset="1" stop-color="'+t.c[2]+'"/></linearGradient>').join('')+'<radialGradient id="aura"><stop offset="0" stop-color="#4f86ff" stop-opacity=".35"/><stop offset="1" stop-color="#4f86ff" stop-opacity="0"/></radialGradient></defs>';
+  h+='<ellipse cx="'+CX+'" cy="'+(Y0+2*STEP+S*.55)+'" rx="430" ry="340" fill="url(#aura)"/>';
+  const tops=[];
   [...slabs].reverse().forEach(s=>{const y=s.y,c=s.c;let ext='';
     for(let d=TH;d>=2;d-=2)ext+='<rect width="'+S+'" height="'+S+'" rx="'+R+'" transform="translate('+CX+' '+(y+d)+') '+M+'" fill="'+c[2]+'"/>';
-    const it=itemsOf(s);
-    h+='<g class="slab" data-k="'+s.k+'" tabindex="0" role="button" aria-label="'+s.n+'" style="--oy:'+(y+S/2)+'px">'+ext
-     +'<g transform="translate('+CX+' '+y+') '+M+'"><rect width="'+S+'" height="'+S+'" rx="'+R+'" fill="'+c[1]+'"/><rect x="1" y="1" width="'+(S-2)+'" height="'+(S-2)+'" rx="'+(R-1)+'" fill="none" stroke="'+c[0]+'" stroke-opacity=".55"/>'
-     +'<text x="52" y="'+(S-30)+'" class="st">'+s.sn+'</text><g class="items">'+it.plane+'</g></g><g class="items il-g">'+it.lab+'</g></g>'});
-  const cards=slabs.map(s=>{const right=s.side==='r';const idx2=slabs.filter(x=>x.side===s.side).indexOf(s);const cy=right?(170+idx2*150):(560+idx2*130);return {s,right,cy,cornerY:s.y+S*.5}});
+    const dt=detailOf(s),rs=restOf(s);tops.push('<g class="slab r2" data-k="'+s.k+'" style="--oy:'+(y+S/2)+'px"><g class="rest">'+rs.top+'</g></g>');
+    h+='<g class="slab" data-k="'+s.k+'" tabindex="0" role="button" aria-label="'+s.n+'" style="--oy:'+(y+S/2)+'px"><g class="glass">'+ext
+     +'<g transform="translate('+CX+' '+y+') '+M+'"><rect width="'+S+'" height="'+S+'" rx="'+R+'" fill="url(#gt-'+s.k+')"/><rect x="1.2" y="1.2" width="'+(S-2.4)+'" height="'+(S-2.4)+'" rx="'+(R-1.2)+'" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/><rect x="14" y="14" width="'+(S-28)+'" height="'+(S-28)+'" rx="'+(R-12)+'" fill="#fff" fill-opacity=".06"/></g></g>'
+     +'<g class="rest">'+rs.out+'</g><g class="items"><g transform="translate('+CX+' '+y+') '+M+'">'+dt.plane+'</g>'+dt.lab+'</g></g>'});
+  h+=tops.join('');
+  /* chú thích dạng pill + đường dẫn */
+  const cards=slabs.map(s=>{const right=s.side==='r';const idx2=slabs.filter(x=>x.side===s.side).indexOf(s);const cy=right?(150+idx2*140):(600+idx2*118);return {s,right,cy,cornerY:s.y+S*.5}});
   const cx2=S*.866;
-  cards.forEach(({s,right,cy,cornerY})=>{const x1=right?900:300,x2=right?CX+cx2+6:CX-cx2-6;h+='<g class="lead" data-k="'+s.k+'"><path d="M'+x1+' '+cy+' H'+(right?(x2+40):(x2-40))+' L'+x2+' '+cornerY+'"/><circle cx="'+x1+'" cy="'+cy+'" r="3.5"/><circle cx="'+x2+'" cy="'+cornerY+'" r="3.5"/></g>'});
+  cards.forEach(({s,right,cy,cornerY})=>{const x1=right?910:290,x2=right?CX+cx2+4:CX-cx2-4;h+='<g class="lead" data-k="'+s.k+'"><path d="M'+x1+' '+cy+' H'+(right?(x2+34):(x2-34))+' L'+x2+' '+cornerY+'"/><circle cx="'+x2+'" cy="'+cornerY+'" r="3.5"/></g>'});
+  h+='<g class="lead hl"><path d="M'+(HX+70)+' '+(HY-4)+' H'+(CX-cx2-40)+' L'+(CX-cx2-4)+' '+(slabs[1].y+S*.5)+'"/></g><g class="hum">'+hh+'</g>';
   const svg='<svg class="arch-svg" viewBox="0 0 1200 '+HH+'" aria-label="Kiến trúc 5 tầng của AgentFlow">'+h+'</svg>';
-  const cardHtml=cards.map(({s,right,cy})=>'<button type="button" class="acard '+(right?'r':'l')+'" data-k="'+s.k+'" style="top:'+(cy-44)+'px;--ac:'+s.c[0]+'"><span class="at">'+s.n+'</span>'+(s.code?'<i>'+s.code+'</i>':'')+'<span class="ad">'+s.d+'</span></button>').join('');
-  const hdr='<div class="ahead r" style="top:'+(170-44-30)+'px">AI &amp; truy cập</div><div class="ahead l" style="top:'+(560-44-30)+'px">Nghiệp vụ &amp; dữ liệu</div><div class="arch-hint">Rê chuột vào một tầng để xem thành phần bên trong</div>';
-  const stage=$('archStage');stage.className='arch-stage';stage.innerHTML='<div class="arch-inner" id="archInner">'+svg+hdr+cardHtml+'</div>';
-  $('archList').innerHTML=slabs.map(s=>'<div class="acard m" style="--ac:'+s.c[0]+'"><span class="at">'+s.n+'</span>'+(s.code?'<i>'+s.code+'</i>':'')+'<span class="ad">'+s.d+'</span></div>').join('');
-  const inner=$('archInner');
-  function fit(){const sc=Math.min(1,stage.clientWidth/1200);inner.style.transform='scale('+sc+')';stage.style.height=(HH*sc)+'px'}
+  const cardHtml=cards.map(({s,right,cy})=>'<button type="button" class="acard '+(right?'r':'l')+'" data-k="'+s.k+'" style="top:'+(cy-30)+'px;--ac:'+s.c[0]+'"><span class="at">'+s.n+'</span><i>'+s.code+'</i></button>').join('')
+    +'<div class="acard hum-l" style="top:'+(HY+66)+'px;left:'+(HX-110)+'px"><span class="at">Người dùng xác nhận</span><i>HUMAN IN THE LOOP</i></div>';
+  const stage=$('archStage');stage.className='arch-stage';stage.innerHTML='<div class="arch-inner" id="archInner">'+svg+cardHtml+'</div><p class="arch-info" id="archInfo" aria-live="polite"></p>';
+  $('archList').innerHTML=slabs.map(s=>'<div class="acard m" style="--ac:'+s.c[0]+'"><span class="at">'+s.n+'</span><i>'+s.code+'</i><span class="ad">'+s.d+'</span></div>').join('');
+  const inner=$('archInner'),info=$('archInfo');
+  function fit(){const sc=Math.min(1,stage.clientWidth/1200);inner.style.transform='scale('+sc+')';inner.style.height=HH+'px';stage.style.height=(HH*sc+44)+'px'}
   new ResizeObserver(fit).observe(stage);fit();
+  const DEF='Rê chuột vào một tầng để zoom và xem thành phần bên trong. Hành động ghi dữ liệu luôn cần người dùng xác nhận.';
   let act=null,locked=null,tOut=null;
-  const el={};inner.querySelectorAll('.slab').forEach(e=>el[e.dataset.k]=e);
-  function apply(k){act=k;slabs.forEach(s=>{const e=el[s.k],a=k?idx[k]:-1;e.classList.toggle('act',s.k===k);e.classList.toggle('ghost',!!k&&s.k!==k);
-      e.style.setProperty('--dy',(!k?0:s.i<a?-SH:s.i>a?SH:-4)+'px');e.style.setProperty('--sc',(k&&s.k===k)?ACT:1)});
-    inner.classList.toggle('has',!!k);inner.querySelectorAll('.acard,.lead').forEach(e=>e.classList.toggle('on',e.dataset.k===k))}
+  const el={},el2={};inner.querySelectorAll('.slab').forEach(e=>{(e.classList.contains('r2')?el2:el)[e.dataset.k]=e});
+  function apply(k){act=k;slabs.forEach(s=>{[el[s.k],el2[s.k]].forEach(e=>{const a=k?idx[k]:-1;e.classList.toggle('act',s.k===k);e.classList.toggle('ghost',!!k&&s.k!==k);
+      e.style.setProperty('--dy',(!k?0:s.i<a?-SH:s.i>a?SH:-4)+'px');e.style.setProperty('--sc',(k&&s.k===k)?ACT:1)})});
+    inner.classList.toggle('has',!!k);inner.querySelectorAll('.acard,.lead').forEach(e=>e.classList.toggle('on',e.dataset.k===k));
+    info.innerHTML=k?'<b>'+slabs[idx[k]].n+'</b> · '+slabs[idx[k]].d:DEF}
   inner.addEventListener('mouseover',e=>{const t=e.target.closest('[data-k]');if(!t)return;clearTimeout(tOut);if(!act&&!locked)apply(t.dataset.k)});
   inner.addEventListener('mouseout',()=>{clearTimeout(tOut);tOut=setTimeout(()=>{if(!locked)apply(null)},260)});
   inner.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(!t)return;const k=t.dataset.k;if(locked===k){locked=null;apply(null)}else{locked=k;apply(k)}});
