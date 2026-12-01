@@ -65,9 +65,9 @@ const W={
 };
 const FOLLOW={ap:'Đã duyệt PR-024 và tạo PO-143. Ngân sách IT còn 240 triệu ₫. Quyết định đã được ghi vào nhật ký kiểm toán.',rj:'Đã từ chối yêu cầu và trả về người đề xuất kèm ghi chú. Quyết định đã được ghi nhật ký.',esc:'Đã chuyển cấp TK-891 cho nhóm chuyên trách. Tôi sẽ nhắc bạn nếu vẫn chưa xử lý trước hạn.'};
 const SUM='Tổng kết: bạn đã duyệt PR-024 (tạo PO-143) và chuyển cấp TK-891. Còn 2 yêu cầu chờ duyệt. Doanh thu đang ở mức 99% kế hoạch.';
-const me=(t)=>`<div class="m u">${t}</div>`;
-const ai=(t,w,cls)=>`<div class="m a"><span class="av">✦</span><div class="bd2">${t?`<p>${t}</p>`:''}${w||''}</div></div>`;
-const thinking=(tools,n,done)=>`<div class="m a"><span class="av">✦</span><div class="bd2"><div class="tools">${tools.slice(0,n).map((x,k)=>`<div class="${k<n-1||done?'ok':'run'}"><i></i>${x}</div>`).join('')}</div></div></div>`;
+const me=(t)=>({c:'m u',h:t});
+const ai=(t,w)=>({c:'m a',h:`<span class="av">✦</span><div class="bd2">${t?`<p>${t}</p>`:''}${w||''}</div>`});
+const thinking=(tools,n,done)=>({c:'m a',h:`<span class="av">✦</span><div class="bd2"><div class="tools">${tools.slice(0,n).map((x,k)=>`<div class="${k<n-1||done?'ok':'run'}"><i></i>${x}</div>`).join('')}</div></div>`});
 const WID={kpi:'kpi',ap:'ap',tr:'tr',dt:'dt',al:'al'};
 
 /* ---- khung bên phải: số liệu "Hôm nay" cập nhật theo quyết định ---- */
@@ -79,6 +79,11 @@ function sidePanel(S){const pend=pendingOf(S),ok=S.ap.PR==='ok';return `<h6>Hôm
  <div class="srow"><small>Doanh thu / kế hoạch</small><b>99%</b></div>
  <p class="tiny">Dữ liệu minh họa</p>`}
 
+function syncLog(msgs,scroll){const log=$('cjLog');let changed=false;
+  msgs.forEach((m,i)=>{let n=log.children[i];if(!n){n=document.createElement('div');n.className=m.c;n.innerHTML=m.h;n.dataset.h=m.h;log.appendChild(n);changed=true}else if(n.dataset.h!==m.h){if(n.className!==m.c)n.className=m.c;n.innerHTML=m.h;n.dataset.h=m.h;changed=true}});
+  while(log.children.length>msgs.length){log.lastElementChild.remove();changed=true}
+  if(changed&&scroll!==false)log.scrollTop=log.scrollHeight}
+function setSide(S){const h=sidePanel(S),el=$('cjSide');if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}}
 /* ---- chế độ 1: hành trình tự chạy (hàm thuần theo thời gian t) ---- */
 let ht=0,hPlaying=!REDUCE_H,hVisible=true,hLast=0,hKey='',hMode='journey',hPos=null;
 const man={log:[],S:null,busy:false};
@@ -106,7 +111,7 @@ function journeyView(t){
         }}
     }});
   if(t>=SUMMARY_T){out.push(ai(SUM.slice(0,Math.floor(hc((t-SUMMARY_T)/3)*SUM.length)),''))}
-  return {S,html:out.join(''),typed};
+  return {S,msgs:out,typed};
 }
 function cursorTarget(t){
   if(t>=14.6&&t<16.6)return ['[data-ap="PR"]',14.6,15.9];
@@ -119,17 +124,12 @@ function heroRender(){
   const t=Math.min(ht,HTOT),v=journeyView(t);
   $('heroProgress').style.width=Math.min(100,t/HTOT*100)+'%';$('heroBar').setAttribute('aria-valuenow',Math.round(t));$('heroBar').setAttribute('aria-valuetext',fmtT(t)+' trên '+fmtT(HTOT));
   $('heroClock').textContent=fmtT(t)+' / '+fmtT(HTOT);$('filmTime').textContent=clockOf(t);
-  const wq=[ ...v.html.matchAll(/style="opacity:[^"]*"/g)].length;
-  const key=v.html.length+'|'+v.typed.length+'|'+JSON.stringify(v.S)+'|'+Math.round(t*12);
-  if(key!==hKey){hKey=key;
-    const log=$('cjLog'),nearEnd=true;log.innerHTML=v.html;log.scrollTop=log.scrollHeight;
-    $('cjSide').innerHTML=sidePanel(v.S);
-    const ci=$('composeText');ci.value=v.typed;ci.placeholder='Hỏi AgentFlow về doanh nghiệp…';ci.className=v.typed?'typing-in':'';
-    const hint=$('cjHint');hint.textContent=t>=SUMMARY_T+3?'Hết hành trình. Bấm “Tự thao tác” để thử như CEO.':'';
-  }
+  syncLog(v.msgs,true);setSide(v.S);
+  const ci=$('composeText');if(ci.value!==v.typed){ci.value=v.typed}ci.className=v.typed?'typing-in':'';
+  const hint=$('cjHint'),ht2=t>=SUMMARY_T+3?'Hết hành trình. Bấm “Tự thao tác như CEO” để thử như CEO.':'';if(hint.textContent!==ht2)hint.textContent=ht2;
   /* con trỏ chuột giả lập */
   const cur=$('heroCursor'),host=$('heroBrowser'),ct=cursorTarget(t);
-  if(ct){const el=$('cjLog').querySelector(ct[0]);if(el){const hr=host.getBoundingClientRect(),br=el.getBoundingClientRect();hPos={x:br.left-hr.left+br.width*.6,y:br.top-hr.top+br.height*.6}}
+  if(ct){const el=$('cjLog').querySelector(ct[0]);if(el){const hr=host.getBoundingClientRect(),br=el.getBoundingClientRect();const sc=window.cjScale||1;hPos={x:(br.left-hr.left+br.width*.6)/sc,y:(br.top-hr.top+br.height*.6)/sc}}
     if(hPos){const p=hease(hc((t-ct[1])/(ct[2]-ct[1]))),sx=hPos.x+160,sy=hPos.y+120;cur.style.opacity=1;cur.style.transform='translate('+(sx+(hPos.x-sx)*p)+'px,'+(sy+(hPos.y-sy)*p)+'px)';cur.classList.toggle('click',t>=ct[2]&&t<ct[2]+.4)}}
   else cur.style.opacity=0;
 }
@@ -145,8 +145,7 @@ const CHIPS=[['kpi','Tình hình kinh doanh'],['ap','Có gì cần tôi duyệt?
 function manRender(scroll){
   const S=man.S,out=[ai(GREET,'')];
   man.log.forEach((e,i)=>{if(e.u)out.push(me(e.u));else if(e.typing)out.push(thinking(['AgentFlow AI đang tổng hợp…'],1,false));else out.push(ai(e.t||'',e.w?W[e.w](S,1,false):''))});
-  const log=$('cjLog');log.innerHTML=out.join('');if(scroll)log.scrollTop=log.scrollHeight;
-  $('cjSide').innerHTML=sidePanel(S);
+  syncLog(out,scroll);setSide(S);
   $('cjChips').innerHTML=CHIPS.map(([k,l])=>'<button type="button" data-ask="'+k+'">'+l+'</button>').join('');
 }
 function manAsk(text,forceKey){
@@ -184,6 +183,11 @@ if(new URLSearchParams(location.search).get('mode')==='manual')enterManual();
 $('heroPlay').textContent=hPlaying?'Ⅱ':'▶';setModeUI();
 requestAnimationFrame(heroLoop);
 $('cjLog').addEventListener('click',()=>{if(hMode==='journey'&&hPlaying){hPlaying=false;$('heroPlay').textContent='▶';$('heroPlay').setAttribute('aria-label','Phát')}});
+
+(function(){const frame=$('cjFrame'),cj=$('heroBrowser'),CW=1040,CH=585;
+  function fit(){if(innerWidth<=640){cj.style.transform='';cj.style.width='';cj.style.height='';frame.classList.add('flow');window.cjScale=1;return}
+    frame.classList.remove('flow');const sc=frame.clientWidth/CW;cj.style.width=CW+'px';cj.style.height=CH+'px';cj.style.transform='scale('+sc+')';window.cjScale=sc}
+  new ResizeObserver(fit).observe(frame);addEventListener('resize',fit);fit()})();
 
 const appVisuals={"CRM": ["Pipeline cơ hội", "Tiềm năng", "Báo giá", "Đàm phán", "95 triệu", "180 triệu", "420 triệu"], "SAL": ["Order-to-cash", "Báo giá", "Đơn bán", "Giao hàng", "QT-018", "SO-018", "DO-018"], "SVD": ["SLA monitor", "Phản hồi", "Đang xử lý", "Cảnh báo", "12 phút", "46 phút", "30 phút"], "PUR": ["Procure-to-pay", "Đề nghị mua", "Duyệt ngân sách", "Đơn mua", "PR-024", "180 triệu", "PO-143"], "INV": ["Quản lý tồn kho", "Kho HCM", "Kho HN", "Tồn khả dụng", "6 laptop", "18 màn hình", "Theo vị trí"], "LOG": ["Theo dõi vận đơn", "Lấy hàng", "Vận chuyển", "Giao nhận", "08:30", "14:20", "Chờ POD"], "MFG": ["Lệnh sản xuất MO-041", "Xuất vật tư", "Gia công", "Kiểm tra QC", "BOM", "WIP · 62%", "Chờ QC"], "ACC": ["Đối chiếu 3 chiều", "Purchase order", "Goods receipt", "Invoice", "PO-143", "GR-028", "VB-331"], "BUD": ["Kiểm soát ngân sách IT", "Ngân sách", "Cam kết & chi", "Khả dụng", "1,2 tỷ", "780 triệu", "420 triệu"], "AST": ["Vòng đời tài sản", "Tiếp nhận", "Bàn giao", "Bảo trì", "LT-2041", "IT → HR", "Lịch bảo trì"], "CTR": ["Vòng đời hợp đồng", "Soạn thảo", "Phê duyệt", "Gia hạn", "CTR-208", "Điều khoản", "Còn 7 ngày"], "HRM": ["Onboarding Nguyễn Anh", "Hồ sơ", "Cấp tài sản", "Đào tạo", "Đã tạo", "Chờ laptop", "05/12"], "PRJ": ["Milestones · ERP rollout", "Thiết kế", "Triển khai", "UAT", "100%", "85%", "76%"], "OFF": ["Approval inbox", "Đề nghị mua", "Công tác", "Hành chính", "PR-024", "TRV-011", "ADM-208"], "KMS": ["Kho tri thức", "Chính sách", "Hướng dẫn", "Quy trình", "v2.4", "v1.9", "v3.1"], "BI": ["Báo cáo điều hành", "Doanh thu", "Thu hồi công nợ", "Mục tiêu", "24,8 tỷ", "91%", "25 tỷ"], "PTL": ["Cổng tự phục vụ", "Nhân viên", "Nhà cung cấp", "Khách hàng", "ESS-108", "VND-019", "Tra cứu"]};
 function professionalVisual(code){let v=appVisuals[code];let specialized='';if(code==='CRM'){specialized=`<div class="pv-kanban">${[1,2,3].map((k,i)=>`<div><small>${v[k]}</small><article><b>${['Dịch vụ định kỳ','Nâng cấp hạ tầng','Hợp đồng phân phối'][i]}</b><span>${v[k+3]}</span><div class="pv-person"><i>${['A','L','M'][i]}</i>${['An','Lan','Minh'][i]}</div></article></div>`).join('')}</div>`}else if(code==='ACC'){specialized=`<div class="pv-docs">${[1,2,3].map(k=>`<div>${appMark(k===1?'PUR':k===2?'INV':'ACC',true)}<small>${v[k]}</small><b>${v[k+3]}</b><span>12 × 15.000.000 ₫</span></div>`).join('')}</div><div class="pv-ok">✓ Dữ liệu mẫu khớp số lượng và giá trị · Chờ xác nhận</div>`}else if(code==='BUD'||code==='BI'||code==='PRJ'||code==='MFG'||code==='INV'){specialized=`<div class="pv-bars">${[1,2,3].map((k,i)=>`<div><span>${v[k]}</span><div><i style="width:${(code==='BUD'?[100,65,35]:code==='PRJ'?[100,85,76]:code==='MFG'?[100,62,12]:[85,64,48])[i]}%"></i></div><b>${v[k+3]}</b></div>`).join('')}</div>`}else{specialized=`<div class="pv-process">${[1,2,3].map((k,i)=>`<div><span class="pv-num ${i===0?'done':i===1?'active':''}">${i===0?'✓':i+1}</span><b>${v[k]}</b><small>${v[k+3]}</small></div>`).join('')}</div>`}return `<div class="pv"><div class="pv-heading"><b>${v[0]}</b><span>Workspace / ${code}</span></div>${specialized}</div>`}
