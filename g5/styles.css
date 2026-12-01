@@ -56,51 +56,85 @@
 .fd-metric.sk,.fd-doc.sk,.fd-status.sk{opacity:.18;filter:blur(3px)}
 .fd-metric.in,.fd-doc.in,.fd-status.in{transition:opacity .5s,filter .5s}
 #heroClock{font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 4px}
-/* ================= Ecosystem ================= */
+
+/* ================= Architecture (isometric) + Ecosystem (tile grid) ================= */
+.arch{background:#07103a;color:#fff;position:relative;overflow:hidden}
+.arch:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(120,160,255,.16) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+.arch .wrap{position:relative}
+.arch h2{color:#fff}.arch .lead{color:rgba(255,255,255,.72)}.arch .eyebrow{color:#7fe3ff}
+.arch-head{max-width:760px;margin-bottom:34px}
+.arch-stage{position:relative;width:100%}
+.arch-inner{position:absolute;left:0;top:0;width:1200px;height:700px;transform-origin:0 0}
+.arch-svg{position:absolute;inset:0;width:1200px;height:700px;overflow:visible}
+.arch-svg .vc{stroke:rgba(140,180,255,.5);stroke-width:1.5;stroke-dasharray:3 5;fill:none}
+.arch-svg .slab{cursor:pointer;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s,filter .3s;outline:none}
+.arch-svg .st{font:700 15px Inter;letter-spacing:.14em;fill:#fff;pointer-events:none}
+.arch-inner.has .slab{filter:brightness(.55) saturate(.8)}
+.arch-inner.has .slab.on{opacity:1;transform:translateY(-14px);filter:drop-shadow(0 0 22px rgba(80,160,255,.55)) brightness(1)}
+.arch-svg .lead path{fill:none;stroke:rgba(140,180,255,.45);stroke-width:1.2}.arch-svg .lead rect{fill:#5b8dff}
+.arch-inner.has .lead:not(.on){opacity:.25}.arch-svg .lead.on path{stroke:#9fd0ff;stroke-width:1.8}.arch-svg .lead.on rect{fill:#7fe3ff}
+.acard{position:absolute;width:330px;text-align:left;border:0;border-left:2px solid var(--ac);background:rgba(18,46,130,.55);color:#fff;padding:14px 16px 15px;transition:background .25s,transform .25s,opacity .25s;display:block}
+.acard.r{left:870px}.acard.l{left:0}
+.acard .at{display:block;font:700 12px Inter;letter-spacing:.12em;text-transform:uppercase}
+.acard i{display:block;font:600 10.5px Inter;font-style:normal;letter-spacing:.08em;color:var(--ac);margin-top:3px}
+.acard .ad{display:block;font-size:13px;line-height:1.55;color:rgba(255,255,255,.78);margin-top:8px}
+.arch-inner.has .acard:not(.on){opacity:.45}.acard.on{background:rgba(30,80,200,.75);transform:translateX(-3px)}.acard.r.on{transform:translateX(3px)}
+.ahead{position:absolute;width:330px;padding:10px 16px;background:#1b4aa8;font:700 11px Inter;letter-spacing:.2em;text-transform:uppercase}
+.ahead.r{left:870px}.ahead.l{left:0}
+.arch-list{display:none}
+@media(max-width:860px){.arch-stage{display:none}.arch-list{display:grid;gap:10px}.acard.m{position:static;width:auto;background:rgba(255,255,255,.06)}}
+/* ---- ecosystem ---- */
 .eco{background:#0a1030;color:#fff;position:relative;overflow:hidden}
 .eco:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
 .eco .wrap{position:relative}
 .eco h2{color:#fff}.eco .lead,.eco .heading>p{color:rgba(255,255,255,.72)}.eco .eyebrow{color:#7fe3ff}
 .eco-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.eco-chips button{display:grid;text-align:left;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#fff;border-radius:12px;padding:9px 14px;transition:.2s}
+.eco-chips button{display:grid;text-align:left;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#fff;border-radius:12px;padding:9px 14px;transition:.2s;align-content:center}
 .eco-chips button b{font-size:13px}.eco-chips button small{font-size:11px;color:rgba(255,255,255,.62)}
 .eco-chips button:hover{border-color:#fff}
 .eco-chips button.on{background:#fff;color:#0a1030;border-color:#fff}.eco-chips button.on small{color:#51607a}
-.eco-chips button[data-f=""]{align-content:center}
-.eco-chips .play{margin-left:auto;background:var(--cyan);color:#00163D;border-color:var(--cyan);font-weight:800;font-size:13px;align-content:center}
+.eco-chips .play{margin-left:auto;background:var(--cyan);color:#00163D;border-color:var(--cyan);font-weight:800;font-size:13px}
 .eco-chips .play:disabled{opacity:.35;cursor:not-allowed}
-.eco-stage{position:relative;width:100%}
-.eco-inner{position:absolute;left:0;top:0;width:1200px;height:730px;transform-origin:0 0}
-.eco-spokes,.eco-flow{position:absolute;inset:0;width:1200px;height:730px}
-.eco-spokes path{stroke:rgba(255,255,255,.16);stroke-width:1.5;stroke-dasharray:3 7;fill:none}
-.eco-flow{z-index:3;pointer-events:none}
-.eco-flow .e{fill:none;stroke:rgba(16,203,255,.5);stroke-width:2.5;stroke-dasharray:7 7;opacity:.65}
-.eco-flow .e.done{stroke:#10CBFF;stroke-dasharray:none;opacity:.9}
-.eco-flow .e.act{stroke:#fff;stroke-width:3;stroke-dasharray:9 7;opacity:1;animation:ecodash 1s linear infinite}
-@keyframes ecodash{to{stroke-dashoffset:-32}}
-.eco-flow .dot{fill:#fff;filter:drop-shadow(0 0 6px #10CBFF)}
-.eco-panel{position:absolute;height:170px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(255,255,255,.045);padding:14px 0 0 18px;z-index:1}
-.eco-panel span{font:700 10px 'Inter';letter-spacing:.12em;text-transform:uppercase;color:var(--ac);display:block}
-.eco-panel small{font-size:12px;color:rgba(255,255,255,.55)}
-.eco-hub{position:absolute;left:520px;top:292px;width:160px;display:grid;gap:6px;z-index:2}
-.eco-hub button{border:0;border-radius:16px;padding:12px 10px;text-align:center;color:#fff;transition:transform .2s,box-shadow .2s}
-.eco-hub button b{display:block;font-size:13px;line-height:1.2}.eco-hub button small{display:block;font-size:9.5px;opacity:.78;line-height:1.35;margin-top:3px}
-.eco-ai{background:linear-gradient(135deg,#6b4df0,#9b6dff)}.eco-core{background:linear-gradient(135deg,#001AAD,#2540d6);box-shadow:0 20px 50px -18px rgba(16,203,255,.6)}
-.eco-core svg{width:14px;height:22px;fill:var(--cyan);display:block;margin:0 auto 3px}
-.eco-hub button:hover{transform:translateY(-2px)}
-.eco-tile{position:absolute;z-index:4;width:86px;border:0;background:none;padding:0;color:#fff;text-align:center;transition:transform .25s,opacity .25s,filter .25s}
-.eco-tile .lg{display:block}
-.eco-tile .mark.appmark{width:66px;height:66px;margin:0 auto;display:block;background:none;border-radius:0;overflow:visible;transition:transform .25s,filter .25s}
-.eco-tile .mark.appmark:after{display:none}.eco-tile .mark.appmark svg{width:66px;height:66px;stroke:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
-.eco-tile b{display:block;font:700 11px 'Inter';letter-spacing:.06em;margin-top:6px;color:rgba(255,255,255,.85)}
-.eco-tile:hover .mark.appmark{transform:translateY(-4px) scale(1.06)}
-.eco-tile.dim{opacity:.28;filter:grayscale(.6)}
-.eco-tile.sel .mark.appmark{transform:translateY(-4px) scale(1.1)}.eco-tile.sel b{color:var(--cyan)}
-.eco-tile.pulse .mark.appmark{animation:ecopulse 1s ease-in-out infinite}
-@keyframes ecopulse{50%{transform:scale(1.14)}}
-.eco-tile .bd{position:absolute;right:2px;top:-6px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:#0a1030;font:800 11px/20px Inter;font-style:normal;display:none;padding:0 5px}
-.eco-tile.has .bd{display:block}
-.eco-list{display:none}
+.eco-map{display:grid;grid-template-columns:1fr 1.1fr 1fr;grid-template-areas:"d0 ax1 d1" "ax2 d2 ax3" "d3 ax4 d4";gap:14px;align-items:stretch}
+.eco-map .d0{grid-area:d0}.eco-map .d1{grid-area:d1}.eco-map .d2{grid-area:d2}.eco-map .d3{grid-area:d3}.eco-map .d4{grid-area:d4}
+.eco-map .axis:nth-of-type(1){grid-area:ax1}.eco-map .axis:nth-of-type(2){grid-area:ax2}.eco-map .axis:nth-of-type(3){grid-area:ax3}.eco-map .axis:nth-of-type(4){grid-area:ax4}
+.axis{align-self:center;display:flex;gap:10px;align-items:center;justify-content:center;text-align:left;border:1px dashed rgba(255,255,255,.22);background:transparent;color:rgba(255,255,255,.78);border-radius:14px;padding:10px 14px;font-size:12px;line-height:1.45;transition:.2s}
+.axis i{font-style:normal;font-size:18px;color:#7fe3ff;flex:none}
+.axis:hover,.axis:focus-visible{border-color:#7fe3ff;color:#fff;background:rgba(127,227,255,.08)}
+.dcard{border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.04);padding:18px;transition:box-shadow .3s,border-color .3s,opacity .3s,background .3s}
+.dcard header{display:flex;gap:12px;align-items:center}
+.dcard .no{font:800 12px Inter;color:var(--ac);border:1px solid var(--ac);border-radius:8px;padding:3px 7px}
+.dcard header b{display:block;font-size:15px}.dcard header small{font-size:11px;color:rgba(255,255,255,.55)}
+.dcard .dtag{font-size:12.5px;color:rgba(255,255,255,.6);margin:10px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tiles.n3{grid-template-columns:repeat(3,1fr)}
+.d2 .tiles{grid-template-columns:repeat(4,1fr)}
+.etile{position:relative;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);border-radius:14px;padding:12px 6px 10px;color:#fff;text-align:center;transition:transform .25s,background .25s,border-color .25s,opacity .25s,filter .25s}
+.etile .lg{display:block}
+.etile .mark.appmark{width:52px;height:52px;margin:0 auto;display:block;background:none;border-radius:0;overflow:visible}
+.etile .mark.appmark:after{display:none}.etile .mark.appmark svg{width:52px;height:52px;stroke:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+.etile b{display:block;font-size:11.5px;font-weight:650;margin-top:8px;line-height:1.25}
+.etile small{display:block;font:700 10px Inter;letter-spacing:.08em;color:rgba(255,255,255,.45);margin-top:2px}
+.etile:hover{transform:translateY(-3px);background:rgba(255,255,255,.1);border-color:var(--ac)}
+.etile.sel{border-color:#fff;background:rgba(255,255,255,.12)}
+.etile.dim{opacity:.25;filter:grayscale(.6)}
+.etile.pulse{animation:ecopulse 1s ease-in-out infinite;border-color:var(--cyan)}
+@keyframes ecopulse{50%{transform:scale(1.07)}}
+.etile .bd{position:absolute;right:6px;top:-7px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:#0a1030;font:800 11px/20px Inter;font-style:normal;display:none;padding:0 5px}
+.etile.has .bd{display:block}
+.eco-map.focus .dcard:not(.hot){opacity:.45}
+.dcard.hot{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 0 46px -6px var(--ac);background:rgba(255,255,255,.07)}
+.dcard.flowoff{opacity:.35}.axis.flowoff{opacity:.3}
+.d2{border-color:rgba(183,155,255,.5);background:linear-gradient(160deg,rgba(120,80,240,.16),rgba(255,255,255,.03))}
+.fin-links{display:grid;gap:6px;margin-top:14px}
+.fl{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:11.5px;transition:background .2s}
+.fl:hover{background:rgba(255,255,255,.1)}
+.fl i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-top:5px}
+.fl b{display:block;font-size:11.5px}.fl small{color:rgba(255,255,255,.62);font-size:11px}
+.eco-base{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.base{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 20px;text-align:left;color:#fff;transition:.25s}
+.base b{display:block;font-size:14px}.base small{font-size:12px;color:rgba(255,255,255,.7)}
+.base.ai{background:linear-gradient(135deg,rgba(120,80,240,.35),rgba(120,80,240,.08))}.base.core{background:linear-gradient(135deg,rgba(0,26,173,.6),rgba(37,64,214,.15))}
+.base:hover,.base.sel{border-color:#fff;transform:translateY(-2px)}
 .eco-detail{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:22px}
 .eco-detail:has(.eco-card:only-child){grid-template-columns:1fr}
 .eco-card{border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(255,255,255,.06);padding:22px}
@@ -108,7 +142,7 @@
 .eco-card-h{display:flex;gap:14px;align-items:center;margin-bottom:6px}.eco-card-h .mark.appmark{width:56px;height:56px;background:none;border-radius:0;overflow:visible}.eco-card-h .mark.appmark:after{display:none}.eco-card-h .mark.appmark svg{width:56px;height:56px;stroke:none}
 .eco-in{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;align-items:center;font-size:12px;color:rgba(255,255,255,.7)}.eco-in button{border:1px solid rgba(255,255,255,.3);background:none;color:#fff;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:650}.eco-in button:hover{background:#fff;color:#0a1030}
 .eco-card .button.secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.4);margin-top:6px}.eco-card .button.secondary:hover{background:#fff;color:#0a1030}
-.eco-mods{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;font-size:13px;color:rgba(255,255,255,.85)}.eco-mods li{display:flex;gap:8px}.eco-mods i{font:700 10px 'Inter';font-style:normal;color:var(--cyan);min-width:58px;padding-top:3px}
+.eco-mods{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;font-size:13px;color:rgba(255,255,255,.85)}.eco-mods li{display:flex;gap:8px}.eco-mods i{font:700 10px Inter;font-style:normal;color:var(--cyan);min-width:58px;padding-top:3px}
 .eco-steps ol{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
 .eco-steps button{display:flex;gap:12px;text-align:left;width:100%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);border-radius:10px;padding:9px 12px;color:rgba(255,255,255,.78);transition:.2s}
 .eco-steps button:hover{border-color:rgba(255,255,255,.4)}
@@ -117,16 +151,9 @@
 .eco-steps button.on{background:#fff;border-color:#fff}.eco-steps button.on b{color:#0a1030}.eco-steps button.on small{color:#51607a}.eco-steps button.on .n{background:var(--brand);color:#fff}
 .eco-steps button.done .n{background:var(--cyan);color:#00163D}
 .eco .ent-note{color:rgba(255,255,255,.5)}
-@media(max-width:1000px){.eco-detail{grid-template-columns:1fr}}
-@media(max-width:760px){
- .eco-stage{display:none}.eco-list{display:grid;gap:14px}
- .eco-lgroup{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px;background:rgba(255,255,255,.045)}
- .eco-lgroup h4{font:700 10px 'Inter';letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
- .eco-lgroup>div{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
- .eco-tile.m{position:relative;width:auto}.eco-tile.m .mark.appmark,.eco-tile.m .mark.appmark svg{width:54px;height:54px}
- .eco-chips .play{margin-left:0}.eco-mods{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){.eco-flow .e.act,.eco-tile.pulse .mark.appmark{animation:none}}
+@media(max-width:1000px){.eco-map{grid-template-columns:1fr 1fr;grid-template-areas:"d0 d1" "ax1 ax1" "d2 d2" "ax2 ax3" "d3 d4" "ax4 ax4"}.eco-detail{grid-template-columns:1fr}}
+@media(max-width:700px){.eco-map{grid-template-columns:1fr;grid-template-areas:"d0" "ax1" "d1" "ax2" "d2" "ax3" "d3" "ax4" "d4"}.eco-base{grid-template-columns:1fr}.eco-chips .play{margin-left:0}.eco-mods{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(3,1fr)}.d2 .tiles{grid-template-columns:repeat(4,1fr)}.etile b{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){.etile.pulse{animation:none}.arch-svg .slab{transition:none}}
 /* logo mini app mới */
 .mark.appmark{background:none;border-radius:22%;overflow:visible}.mark.appmark:after{display:none}.mark.appmark svg{width:100%;height:100%;stroke:none;stroke-width:0;fill:initial}
 

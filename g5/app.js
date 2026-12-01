@@ -90,7 +90,6 @@ const qt=new URLSearchParams(location.search).get('t');if(qt!==null){ht=+qt;hPla
 $('heroPlay').textContent=hPlaying?'Ⅱ':'▶';
 requestAnimationFrame(heroLoop);
 
-$('archTop').innerHTML=mark('spark')+' AgentFlow AI · Trợ lý & tác vụ';$('archApps').innerHTML=domains.map(d=>`<div>${mark(d.icon,true)}<b>${d.short}</b><small>${d.apps.length} app</small></div>`).join('');$('archList').innerHTML=[['layers','Lõi dùng chung','Một hệ thống dữ liệu gốc, phân quyền và workflow.'],['network','Business Ontology','Liên kết đối tượng, quy trình, chính sách và chỉ số.'],['spark','AI trong ngữ cảnh','Trợ lý có thể truy xuất và chuẩn bị hành động được kiểm soát.']].map(([i,t,d])=>`<div>${mark(i,true)}<section><b>${t}</b><p>${d}</p></section></div>`).join('');
 const appVisuals={"CRM": ["Pipeline cơ hội", "Tiềm năng", "Báo giá", "Đàm phán", "95 triệu", "180 triệu", "420 triệu"], "SAL": ["Order-to-cash", "Báo giá", "Đơn bán", "Giao hàng", "QT-018", "SO-018", "DO-018"], "SVD": ["SLA monitor", "Phản hồi", "Đang xử lý", "Cảnh báo", "12 phút", "46 phút", "30 phút"], "PUR": ["Procure-to-pay", "Đề nghị mua", "Duyệt ngân sách", "Đơn mua", "PR-024", "180 triệu", "PO-143"], "INV": ["Quản lý tồn kho", "Kho HCM", "Kho HN", "Tồn khả dụng", "6 laptop", "18 màn hình", "Theo vị trí"], "LOG": ["Theo dõi vận đơn", "Lấy hàng", "Vận chuyển", "Giao nhận", "08:30", "14:20", "Chờ POD"], "MFG": ["Lệnh sản xuất MO-041", "Xuất vật tư", "Gia công", "Kiểm tra QC", "BOM", "WIP · 62%", "Chờ QC"], "ACC": ["Đối chiếu 3 chiều", "Purchase order", "Goods receipt", "Invoice", "PO-143", "GR-028", "VB-331"], "BUD": ["Kiểm soát ngân sách IT", "Ngân sách", "Cam kết & chi", "Khả dụng", "1,2 tỷ", "780 triệu", "420 triệu"], "AST": ["Vòng đời tài sản", "Tiếp nhận", "Bàn giao", "Bảo trì", "LT-2041", "IT → HR", "Lịch bảo trì"], "CTR": ["Vòng đời hợp đồng", "Soạn thảo", "Phê duyệt", "Gia hạn", "CTR-208", "Điều khoản", "Còn 7 ngày"], "HRM": ["Onboarding Nguyễn Anh", "Hồ sơ", "Cấp tài sản", "Đào tạo", "Đã tạo", "Chờ laptop", "05/12"], "PRJ": ["Milestones · ERP rollout", "Thiết kế", "Triển khai", "UAT", "100%", "85%", "76%"], "OFF": ["Approval inbox", "Đề nghị mua", "Công tác", "Hành chính", "PR-024", "TRV-011", "ADM-208"], "KMS": ["Kho tri thức", "Chính sách", "Hướng dẫn", "Quy trình", "v2.4", "v1.9", "v3.1"], "BI": ["Báo cáo điều hành", "Doanh thu", "Thu hồi công nợ", "Mục tiêu", "24,8 tỷ", "91%", "25 tỷ"], "PTL": ["Cổng tự phục vụ", "Nhân viên", "Nhà cung cấp", "Khách hàng", "ESS-108", "VND-019", "Tra cứu"]};
 function professionalVisual(code){let v=appVisuals[code];let specialized='';if(code==='CRM'){specialized=`<div class="pv-kanban">${[1,2,3].map((k,i)=>`<div><small>${v[k]}</small><article><b>${['Dịch vụ định kỳ','Nâng cấp hạ tầng','Hợp đồng phân phối'][i]}</b><span>${v[k+3]}</span><div class="pv-person"><i>${['A','L','M'][i]}</i>${['An','Lan','Minh'][i]}</div></article></div>`).join('')}</div>`}else if(code==='ACC'){specialized=`<div class="pv-docs">${[1,2,3].map(k=>`<div>${appMark(k===1?'PUR':k===2?'INV':'ACC',true)}<small>${v[k]}</small><b>${v[k+3]}</b><span>12 × 15.000.000 ₫</span></div>`).join('')}</div><div class="pv-ok">✓ Dữ liệu mẫu khớp số lượng và giá trị · Chờ xác nhận</div>`}else if(code==='BUD'||code==='BI'||code==='PRJ'||code==='MFG'||code==='INV'){specialized=`<div class="pv-bars">${[1,2,3].map((k,i)=>`<div><span>${v[k]}</span><div><i style="width:${(code==='BUD'?[100,65,35]:code==='PRJ'?[100,85,76]:code==='MFG'?[100,62,12]:[85,64,48])[i]}%"></i></div><b>${v[k+3]}</b></div>`).join('')}</div>`}else{specialized=`<div class="pv-process">${[1,2,3].map((k,i)=>`<div><span class="pv-num ${i===0?'done':i===1?'active':''}">${i===0?'✓':i+1}</span><b>${v[k]}</b><small>${v[k+3]}</small></div>`).join('')}</div>`}return `<div class="pv"><div class="pv-heading"><b>${v[0]}</b><span>Workspace / ${code}</span></div>${specialized}</div>`}
 let domain=0,selected='CRM';function renderApps(){let d=domains[domain],a=APPS[selected];$('domainTabs').innerHTML=domains.map((d,i)=>`<button class="domain-tab ${i===domain?'active':''}" data-domain="${i}" aria-pressed="${i===domain}">${mark(d.icon,true)}<span>${d.name}</span></button>`).join('');$('appList').innerHTML=d.apps.map(c=>`<button class="app-card ${c===selected?'active':''}" data-app="${c}" aria-pressed="${c===selected}">${appMark(c)}<span><b>${APPS[c].name}</b><small>${c} · ${APPS[c].modules.length} module</small></span></button>`).join('');$('appInfo').innerHTML=`${appMark(selected)}<h3>${a.name}</h3><p>${a.desc}</p><div class="label" style="margin-top:16px">Module trong blueprint</div><ul class="modulelist">${modulePreview(a).map(m=>`<li class="${m.id===focusModule?'hit':''}"><span>${esc(m.name)}</span><span class="tag gray">${esc(m.priority)}</span></li>`).join('')}</ul><button class="button secondary small" style="margin-top:14px;white-space:normal" data-module-list>Xem đủ ${a.modules.length} module</button>`;$('appWindowTitle').textContent='AgentFlow / '+a.name;$('appScreen').innerHTML=`<div class="app-shell">${sidebar(selected)}<div class="work-main">${toolbar(esc(a.title),esc(a.code)+' · Workspace minh họa')}${professionalVisual(selected)}<div class="filterbar"><input id="appSearch" placeholder="Tìm trong danh sách…" aria-label="Tìm kiếm dữ liệu"><button class="iconbtn" id="clearAppSearch">Xóa</button><span class="tiny" id="appCount">${a.rows.length} bản ghi</span></div><div id="appTable">${table(a.cols,a.rows)}</div><div class="panel"><div class="panel-title"><b>${mark('spark',true)} &nbsp; AgentFlow AI</b></div><p style="font-size:12px">Xem ngữ cảnh nghiệp vụ của ${esc(a.name.toLowerCase())} và các chứng từ liên quan qua dữ liệu dùng chung.</p><a href="#ai" class="button secondary small" style="margin-top:8px">Thử AI Assistant →</a></div></div></div>`;$('appSearch').oninput=()=>{let v=$('appSearch').value.toLowerCase();let rows=a.rows.filter(r=>r.join(' ').toLowerCase().includes(v));$('appTable').innerHTML=rows.length?table(a.cols,rows):'<div class="panel">Không có bản ghi phù hợp.</div>';$('appCount').textContent=rows.length+' bản ghi'};$('clearAppSearch').onclick=()=>{$('appSearch').value='';$('appSearch').dispatchEvent(new Event('input'));$('appSearch').focus()};}
@@ -217,10 +216,9 @@ function dialogOpen(title,html){$('dialogTitle').textContent=title;$('dialogBody
     f.elements.name.focus()});
 })();
 
-/* ===== Ecosystem: 17 mini app quanh lõi AgentFlow, luồng theo ma trận tích hợp ===== */
+/* ===== Ecosystem (kiểu lưới tile như Base): 5 miền, Tài chính là điểm hội tụ, 8 trục trao đổi theo Product Blueprint ===== */
 (function(){
-  const W=1200,H=730,HUB=[600,372];
-  const DOMS=[{c:'#7FA2FF',en:'Customer & Revenue',at:[600,122]},{c:'#4ADE9E',en:'Supply Chain',at:[1014,300]},{c:'#B79BFF',en:'Finance',at:[862,598]},{c:'#FFB26A',en:'People & Operations',at:[338,598]},{c:'#59D0F0',en:'Knowledge & Intelligence',at:[186,300]}];
+  const DOMS=[{c:'#7FA2FF',en:'Customer & Revenue',tag:'Từ cơ hội đến thu tiền'},{c:'#4ADE9E',en:'Supply Chain',tag:'Từ nhu cầu đến nhập kho'},{c:'#B79BFF',en:'Finance',tag:'Điểm hội tụ của dòng tiền'},{c:'#FFB26A',en:'People & Operations',tag:'Con người và công việc'},{c:'#59D0F0',en:'Knowledge & Intelligence',tag:'Tri thức, báo cáo, cổng'}];
   const FLOWS=[
    {id:'o2c',name:'Order-to-Cash',sub:'Từ cơ hội đến thu tiền',edges:[['CRM','SAL','Cơ hội chuyển sang thắng → tạo báo giá nháp','CRM-03 → SAL-03'],['SAL','INV','Đơn bán được duyệt → giữ hàng','SAL-04 → INV-06'],['SAL','LOG','Phiếu giao được xác nhận → lập kế hoạch giao','SAL-05 → LOG-01'],['SAL','ACC','Xuất hóa đơn → hóa đơn điện tử, bút toán doanh thu, công nợ phải thu','SAL-04 → ACC-06'],['ACC','CRM','Thu tiền được đối chiếu → cập nhật hồ sơ khách','ACC-05 → CRM-02'],['SAL','HRM','Đơn hoàn tất → tính hoa hồng đưa vào lương','SAL-04 → HRM-08']]},
    {id:'p2p',name:'Procure-to-Pay',sub:'Từ đề nghị mua đến thanh toán',edges:[['INV','PUR','Tồn dưới định mức → sinh đề nghị mua','INV-06 → PUR-02'],['PUR','BUD','Đề nghị mua gửi duyệt → kiểm tra và giữ ngân sách','PUR-02 → BUD-02'],['PUR','INV','Nhận hàng → nhập kho, cập nhật giá vốn','PUR-06 → INV-02'],['PUR','ACC','Khớp 3 chiều thành công → công nợ phải trả, bút toán','PUR-07 → ACC-04'],['PUR','AST','Nhận công cụ, tài sản → ghi tăng tài sản','PUR-07 → AST-02']]},
@@ -229,50 +227,86 @@ function dialogOpen(title,html){$('dialogTitle').textContent=title;$('dialogBody
    {id:'r2r',name:'Record-to-Report',sub:'Từ ghi sổ đến báo cáo',edges:[['AST','ACC','Chạy khấu hao, phân bổ → bút toán khấu hao','AST-06 → ACC-02'],['ACC','BI','Khóa kỳ → đồng bộ dữ liệu báo cáo','ACC-10 → BI-05'],['ACC','BUD','Khóa kỳ → so sánh kế hoạch và thực tế','ACC-10 → BUD-04']]}];
   const CORE=['Tổ chức và pháp nhân','Đối tác (Party)','Danh mục hàng hóa, dịch vụ','Danh mục dùng chung','Người dùng và phân quyền','Workflow và phê duyệt','Form và trường tùy biến','Đánh số chứng từ','Hoạt động và cộng tác','Thông báo','Event bus và tích hợp','Nhật ký kiểm toán','Nhập xuất dữ liệu','Quản trị hệ thống'];
   const AIM=['Ontology nghiệp vụ','Knowledge graph','Chỉ mục ngữ nghĩa','Trợ lý hội thoại','Thư viện tool và hành động','Agent tự động','Cảnh báo chủ động','Bảo mật và quản trị AI'];
-  const pos={},tiles=[];
-  domains.forEach((d,di)=>{const [cx,cy]=DOMS[di].at,n=d.apps.length,span=n*86+(n-1)*16,x0=cx-span/2;d.apps.forEach((c,i)=>{pos[c]=[x0+i*102+43,cy+28];tiles.push({c,di,x:pos[c][0],y:pos[c][1]})})});
-  const inner=$('ecoInner'),stage=$('ecoStage'),list=$('ecoList'),det=$('ecoDetail'),chips=$('ecoChips');
+  const AX={'cs':[[0,1],'↔','đơn bán → xuất, PR'],'cp':[[0,3],'↕','Phụ trách khách, agent; doanh số → KPI, hoa hồng'],'sk':[[1,4],'↕','Quy trình duyệt mua; BI đọc tồn kho'],'pk':[[3,4],'↔','quy chế, đào tạo']};
+  const FIN=[[0,'Khách hàng → Tài chính','hóa đơn → phải thu, doanh thu, thu tiền'],[1,'Chuỗi cung ứng → Tài chính','nhập, xuất → giá vốn; hóa đơn NCC → phải trả'],[3,'Con người → Tài chính','lương → bút toán; cấp phát tài sản'],[4,'Tài chính ↔ Tri thức','sổ cái → BI, BUD; kế hoạch so thực tế']];
+  const map=$('ecoMap'),chips=$('ecoChips'),det=$('ecoDetail');
   let flow=null,sel=null,step=-1,timer=null,part=null;
-  /* khung nền: panel miền, trục từ lõi, lõi/AI */
-  let h='<svg class="eco-spokes" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+DOMS.map(d=>'<path d="M'+HUB[0]+' '+HUB[1]+' L'+d.at[0]+' '+d.at[1]+'"/>').join('')+'</svg>';
-  DOMS.forEach((d,di)=>{const n=domains[di].apps.length,w=n*86+(n-1)*16+44;h+='<div class="eco-panel" style="left:'+(d.at[0]-w/2)+'px;top:'+(d.at[1]-72)+'px;width:'+w+'px;--ac:'+d.c+'"><span>0'+(di+1)+' · '+d.en+'</span><small>'+domains[di].name+'</small></div>'});
-  h+='<div class="eco-hub"><button type="button" class="eco-ai" data-part="ai" aria-label="Lớp AI, 8 module"><b>AI</b><small>Ontology · Knowledge graph · Agent</small></button><button type="button" class="eco-core" data-part="core" aria-label="Nền tảng lõi CORE, 14 module"><svg viewBox="0 0 18 30" aria-hidden="true"><circle cx="12" cy="3" r="2.5"/><path d="M9 7h9l-8 9h6L1 30l5-12H0z"/></svg><b>AgentFlow Core</b><small>Workflow · Phân quyền · Event bus · Audit</small></button></div>';
-  h+='<svg class="eco-flow" id="ecoFlow" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"></svg>';
-  tiles.forEach(t=>{h+='<button type="button" class="eco-tile" data-c="'+t.c+'" style="left:'+(t.x-43)+'px;top:'+(t.y-46)+'px;--ac:'+DOMS[t.di].c+'" aria-label="'+APPS[t.c].name+' ('+t.c+')"><span class="lg">'+appMark(t.c)+'</span><b>'+t.c+'</b><i class="bd"></i></button>'});
-  inner.innerHTML=h;
-  /* danh sách thu gọn cho điện thoại */
-  list.innerHTML=domains.map((d,di)=>'<div class="eco-lgroup" style="--ac:'+DOMS[di].c+'"><h4>0'+(di+1)+' · '+DOMS[di].en+'</h4><div>'+d.apps.map(c=>'<button type="button" class="eco-tile m" data-c="'+c+'" aria-label="'+APPS[c].name+' ('+c+')"><span class="lg">'+appMark(c)+'</span><b>'+c+'</b><i class="bd"></i></button>').join('')+'</div></div>').join('');
+  const tile=c=>'<button type="button" class="etile" data-c="'+c+'" aria-label="'+APPS[c].name+' ('+c+')"><span class="lg">'+appMark(c)+'</span><b>'+APPS[c].name+'</b><small>'+c+'</small><i class="bd"></i></button>';
+  const card=(di,extra)=>{const d=domains[di];return '<article class="dcard d'+di+'" data-d="'+di+'" style="--ac:'+DOMS[di].c+'"><header><span class="no">0'+(di+1)+'</span><div><b>'+d.name+'</b><small>'+DOMS[di].en+' · '+d.apps.length+' app</small></div></header><p class="dtag">'+DOMS[di].tag+'</p><div class="tiles n'+d.apps.length+'">'+d.apps.map(tile).join('')+'</div>'+(extra||'')+'</article>'};
+  const axis=k=>'<button type="button" class="axis" data-ax="'+k+'"><i>'+AX[k][1]+'</i><span>'+AX[k][2]+'</span></button>';
+  const fin='<div class="fin-links">'+FIN.map(([di,t,s])=>'<div class="fl" data-hot="'+di+'" style="--ac:'+DOMS[di].c+'"><i></i><span><b>'+t+'</b><small>'+s+'</small></span></div>').join('')+'</div>';
+  map.innerHTML=card(0)+axis('cs')+card(1)+axis('cp')+card(2,fin)+axis('sk')+card(3)+axis('pk')+card(4);
+  $('ecoBase').innerHTML='<button type="button" class="base ai" data-part="ai"><b>Lớp AI · 8 module</b><small>Ontology, knowledge graph, trợ lý, tool, agent, cảnh báo, quản trị AI</small></button><button type="button" class="base core" data-part="core"><b>Nền tảng lõi · 14 module</b><small>Master data, phân quyền, workflow, event bus, audit log, nhập xuất</small></button>';
   chips.innerHTML='<button type="button" class="on" data-f="">Tất cả</button>'+FLOWS.map(f=>'<button type="button" data-f="'+f.id+'"><b>'+f.name+'</b><small>'+f.sub+'</small></button>').join('')+'<button type="button" class="play" id="ecoPlay" disabled>▶ Chạy luồng</button>';
-  function fit(){const s=Math.min(1,stage.clientWidth/W);inner.style.transform='scale('+s+')';stage.style.height=(H*s)+'px'}
-  new ResizeObserver(fit).observe(stage);fit();
-  /* đường cong giữa hai app */
-  function curve(a,b,k){const A=pos[a],B=pos[b],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=HUB[0]-mx,dy=HUB[1]-my,off=k?0:0.0;return 'M'+A[0]+' '+(A[1]-6)+' Q'+(mx+dx*.28)+' '+(my+dy*.28)+' '+B[0]+' '+(B[1]-6)}
+  function hot(ds){map.classList.toggle('focus',!!ds);map.querySelectorAll('.dcard').forEach(c=>c.classList.toggle('hot',!!ds&&ds.includes(+c.dataset.d)))}
+  map.addEventListener('mouseover',e=>{const a=e.target.closest('.axis'),f=e.target.closest('[data-hot]'),c=e.target.closest('.dcard');if(a)hot(AX[a.dataset.ax][0]);else if(f)hot([+f.dataset.hot,2]);else if(c&&!flow)hot([+c.dataset.d])});
+  map.addEventListener('mouseleave',()=>hot(null));
+  map.addEventListener('focusin',e=>{const a=e.target.closest('.axis');if(a)hot(AX[a.dataset.ax][0])});map.addEventListener('focusout',()=>hot(null));
   function paint(){
     const F=FLOWS.find(f=>f.id===flow),on=new Set(),order={};
-    if(F){F.edges.forEach(([a,b])=>{[a,b].forEach(c=>{on.add(c);if(!(c in order))order[c]=Object.keys(order).length+1})})}
-    document.querySelectorAll('.eco-tile').forEach(t=>{const c=t.dataset.c;t.classList.toggle('dim',!!F&&!on.has(c));t.classList.toggle('sel',sel===c);const cur=F&&step>=0&&(F.edges[step][0]===c||F.edges[step][1]===c);t.classList.toggle('pulse',!!cur);const bd=t.querySelector('.bd');bd.textContent=F&&order[c]?order[c]:'';t.classList.toggle('has',!!(F&&order[c]))});
-    const fl=$('ecoFlow');
-    if(!F){fl.innerHTML=''}else{fl.innerHTML=F.edges.map(([a,b],i)=>{const d=curve(a,b),act=i===step,done=step>=0&&i<step;return '<path d="'+d+'" class="e'+(act?' act':'')+(done?' done':'')+'" id="ep'+i+'"/>'+(act?'<circle r="5" class="dot"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#ep'+i+'"/></animateMotion></circle>':'')}).join('')}
+    if(F)F.edges.forEach(([a,b])=>{[a,b].forEach(c=>{on.add(c);if(!(c in order))order[c]=Object.keys(order).length+1})});
+    document.querySelectorAll('.etile').forEach(t=>{const c=t.dataset.c;t.classList.toggle('dim',!!F&&!on.has(c));t.classList.toggle('sel',sel===c);const cur=F&&step>=0&&(F.edges[step][0]===c||F.edges[step][1]===c);t.classList.toggle('pulse',!!cur);t.classList.toggle('has',!!(F&&order[c]));t.querySelector('.bd').textContent=F&&order[c]?order[c]:''});
+    map.querySelectorAll('.dcard').forEach(c=>{const di=+c.dataset.d;c.classList.toggle('flowoff',!!F&&!domains[di].apps.some(a=>on.has(a)))});
+    map.querySelectorAll('.axis').forEach(a=>a.classList.toggle('flowoff',!!F));
     chips.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===(flow||'')));
     $('ecoPlay').disabled=!F;$('ecoPlay').textContent=timer?'Ⅱ Dừng':'▶ Chạy luồng';
+    document.querySelectorAll('.base').forEach(b=>b.classList.toggle('sel',b.dataset.part===part));
     detail()}
   function detail(){
     const F=FLOWS.find(f=>f.id===flow);let h='';
     if(part){const arr=part==='core'?CORE:AIM,pre=part==='core'?'CORE':'AI';h+='<div class="eco-card"><span class="label">'+(part==='core'?'Nền tảng lõi · 14 module':'Lớp AI · 8 module')+'</span><h3>'+(part==='core'?'AgentFlow Core':'AI và business ontology')+'</h3><p>'+(part==='core'?'Dữ liệu gốc và dịch vụ dùng chung: mọi app dùng chung phân quyền, workflow, event bus và nhật ký kiểm toán.':'AI không sở hữu dữ liệu nghiệp vụ: đọc qua ontology và chỉ hành động qua các tool được kiểm soát quyền. Hành động ghi cần người dùng xác nhận.')+'</p><ol class="eco-mods">'+arr.map((m,i)=>'<li><i>'+pre+'-'+String(i+1).padStart(2,'0')+'</i>'+m+'</li>').join('')+'</ol></div>'}
     else if(sel){const a=APPS[sel],di=domains.findIndex(d=>d.apps.includes(sel)),p1=a.modules.filter(m=>m.priority==='P1').length,inF=FLOWS.filter(f=>f.edges.some(e=>e[0]===sel||e[1]===sel));
       h+='<div class="eco-card"><div class="eco-card-h">'+appMark(sel)+'<div><span class="label">'+sel+' · '+DOMS[di].en+'</span><h3>'+a.name+'</h3></div></div><p>'+a.desc+'.</p><p class="tiny">'+a.modules.length+' module · '+p1+' module ưu tiên P1</p>'+(inF.length?'<div class="eco-in">Tham gia luồng: '+inF.map(f=>'<button type="button" data-f="'+f.id+'">'+f.name+'</button>').join('')+'</div>':'')+'<button type="button" class="button secondary small" data-open="'+sel+'">Xem trong phần Ứng dụng →</button></div>'}
-    else if(!F){h+='<div class="eco-card"><span class="label">Hệ sinh thái AgentFlow</span><h3>17 ứng dụng, một lõi dùng chung</h3><p>Mỗi ứng dụng sở hữu dữ liệu của mình và giao tiếp với app khác qua sự kiện trên event bus. Khách hàng có thể bật từng ứng dụng theo nhu cầu.</p><p class="tiny">Chọn một luồng nghiệp vụ phía trên, hoặc bấm vào một ứng dụng.</p></div>'}
+    else if(!F){h+='<div class="eco-card"><span class="label">Hệ sinh thái AgentFlow</span><h3>Tài chính là điểm hội tụ, bốn miền còn lại trao đổi qua sự kiện</h3><p>Mỗi ứng dụng sở hữu dữ liệu của mình và giao tiếp với app khác qua event bus. Khách hàng có thể bật từng ứng dụng theo nhu cầu.</p><p class="tiny">Chọn một luồng nghiệp vụ phía trên, hoặc bấm vào một ứng dụng.</p></div>'}
     if(F){h+='<div class="eco-card eco-steps"><span class="label">'+F.name+' · '+F.edges.length+' sự kiện</span><ol>'+F.edges.map((e,i)=>'<li><button type="button" data-st="'+i+'" class="'+(i===step?'on':'')+(step>=0&&i<step?' done':'')+'"><span class="n">'+(i+1)+'</span><span><b>'+e[2]+'</b><small>'+e[3]+'</small></span></button></li>').join('')+'</ol><p class="tiny">Theo ma trận tích hợp. Dữ liệu minh họa.</p></div>'}
-    det.innerHTML=h;
-  }
+    det.innerHTML=h}
   function stop(){clearInterval(timer);timer=null}
   function setFlow(id){stop();flow=id||null;step=-1;sel=null;part=null;paint()}
   function play(){const F=FLOWS.find(f=>f.id===flow);if(!F)return;if(timer){stop();paint();return}
     if(step>=F.edges.length-1)step=-1;const adv=()=>{step++;if(step>=F.edges.length){step=F.edges.length-1;stop()}paint()};adv();timer=setInterval(adv,1800);paint()}
   chips.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)setFlow(b.dataset.f)});
   $('ecoPlay').addEventListener('click',play);
-  [inner,list].forEach(r=>r.addEventListener('click',e=>{const t=e.target.closest('[data-c]');if(t){stop();sel=t.dataset.c;part=null;paint();return}const p=e.target.closest('[data-part]');if(p){stop();part=p.dataset.part;sel=null;paint()}}));
+  [map,$('ecoBase')].forEach(r=>r.addEventListener('click',e=>{const t=e.target.closest('[data-c]');if(t){stop();sel=t.dataset.c;part=null;paint();return}const p=e.target.closest('[data-part]');if(p){stop();part=p.dataset.part;sel=null;paint()}}));
   det.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){setFlow(f.dataset.f);return}const s=e.target.closest('[data-st]');if(s){stop();step=+s.dataset.st;paint();return}const o=e.target.closest('[data-open]');if(o){const c=o.dataset.open;domain=domains.findIndex(d=>d.apps.includes(c));selected=c;renderApps();document.getElementById('apps').scrollIntoView({behavior:REDUCE?'auto':'smooth'})}});
   paint();
   const qp=new URLSearchParams(location.search);if(qp.get('flow')){setFlow(qp.get('flow'));if(qp.get('step')){step=+qp.get('step');paint()}}
+})();
+
+/* ===== Architecture: 5 tầng theo Product Blueprint, dạng khối isometric với chú thích hai bên ===== */
+(function(){
+  const T=[
+   {k:'ch',sn:'KÊNH TRUY CẬP',n:'Kênh truy cập',code:'',d:'Web, ứng dụng di động, cổng khách hàng và nhà cung cấp, chat, API.',c:['#4FE3FF','#17B8DD','#0F7F9E'],side:'r'},
+   {k:'ai',sn:'LỚP AI',n:'Lớp AI',code:'AI-04 → AI-08',d:'Trợ lý hội thoại, tool và hành động, agent tự động, cảnh báo chủ động, quản trị AI. Hành động ghi cần người dùng xác nhận.',c:['#B79BFF','#8E6CF0','#6446C4'],side:'r'},
+   {k:'on',sn:'ONTOLOGY & NGỮ NGHĨA',n:'Ontology & dữ liệu ngữ nghĩa',code:'AI-01 → AI-03 · BI-01',d:'Lớp khái niệm, knowledge graph, chỉ mục vector, lớp chỉ số. AI đọc dữ liệu qua ontology thay vì đọc thẳng từng app.',c:['#4ADEC8','#22B8A4','#12857A'],side:'r'},
+   {k:'ap',sn:'ỨNG DỤNG · 5 MIỀN',n:'Ứng dụng nghiệp vụ theo 5 miền',code:'17 app',d:'Khách hàng, Chuỗi cung ứng, Tài chính, Con người, Tri thức và BI. Bật tắt từng app theo nhu cầu triển khai.',c:['#5A86FF','#3D63E6','#2547B8'],side:'l'},
+   {k:'co',sn:'NỀN TẢNG LÕI',n:'Nền tảng lõi',code:'CORE-01 → CORE-14',d:'Master data, phân quyền, workflow, đánh số, thông báo, event bus, audit log, nhập xuất.',c:['#3A57C9','#2A429F','#1B2F78'],side:'l'}];
+  const W=190,Hh=110,TH=22,STEP=104,CX=600,Y0=40;
+  const slabs=T.map((t,i)=>({...t,i,y:Y0+i*STEP}));
+  let h='<defs><linearGradient id="slabglass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
+  for(let i=0;i<4;i++){h+='<path class="vc" d="M'+(CX-60)+' '+(slabs[i].y+Hh*1.7)+' V'+(slabs[i+1].y+Hh*0.45)+' M'+(CX+60)+' '+(slabs[i].y+Hh*1.7)+' V'+(slabs[i+1].y+Hh*0.45)+'"/>'}
+  [...slabs].reverse().forEach(s=>{const y=s.y,c=s.c;
+    h+='<g class="slab" data-k="'+s.k+'" tabindex="0" role="button" aria-label="'+s.n+'">'
+     +'<polygon points="'+(CX-W)+','+(y+Hh)+' '+CX+','+(y+2*Hh)+' '+CX+','+(y+2*Hh+TH)+' '+(CX-W)+','+(y+Hh+TH)+'" fill="'+c[2]+'"/>'
+     +'<polygon points="'+(CX+W)+','+(y+Hh)+' '+CX+','+(y+2*Hh)+' '+CX+','+(y+2*Hh+TH)+' '+(CX+W)+','+(y+Hh+TH)+'" fill="'+c[1]+'"/>'
+     +'<polygon points="'+CX+','+y+' '+(CX+W)+','+(y+Hh)+' '+CX+','+(y+2*Hh)+' '+(CX-W)+','+(y+Hh)+'" fill="#0a1a4a" stroke="'+c[0]+'" stroke-width="2" stroke-linejoin="round"/>'
+     +'<polygon points="'+CX+','+y+' '+(CX+W)+','+(y+Hh)+' '+CX+','+(y+2*Hh)+' '+(CX-W)+','+(y+Hh)+'" fill="url(#slabglass)" opacity=".6"/>'
+     +'<polygon points="'+CX+','+(y+14)+' '+(CX+W-24)+','+(y+Hh)+' '+CX+','+(y+2*Hh-14)+' '+(CX-W+24)+','+(y+Hh)+'" fill="none" stroke="'+c[0]+'" stroke-opacity=".35" stroke-dasharray="3 5"/>'
+     +'<text transform="matrix(.866 .5 -.866 .5 '+(CX-W+86)+' '+(y+Hh-6)+')" class="st">'+s.sn+'</text></g>'});
+  const cards=slabs.map(s=>{const right=s.side==='r';const idx=slabs.filter(x=>x.side===s.side).indexOf(s);const cy=right?(130+idx*186):(330+idx*190);return {s,right,cy,cornerY:s.y+Hh}});
+  cards.forEach(({s,right,cy,cornerY})=>{const x1=right?860:340,x2=right?CX+W:CX-W;h+='<g class="lead" data-k="'+s.k+'"><path d="M'+x1+' '+cy+' H'+(right?820:380)+' L'+x2+' '+cornerY+'"/><rect x="'+(x1-5)+'" y="'+(cy-5)+'" width="10" height="10" transform="rotate(45 '+x1+' '+cy+')"/><rect x="'+(x2-4)+'" y="'+(cornerY-4)+'" width="8" height="8" transform="rotate(45 '+x2+' '+cornerY+')"/></g>'});
+  const svg='<svg class="arch-svg" viewBox="0 0 1200 700" aria-label="Kiến trúc 5 tầng của AgentFlow">'+h+'</svg>';
+  const cardHtml=cards.map(({s,right,cy})=>'<button type="button" class="acard '+(right?'r':'l')+'" data-k="'+s.k+'" style="top:'+(cy-62)+'px;--ac:'+s.c[0]+'"><span class="at">'+s.n+'</span>'+(s.code?'<i>'+s.code+'</i>':'')+'<span class="ad">'+s.d+'</span></button>').join('');
+  const hdr='<div class="ahead r" style="top:28px">AI &amp; truy cập</div><div class="ahead l" style="top:226px">Nghiệp vụ &amp; dữ liệu</div>';
+  $('archStage').innerHTML='<div class="arch-inner" id="archInner">'+svg+hdr+cardHtml+'</div>';
+  $('archList').innerHTML=slabs.map(s=>'<div class="acard m" style="--ac:'+s.c[0]+'"><span class="at">'+s.n+'</span>'+(s.code?'<i>'+s.code+'</i>':'')+'<span class="ad">'+s.d+'</span></div>').join('');
+  const stage=$('archStage'),inner=$('archInner');
+  function fit(){const s=Math.min(1,stage.clientWidth/1200);inner.style.transform='scale('+s+')';stage.style.height=(700*s)+'px'}
+  new ResizeObserver(fit).observe(stage);fit();
+  let cur=null;
+  function on(k){cur=k;inner.classList.toggle('has',!!k);inner.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===k))}
+  inner.addEventListener('mouseover',e=>{const t=e.target.closest('[data-k]');if(t)on(t.dataset.k)});
+  inner.addEventListener('mouseleave',()=>on(null));
+  inner.addEventListener('focusin',e=>{const t=e.target.closest('[data-k]');if(t)on(t.dataset.k)});inner.addEventListener('focusout',()=>on(null));
+  inner.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t)on(t.dataset.k===cur?null:t.dataset.k)});
+  on('ap');
 })();
