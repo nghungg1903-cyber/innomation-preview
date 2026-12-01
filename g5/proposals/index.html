@@ -1,0 +1,229 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>g5 · Đề xuất phương án</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#001AAD;--cyan:#10CBFF;--ink:#171C2B;--mut:#5b6478;--line:#e3e8f4;--bg:#F7F9FF;--blue:#2563EB;--d0:#4F7CFF;--d1:#16A34A;--d2:#8B5CF6;--d3:#F59E0B;--d4:#0EA5E9}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top div{max-width:1180px;margin:auto;padding:12px 24px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.top b{margin-right:auto;color:var(--brand)}.top a{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+.intro{padding:44px 0 8px}.intro h1{font-size:34px;letter-spacing:-.03em;margin:0 0 8px}.intro p{color:var(--mut);max-width:760px;margin:0}
+.sec{padding:56px 0 8px;border-top:1px solid var(--line);margin-top:40px}
+.k{font:600 11.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.sec h2{font-size:28px;letter-spacing:-.03em;margin:6px 0 6px}.sec>.wrap>p{color:var(--mut);margin:0 0 22px;max-width:780px}
+.ver{border:1px solid var(--line);border-radius:22px;background:#fff;margin:0 0 28px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(0,26,173,.3)}
+.vh{display:flex;gap:14px;align-items:flex-start;padding:18px 22px;border-bottom:1px solid var(--line);background:var(--bg)}
+.vh .tag{flex:none;width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800}
+.vh b{display:block;font-size:17px}.vh span{font-size:13.5px;color:var(--mut)}
+.vb{padding:26px}.note{padding:12px 22px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}.note b{color:var(--ink)}
+.mark{display:inline-block;width:32px;height:32px;flex:none}.mark svg{width:100%;height:100%;display:block}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:12.5px;font-weight:600;white-space:nowrap}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--c,var(--blue))}
+/* P-A rows */
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:center;padding:14px 20px;border-radius:16px;background:linear-gradient(90deg,#f3f6ff,rgba(243,246,255,.15));border:1px solid transparent;cursor:pointer;transition:.25s;margin-left:var(--o);position:relative}
+.row:hover,.row.on{border-color:var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 11%,#fff),rgba(255,255,255,.2))}
+.row .l{display:flex;gap:12px;align-items:center;font-weight:700}.row .l i{font-style:normal;width:22px;height:22px;border-radius:7px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:15px;transition:.25s}
+.row.on .l i{transform:rotate(45deg)}
+.row .c{display:flex;gap:8px;flex-wrap:wrap}.row .dd{grid-column:2;font-size:13.5px;color:var(--mut);max-height:0;overflow:hidden;transition:.3s}.row.on .dd{max-height:60px}
+.rows .mk{margin-left:var(--o)}
+/* P-B */
+.spot{display:grid;grid-template-columns:320px 1fr;gap:30px}
+.stack{display:grid;gap:8px;position:relative}.stack:before{content:"";position:absolute;left:22px;top:20px;bottom:20px;width:2px;background:linear-gradient(var(--cyan),var(--brand));opacity:.25}
+.sb{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;position:relative;transition:.2s}
+.sb i{width:18px;height:18px;border-radius:6px;background:var(--c);flex:none;margin-left:5px;box-shadow:0 0 0 4px #fff}
+.sb b{display:block;font-size:14.5px}.sb small{color:var(--mut);font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.04em}
+.sb.on{border-color:var(--c);box-shadow:0 12px 26px -16px var(--c);transform:translateX(8px)}
+.sp{border-radius:18px;background:var(--bg);padding:26px;min-height:340px}
+.sp h3{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}.sp p{margin:0 0 20px;color:var(--mut)}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.t{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;justify-items:start;font-size:13px;font-weight:600}
+.t .ic{width:32px;height:32px;border-radius:10px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);display:grid;place-items:center;font-weight:800;font-size:13px}
+/* P-C rings */
+.ringw{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:34px;align-items:center}
+.ringw svg{width:100%;height:auto;display:block}.ringw .bd{cursor:pointer;transition:.25s}.ringw .bd:hover,.ringw .bd.on{filter:brightness(.96)}
+.lg{display:grid;gap:8px}
+/* E-A hub */
+.hub{position:relative;height:600px;max-width:1040px;margin:auto}
+.hub svg.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dc{position:absolute;width:310px;border:1px solid var(--line);border-radius:20px;background:#fff;padding:16px;box-shadow:0 18px 36px -26px color-mix(in srgb,var(--c) 70%,#000)}
+.dc header{display:flex;align-items:center;gap:10px;margin-bottom:10px}.dc header i{width:10px;height:34px;border-radius:5px;background:var(--c)}
+.dc header b{display:block;font-size:15px}.dc header small{color:var(--mut);font-size:12px}
+.dc .m{display:flex;gap:8px;flex-wrap:wrap}.dc .m span{display:grid;justify-items:center;gap:4px;width:64px;font-size:11px;font-weight:600;text-align:center}
+.fin{left:50%;top:50%;transform:translate(-50%,-50%);width:320px;border-color:var(--d2);background:linear-gradient(160deg,#faf7ff,#fff);box-shadow:0 0 0 8px rgba(139,92,246,.07),0 24px 50px -26px rgba(139,92,246,.6)}
+.ev{position:absolute;transform:translate(-50%,-50%);background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:11px;font-weight:600;color:var(--mut);white-space:nowrap;box-shadow:0 6px 14px -8px rgba(0,0,0,.2)}
+.base2{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1040px;margin:16px auto 0}
+.bs{border-radius:16px;padding:14px 18px;color:#fff;font-size:13px}.bs b{display:block;font-size:15px}
+/* E-B launcher */
+.lau{display:grid;gap:14px}
+.lr{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--c) 6%,#fff);border:1px solid color-mix(in srgb,var(--c) 18%,#fff)}
+.lr h4{margin:0;font-size:14.5px;color:color-mix(in srgb,var(--c) 70%,#000)}.lr small{color:var(--mut);font-size:12px}
+.lr .g{display:flex;gap:10px;flex-wrap:wrap}
+.ap{width:104px;border:1px solid transparent;background:#fff;border-radius:16px;padding:12px 6px;display:grid;justify-items:center;gap:6px;font-size:12px;font-weight:700;transition:.2s;box-shadow:0 8px 18px -14px rgba(0,0,0,.4)}
+.ap .mark{width:46px;height:46px}.ap:hover,.ap.on{transform:translateY(-4px);border-color:var(--c);box-shadow:0 16px 26px -16px var(--c)}
+.apd{margin-top:14px;padding:18px 22px;border-radius:16px;background:var(--ink);color:#fff;display:flex;gap:16px;align-items:center}
+.apd .mark{width:52px;height:52px}.apd b{font-size:16px}.apd span{opacity:.75;font-size:13.5px;display:block}
+/* E-C tabs */
+.tabs{display:grid;grid-template-columns:260px 1fr;gap:26px}
+.tv{display:grid;gap:6px;align-content:start}
+.tvb{display:flex;gap:10px;align-items:center;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid transparent;background:transparent;font-weight:600;font-size:14px}
+.tvb i{width:8px;height:22px;border-radius:4px;background:var(--c)}.tvb:hover{background:var(--bg)}.tvb.on{background:#fff;border-color:var(--line);box-shadow:0 10px 22px -16px var(--c)}
+.tp{border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 10%,#fff),#fff 60%);border:1px solid color-mix(in srgb,var(--c) 22%,#fff);padding:26px}
+.tp h3{margin:0;font-size:22px}.tp>p{margin:2px 0 18px;color:var(--mut)}
+.ac{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.acd{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px}
+.acd .h{display:flex;gap:10px;align-items:center}.acd b{font-size:14px}.acd small{font:500 10.5px 'IBM Plex Mono',monospace;color:var(--mut)}.acd p{margin:0;font-size:12.5px;color:var(--mut)}
+.fl2{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
+.fl2 .mark{width:28px;height:28px}.fl2 em{font-style:normal;color:var(--c)}
+/* I-A zip rows */
+.zw{position:relative;padding:20px 0;overflow:hidden}
+.zb{position:absolute;left:-60px;top:50%;transform:translateY(-50%);width:420px;height:420px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#c9d6ff,#8fa8ff 45%,rgba(120,150,255,0) 72%);filter:blur(6px);opacity:.8}
+.zl{position:absolute;left:90px;top:50%;transform:translateY(-50%);height:34px;opacity:1}
+.zr{display:grid;gap:12px;padding-left:360px;position:relative}
+.zi{display:flex;align-items:center;gap:26px;padding:16px 22px;margin-left:var(--o);border-radius:6px;background:linear-gradient(90deg,#f3f6fc,rgba(243,246,252,.2));-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
+.zi b{font-size:14.5px;min-width:200px;display:flex;gap:12px;color:var(--ink)}.zi b i{font-style:normal;color:var(--blue);font-weight:500}
+.zi span{font-weight:600;font-size:14px;color:#4a5370;opacity:calc(1 - var(--f,0)*.18);white-space:nowrap}
+/* I-B marquee */
+.mq{display:grid;gap:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);overflow:hidden}
+.mt{display:flex;gap:12px;width:max-content;animation:mq 40s linear infinite}.mt.r{animation-direction:reverse;animation-duration:52s}
+@keyframes mq{to{transform:translateX(-50%)}}
+.pill{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap}
+.pill small{color:var(--mut);font-weight:500}.pill u{width:28px;height:28px;border-radius:8px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;text-decoration:none;color:var(--blue);font-weight:800}
+/* I-C bento */
+.bn{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.bc{border-radius:20px;padding:20px;background:var(--bg);border:1px solid var(--line);display:grid;gap:8px;align-content:start}
+.bc.w2{grid-column:span 2}.bc.dk{background:var(--brand);color:#fff;border-color:var(--brand)}
+.bc h4{margin:0;font-size:16px}.bc p{margin:0;font-size:13px;color:var(--mut)}.bc.dk p{color:rgba(255,255,255,.8)}
+.bc .chs{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.bc .chip{font-size:11.5px;padding:4px 10px}
+/* Plan */
+.ph{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.ph:before{content:"";position:absolute;left:5%;right:5%;top:22px;height:3px;background:linear-gradient(90deg,var(--cyan),var(--brand));border-radius:3px}
+.pc{padding:0 12px;text-align:center;position:relative}.pc .n{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid var(--brand);color:var(--brand);font-weight:800;display:grid;place-items:center;margin:0 auto 14px;position:relative}
+.pc h4{margin:0 0 4px;font-size:16px}.pc p{font-size:13px;color:var(--mut);margin:0 0 10px}
+.pc .o{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12.5px;text-align:left}.pc .o b{display:block;font:600 10.5px 'IBM Plex Mono',monospace;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;min-height:360px}
+.gp{border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,var(--bg));padding:16px;display:grid;gap:10px;align-content:start;height:var(--h)}
+.gp .n{font:600 11px 'IBM Plex Mono',monospace;color:var(--blue)}.gp h4{margin:0;font-size:15.5px}.gp p{margin:0;font-size:12.5px;color:var(--mut)}
+.gp .m{display:flex;gap:5px;flex-wrap:wrap}.gp .mark{width:30px;height:30px}
+.gp .tag2{font-size:11.5px;font-weight:700;color:var(--brand);background:#e8eeff;border-radius:99px;padding:3px 10px;justify-self:start}
+.vs{display:grid;grid-template-columns:300px 1fr;gap:30px}
+.vl{position:sticky;top:76px;align-self:start;display:grid;gap:6px}
+.vl button{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;font-weight:700}
+.vl button i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--brand);display:grid;place-items:center;font-size:12px;font-weight:800}
+.vl button.on{background:var(--brand);color:#fff;border-color:var(--brand)}.vl button.on i{background:#fff}
+.vd{border-radius:20px;background:var(--bg);padding:26px}.vd h3{margin:0 0 4px;font-size:22px}.vd>p{color:var(--mut);margin:0 0 18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bx{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px}.bx h5{margin:0 0 8px;font:600 11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}.bx ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.acc{margin-top:14px;background:var(--brand);color:#fff;border-radius:14px;padding:14px 16px;font-size:13px}.acc b{display:block;font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);margin-bottom:3px}
+footer{padding:50px 0 80px;color:var(--mut);font-size:13px}
+@media(max-width:900px){.spot,.ringw,.tabs,.vs,.lr,.row,.two{grid-template-columns:1fr}.row{margin-left:0}.hub{height:auto;display:grid;gap:14px}.hub svg.ln,.ev{display:none}.dc,.fin{position:static;transform:none;width:auto}.base2{grid-template-columns:1fr}.bn{grid-template-columns:1fr 1fr}.bc.w2{grid-column:span 2}.zr{padding-left:0}.zb,.zl{display:none}.zi{margin-left:0;flex-wrap:wrap;gap:10px}.ph,.gr{grid-template-columns:1fr}.ph:before{display:none}.gp{height:auto}.vl{position:static}.rows .mk{margin-left:0}}
+</style></head><body>
+<div class="top"><div><b>g5 · Đề xuất phương án</b><a href="#s2">2 · Connected platform</a><a href="#s3">3 · Ecosystem</a><a href="#s4">4 · Integration</a><a href="#s5">5 · Kế hoạch triển khai</a></div></div>
+<main class="wrap"><div class="intro"><div class="k">Bản đề xuất · chưa áp dụng vào trang chính</div><h1>Chọn phương án cho từng mục</h1><p>Mỗi mục có 3 phương án chạy thử được (di chuột / bấm). Mục 1 (căn chữ hero) đã sửa trên trang chính. Chọn một phương án cho mỗi mục, mình sẽ áp dụng vào g5. Toàn bộ nội dung bám Product Blueprint và Guideline; dữ liệu và giao diện chỉ mang tính minh họa.</p></div></main>
+<div id="app"></div>
+<footer><div class="wrap">Nội dung các nhóm kết nối ở mục 4 là loại hệ thống (ERP, ngân hàng…), không nêu tên hãng hay logo đối tác vì Guideline chưa cho phép công bố đối tác.</div></footer>
+<script>
+const LOGO={"CRM": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#EAF1FF\"/><circle cx=\"32\" cy=\"31\" r=\"12\" fill=\"#101DB5\"/><path d=\"M13 72V62Q13 45 32 45T51 62V72Z\" fill=\"#101DB5\"/><circle cx=\"65\" cy=\"29\" r=\"9\" fill=\"#06BFE4\"/><path d=\"M49 50L76 36V64Q76 72 68 72H49Z\" fill=\"#06BFE4\"/>", "SAL": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#ECF2FF\"/><rect x=\"17\" y=\"56\" width=\"15\" height=\"22\" rx=\"5\" fill=\"#2457DF\"/><rect x=\"39\" y=\"42\" width=\"15\" height=\"36\" rx=\"5\" fill=\"#2457DF\"/><path d=\"M61 35L78 18V71Q78 78 71 78H61Z\" fill=\"#6D9FFF\"/><circle cx=\"78\" cy=\"12\" r=\"4\" fill=\"#6D9FFF\"/>", "SVD": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#E6F6FF\"/><path d=\"M19 21H59Q67 21 67 29V54Q67 62 59 62H37L22 74V62H19Q11 62 11 54V29Q11 21 19 21Z\" fill=\"#007BB8\"/><rect x=\"23\" y=\"32\" width=\"30\" height=\"5\" rx=\"2\" fill=\"#E6F6FF\"/><rect x=\"23\" y=\"43\" width=\"20\" height=\"5\" rx=\"2\" fill=\"#E6F6FF\"/><path d=\"M62 56L81 37V67Q81 75 73 75H55V68Z\" fill=\"#19C3E4\"/><circle cx=\"80\" cy=\"26\" r=\"4\" fill=\"#19C3E4\"/>", "PUR": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#E7F8F0\"/><path d=\"M20 29H69L61 55Q60 60 54 60H29L20 29Z\" fill=\"#087B60\"/><path d=\"M10 21H24L34 58H26L17 29H10Z\" fill=\"#087B60\"/><circle cx=\"31\" cy=\"72\" r=\"7\" fill=\"#087B60\"/><circle cx=\"56\" cy=\"72\" r=\"7\" fill=\"#087B60\"/><path d=\"M57 20L76 20V39L57 58V43L65 35H57Z\" fill=\"#27C98C\"/><circle cx=\"81\" cy=\"14\" r=\"4\" fill=\"#27C98C\"/>", "INV": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#E6F8F5\"/><path d=\"M15 31L47 14L80 31L47 49Z\" fill=\"#39D3B8\"/><path d=\"M15 38L43 54V81L15 65Z\" fill=\"#008B83\"/><path d=\"M51 54L80 38V65L51 81Z\" fill=\"#008B83\"/><circle cx=\"81\" cy=\"18\" r=\"4\" fill=\"#39D3B8\"/>", "LOG": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#EDF8E6\"/><path d=\"M12 27Q12 21 18 21H51V61H12Z\" fill=\"#16845F\"/><path d=\"M56 31H69L83 45V61H56Z\" fill=\"#94D447\"/><path d=\"M62 36H67L76 45H62Z\" fill=\"#EDF8E6\"/><circle cx=\"29\" cy=\"65\" r=\"9\" fill=\"#16845F\"/><circle cx=\"67\" cy=\"65\" r=\"9\" fill=\"#94D447\"/><circle cx=\"29\" cy=\"65\" r=\"4\" fill=\"#EDF8E6\"/><circle cx=\"67\" cy=\"65\" r=\"4\" fill=\"#EDF8E6\"/><circle cx=\"81\" cy=\"25\" r=\"4\" fill=\"#94D447\"/>", "MFG": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#E8F5F8\"/><path d=\"M15 72V41L34 29V42L53 29V42L72 29V72Q72 78 66 78H21Q15 78 15 72Z\" fill=\"#147C9A\"/><path d=\"M58 35V14H73V29L58 44Z\" fill=\"#30BCCC\"/><rect x=\"25\" y=\"55\" width=\"11\" height=\"10\" rx=\"2\" fill=\"#E8F5F8\"/><rect x=\"43\" y=\"55\" width=\"11\" height=\"10\" rx=\"2\" fill=\"#E8F5F8\"/><circle cx=\"80\" cy=\"14\" r=\"4\" fill=\"#30BCCC\"/>", "ACC": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#F0EAFF\"/><rect x=\"19\" y=\"15\" width=\"49\" height=\"66\" rx=\"9\" fill=\"#5635B5\"/><rect x=\"29\" y=\"25\" width=\"29\" height=\"13\" rx=\"3\" fill=\"#F0EAFF\"/><rect x=\"29\" y=\"46\" width=\"11\" height=\"10\" rx=\"3\" fill=\"#F0EAFF\"/><rect x=\"47\" y=\"46\" width=\"11\" height=\"10\" rx=\"3\" fill=\"#F0EAFF\"/><rect x=\"29\" y=\"63\" width=\"11\" height=\"10\" rx=\"3\" fill=\"#F0EAFF\"/><rect x=\"47\" y=\"63\" width=\"11\" height=\"10\" rx=\"3\" fill=\"#F0EAFF\"/><path d=\"M67 40L80 27V70L67 83Z\" fill=\"#AE8CFC\"/><circle cx=\"80\" cy=\"16\" r=\"4\" fill=\"#AE8CFC\"/>", "BUD": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#F3ECFF\"/><path d=\"M48 15A33 33 0 1 0 81 48H48Z\" fill=\"#7850D9\"/><path d=\"M55 14A33 33 0 0 1 82 41H55Z\" fill=\"#C49AFA\"/><circle cx=\"82\" cy=\"15\" r=\"4\" fill=\"#C49AFA\"/>", "AST": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#ECEEFF\"/><rect x=\"15\" y=\"20\" width=\"57\" height=\"41\" rx=\"8\" fill=\"#454DC4\"/><rect x=\"24\" y=\"28\" width=\"39\" height=\"24\" rx=\"4\" fill=\"#ECEEFF\"/><path d=\"M37 60H50V69H65V77H23V69H37Z\" fill=\"#454DC4\"/><path d=\"M65 37L82 20V58L65 75V64L73 56H65Z\" fill=\"#8894FC\"/><circle cx=\"82\" cy=\"12\" r=\"4\" fill=\"#8894FC\"/>", "CTR": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#FAEDFA\"/><path d=\"M23 15H55L72 32V73Q72 80 65 80H23Q16 80 16 73V22Q16 15 23 15Z\" fill=\"#933DB4\"/><path d=\"M55 15V32H72Z\" fill=\"#DB8BE9\"/><rect x=\"27\" y=\"38\" width=\"31\" height=\"5\" rx=\"2\" fill=\"#FAEDFA\"/><rect x=\"27\" y=\"49\" width=\"31\" height=\"5\" rx=\"2\" fill=\"#FAEDFA\"/><path d=\"M46 68L66 48L74 56L54 76L42 80Z\" fill=\"#DB8BE9\"/><circle cx=\"79\" cy=\"43\" r=\"4\" fill=\"#DB8BE9\"/>", "HRM": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#FFF0E6\"/><circle cx=\"31\" cy=\"29\" r=\"12\" fill=\"#D45E32\"/><path d=\"M13 74V60Q13 45 31 45T50 60V74Z\" fill=\"#D45E32\"/><circle cx=\"65\" cy=\"32\" r=\"10\" fill=\"#FFB26A\"/><path d=\"M51 52L76 38V67Q76 74 69 74H51Z\" fill=\"#FFB26A\"/><circle cx=\"80\" cy=\"19\" r=\"4\" fill=\"#FFB26A\"/>", "PRJ": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#FDECF1\"/><rect x=\"14\" y=\"18\" width=\"66\" height=\"59\" rx=\"9\" fill=\"#C43D65\"/><rect x=\"24\" y=\"29\" width=\"11\" height=\"37\" rx=\"3\" fill=\"#FDECF1\"/><rect x=\"42\" y=\"29\" width=\"11\" height=\"25\" rx=\"3\" fill=\"#FDECF1\"/><path d=\"M60 29L72 17V65H60Z\" fill=\"#F48B9B\"/><circle cx=\"80\" cy=\"12\" r=\"4\" fill=\"#F48B9B\"/>", "OFF": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#FFF6DF\"/><rect x=\"15\" y=\"20\" width=\"62\" height=\"58\" rx=\"9\" fill=\"#C48716\"/><rect x=\"15\" y=\"20\" width=\"62\" height=\"17\" rx=\"5\" fill=\"#F6C34F\"/><rect x=\"28\" y=\"14\" width=\"7\" height=\"14\" rx=\"3\" fill=\"#C48716\"/><rect x=\"57\" y=\"14\" width=\"7\" height=\"14\" rx=\"3\" fill=\"#C48716\"/><path d=\"M28 54L38 64L61 41L68 48L38 77L21 60Z\" fill=\"#FFF6DF\"/><circle cx=\"82\" cy=\"15\" r=\"4\" fill=\"#F6C34F\"/>", "KMS": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#E5F5FC\"/><path d=\"M15 25Q15 18 22 18H39Q48 18 48 26V77Q44 69 36 69H15Z\" fill=\"#086D9C\"/><path d=\"M54 26Q54 18 62 18H78V62L54 76Z\" fill=\"#59D0F0\"/><rect x=\"23\" y=\"31\" width=\"17\" height=\"5\" rx=\"2\" fill=\"#E5F5FC\"/><rect x=\"23\" y=\"43\" width=\"17\" height=\"5\" rx=\"2\" fill=\"#E5F5FC\"/><circle cx=\"80\" cy=\"12\" r=\"4\" fill=\"#59D0F0\"/>", "BI": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#EAF2FF\"/><path d=\"M15 70L15 57L37 39L49 49L76 22L84 30L49 65L37 53Z\" fill=\"#1459C9\"/><rect x=\"17\" y=\"74\" width=\"14\" height=\"7\" rx=\"3\" fill=\"#1459C9\"/><rect x=\"36\" y=\"64\" width=\"14\" height=\"17\" rx=\"3\" fill=\"#1459C9\"/><path d=\"M57 58L72 43V77Q72 81 68 81H57Z\" fill=\"#06C2E9\"/><circle cx=\"82\" cy=\"16\" r=\"4\" fill=\"#06C2E9\"/>", "PTL": "<rect width=\"96\" height=\"96\" rx=\"23\" fill=\"#E6F8F9\"/><rect x=\"13\" y=\"18\" width=\"70\" height=\"60\" rx=\"9\" fill=\"#007D9D\"/><rect x=\"20\" y=\"25\" width=\"56\" height=\"9\" rx=\"3\" fill=\"#E6F8F9\"/><rect x=\"23\" y=\"43\" width=\"20\" height=\"26\" rx=\"4\" fill=\"#E6F8F9\"/><path d=\"M50 49L70 38V64Q70 69 65 69H50Z\" fill=\"#52D9C9\"/><circle cx=\"77\" cy=\"11\" r=\"4\" fill=\"#52D9C9\"/>"},AP={"CRM":{"n":"Khách hàng","d":"Hành trình khách hàng và cơ hội bán hàng","m":9},"SAL":{"n":"Bán hàng","d":"Báo giá, đơn bán và giao hàng","m":10},"SVD":{"n":"Service Desk","d":"Tiếp nhận yêu cầu và quản lý SLA","m":8},"PUR":{"n":"Mua hàng","d":"Đề nghị mua, hỏi giá và đơn mua","m":8},"INV":{"n":"Kho hàng","d":"Tồn kho, nhận hàng, giao dịch kho","m":9},"LOG":{"n":"Vận chuyển","d":"Điều phối vận chuyển và giao nhận","m":5},"MFG":{"n":"Sản xuất","d":"Định mức, lệnh sản xuất, QC và giá thành","m":5},"ACC":{"n":"Kế toán","d":"Sổ cái, công nợ và hóa đơn","m":12},"BUD":{"n":"Ngân sách","d":"Lập ngân sách và kiểm soát chi","m":4},"AST":{"n":"Tài sản","d":"Cấp phát, bảo trì và vòng đời tài sản","m":8},"CTR":{"n":"Hợp đồng","d":"Soạn thảo, ký và theo dõi nghĩa vụ","m":5},"HRM":{"n":"Nhân sự","d":"Hồ sơ nhân viên, chấm công, lương","m":14},"PRJ":{"n":"Dự án","d":"Quản lý công việc, dự án và nguồn lực","m":5},"OFF":{"n":"Văn phòng số","d":"Tờ trình, lịch và phê duyệt","m":5},"KMS":{"n":"Tri thức","d":"Quy trình, chính sách và tài liệu","m":9},"BI":{"n":"Báo cáo","d":"Chỉ số thống nhất và dashboard điều hành","m":5},"PTL":{"n":"Cổng thông tin","d":"Tự phục vụ cho nhân viên và đối tác","m":4}};
+const mk=c=>'<span class="mark"><svg viewBox="0 0 96 96">'+LOGO[c]+'</svg></span>';
+const D=[{n:'Khách hàng & doanh thu',en:'Customer & Revenue',tag:'Từ cơ hội đến thu tiền',c:'var(--d0)',a:['CRM','SAL','SVD']},{n:'Chuỗi cung ứng',en:'Supply Chain',tag:'Từ nhu cầu đến nhập kho',c:'var(--d1)',a:['PUR','INV','LOG','MFG']},{n:'Tài chính',en:'Finance',tag:'Điểm hội tụ của dòng tiền',c:'var(--d2)',a:['ACC','BUD','AST','CTR']},{n:'Con người & vận hành',en:'People & Operations',tag:'Con người và công việc',c:'var(--d3)',a:['HRM','PRJ','OFF']},{n:'Tri thức & báo cáo',en:'Knowledge & Intelligence',tag:'Tri thức, báo cáo, cổng',c:'var(--d4)',a:['KMS','BI','PTL']}];
+const L=[
+ {k:'ch',n:'Kênh truy cập',code:'ACCESS CHANNELS',c:'#10CBFF',d:'Web, di động, cổng khách hàng và nhà cung cấp, chat, API.',it:['Web','Mobile','Cổng khách hàng','Cổng nhà cung cấp','Chat','API']},
+ {k:'ai',n:'Lớp AI',code:'AI-04 → AI-08',c:'#8B5CF6',d:'Trợ lý, tool, agent, cảnh báo và quản trị AI. Hành động ghi cần người dùng xác nhận.',it:['Trợ lý hội thoại','Thư viện tool','Agent','Cảnh báo chủ động','Quản trị AI']},
+ {k:'on',n:'Ontology & dữ liệu ngữ nghĩa',code:'AI-01 → AI-03 · BI-01',c:'#3B82F6',d:'AI đọc dữ liệu qua ontology, không đọc thẳng từng app.',it:['Khái niệm nghiệp vụ','Knowledge graph','Chỉ mục ngữ nghĩa','Lớp chỉ số']},
+ {k:'ap',n:'Ứng dụng nghiệp vụ',code:'17 APP · 5 MIỀN',c:'#2A47B8',d:'17 ứng dụng trong 5 miền, bật tắt theo phạm vi triển khai.',it:[]},
+ {k:'co',n:'Nền tảng lõi',code:'CORE-01 → CORE-14',c:'#001AAD',d:'Master data, phân quyền, workflow, event bus, audit log.',it:['Master data','Phân quyền','Workflow & phê duyệt','Đánh số chứng từ','Thông báo','Event bus','Audit log','Nhập xuất']}];
+const ALLAPPS=D.flatMap(d=>d.a);
+const ver=(t,h,s,body,note)=>'<div class="ver"><div class="vh"><span class="tag">'+t+'</span><div><b>'+h+'</b><span>'+s+'</span></div></div><div class="vb">'+body+'</div>'+(note?'<div class="note">'+note+'</div>':'')+'</div>';
+const sec=(id,k,h,p,v)=>'<section class="sec" id="'+id+'"><div class="wrap"><div class="k">'+k+'</div><h2>'+h+'</h2><p>'+p+'</p>'+v+'</div></section>';
+const chipsOf=l=>l.k==='ap'?ALLAPPS.slice(0,6).map(c=>'<span class="chip"><i style="--c:'+l.c+'"></i>'+AP[c].n+'</span>').join('')+'<span class="chip">+11</span>':l.it.slice(0,5).map(x=>'<span class="chip"><i style="--c:'+l.c+'"></i>'+x+'</span>').join('');
+/* ---------- 2. PLATFORM ---------- */
+const PA=ver('A','Dải tầng xếp bậc','Giống tinh thần dải hàng của Zip: mỗi tầng là một hàng nhẹ, xếp lệch bậc, bấm để mở mô tả. Sạch, dễ quét, rất ít nhiễu thị giác.',
+ '<div class="rows" id="pa">'+L.map((l,i)=>'<div class="row" style="--c:'+l.c+';--o:'+[0,44,88,44,0][i]+'px"><div class="l"><i>+</i>'+l.n+'</div><div class="c">'+chipsOf(l)+'</div><div class="dd"><b style="color:'+l.c+'">'+l.code+'</b> · '+l.d+'</div></div>').join('')+'</div>',
+ '<b>Hợp khi:</b> muốn trang đơn giản, đồng bộ với khối Integration kiểu Zip. <b>Hạn chế:</b> ít "wow", kém trực quan về quan hệ giữa các tầng.');
+const PB=ver('B','Spotlight: chọn tầng, xem chi tiết','Danh sách 5 tầng nối bằng một trục dọc bên trái, bên phải là bảng chi tiết của tầng đang chọn. Mỗi lần chỉ hiện một nhóm thông tin nên không rối.',
+ '<div class="spot"><div class="stack" id="pbl">'+L.map((l,i)=>'<button class="sb'+(i==3?' on':'')+'" data-i="'+i+'" style="--c:'+l.c+'"><i></i><span><b>'+l.n+'</b><small>'+l.code+'</small></span></button>').join('')+'</div><div class="sp" id="pbp"></div></div>',
+ '<b>Hợp khi:</b> cần giải thích sâu từng tầng, thân thiện mobile. <b>Hạn chế:</b> phải bấm mới thấy hết, nhìn lướt thì ít thông tin.');
+const PC=ver('C','Vòng tròn đồng tâm: lõi tỏa ra','Nền tảng lõi ở tâm, ứng dụng bao quanh, rồi ontology, AI, kênh truy cập ở ngoài cùng. Thể hiện đúng ý "mọi thứ chạy trên một lõi dùng chung". Có nét riêng, 17 logo mini app là điểm nhấn.',
+ '<div class="ringw"><svg viewBox="0 0 640 640" id="pcs"></svg><div class="lg" id="pcl"></div></div>',
+ '<b>Hợp khi:</b> muốn hình ảnh đặc trưng, dễ nhớ. <b>Hạn chế:</b> phải giải thích thứ tự trong–ngoài; mobile hiển thị nhỏ hơn.');
+/* ---------- 3. ECOSYSTEM ---------- */
+const mini=d=>d.a.map(c=>'<span>'+mk(c)+AP[c].n+'</span>').join('');
+const EA=ver('A','Finance làm trung tâm (bản đồ dòng chảy)','Tài chính ở giữa, bốn miền còn lại quanh nó, nối bằng các đường sự kiện có nhãn (hóa đơn → phải thu, nhập kho → giá vốn…). Đây là nét riêng nhất của Innomation: dòng tiền hội tụ về sổ cái.',
+ '<div class="hub"><svg class="ln" viewBox="0 0 1040 600" preserveAspectRatio="none"><g stroke="#9db3ff" stroke-width="2" fill="none" stroke-dasharray="6 7"><path d="M310 130L430 250"/><path d="M730 130L610 250"/><path d="M310 470L430 350"/><path d="M730 470L610 350"/><animate attributeName="stroke-dashoffset" from="26" to="0" dur="1.4s" repeatCount="indefinite"/></g></svg>'
+ +[[0,'left:0;top:0'],[1,'right:0;top:0'],[3,'left:0;bottom:0'],[4,'right:0;bottom:0']].map(([i,p])=>'<div class="dc" style="--c:'+D[i].c+';'+p+'"><header><i></i><div><b>'+D[i].n+'</b><small>'+D[i].en+' · '+D[i].a.length+' app</small></div></header><div class="m">'+mini(D[i])+'</div></div>').join('')
+ +'<div class="dc fin" style="--c:var(--d2)"><header><i></i><div><b>Tài chính</b><small>Finance · 4 app · điểm hội tụ</small></div></header><div class="m">'+mini(D[2])+'</div></div>'
+ +'<span class="ev" style="left:370px;top:190px">hóa đơn → phải thu</span><span class="ev" style="left:670px;top:190px">nhập, xuất → giá vốn</span><span class="ev" style="left:370px;top:410px">lương → bút toán</span><span class="ev" style="left:670px;top:410px">sổ cái → báo cáo</span></div>'
+ +'<div class="base2"><div class="bs" style="background:linear-gradient(90deg,#8B5CF6,#6D4BE0)"><b>Lớp AI · 8 module</b>Ontology, knowledge graph, trợ lý, tool, agent, cảnh báo, quản trị AI</div><div class="bs" style="background:linear-gradient(90deg,#2A47B8,#001AAD)"><b>Nền tảng lõi · 14 module</b>Master data, phân quyền, workflow, event bus, audit log</div></div>',
+ '<b>Hợp khi:</b> muốn kể câu chuyện riêng của Innomation (Finance là điểm hội tụ). <b>Hạn chế:</b> cần chiều rộng, mobile chuyển thành danh sách.');
+const EB=ver('B','Bảng ứng dụng kiểu Odoo (launcher)','Mỗi miền là một dải màu, các app là ô icon lớn, rê chuột nổi lên, bấm để xem mô tả. Quen thuộc với người dùng ERP, dễ quét nhất, 17 logo hiển thị đủ cùng lúc.',
+ '<div class="lau">'+D.map((d,i)=>'<div class="lr" style="--c:'+d.c+'"><div><h4>'+d.n+'</h4><small>'+d.tag+'</small></div><div class="g">'+d.a.map(c=>'<button class="ap" data-c="'+c+'" style="--c:'+d.c+'">'+mk(c)+AP[c].n+'</button>').join('')+'</div></div>').join('')+'</div><div class="apd" id="ebd"></div>',
+ '<b>Hợp khi:</b> cần giới thiệu danh mục nhanh, gần phong cách Odoo/MISA AMIS. <b>Hạn chế:</b> chưa thể hiện được quan hệ giữa các app (có thể thêm nút "Xem luồng" nếu chọn).');
+const EC=ver('C','Tab theo miền + luồng liên quan (kiểu Base)','Cột miền bên trái, bên phải là thẻ app kèm số module; cuối bảng có dải "luồng nghiệp vụ" nối các app liên quan bằng logo. Gọn như Base nhưng vẫn giữ ý tưởng luồng sự kiện của Innomation.',
+ '<div class="tabs"><div class="tv" id="ecl"></div><div class="tp" id="ecp"></div></div>',
+ '<b>Hợp khi:</b> muốn thông tin rõ, ít hiệu ứng, dễ cập nhật khi thêm app. <b>Hạn chế:</b> ít ấn tượng hình ảnh hơn A.');
+/* ---------- 4. INTEGRATION ---------- */
+const IG=[['ERP & Tài chính',['ERP hiện hữu','Phần mềm kế toán','Sổ cái','Quản lý ngân sách']],['CRM & Bán hàng',['CRM hiện hữu','Website bán hàng','Sàn thương mại điện tử','POS']],['Ngân hàng & Thanh toán',['Đối soát ngân hàng','Cổng thanh toán','Ví điện tử','Chuyển khoản hàng loạt']],['Hóa đơn điện tử & Thuế',['Hóa đơn điện tử','Kê khai thuế','Chữ ký số','Chứng từ điện tử']],['Email & Nhắn tin',['Email','Chat doanh nghiệp','SMS','Thông báo đẩy']],['Lưu trữ & Văn phòng',['Kho tài liệu','Bảng tính','Lịch & họp','Chia sẻ tệp']],['Danh tính & Bảo mật',['SSO','Thư mục người dùng','Xác thực nhiều lớp','Nhật ký kiểm toán']],['Chuẩn kết nối',['Public API','Webhook','MCP','Event bus','RPA · AutoFlow']]];
+const IA=ver('A','Dải nhóm hệ thống kiểu Zip (sát tham chiếu)','Giống ảnh bạn gửi: quầng sáng xanh bên trái mang logo AgentFlow, các hàng xếp lệch bậc, nhóm hệ thống ở trái và các loại kết nối mờ dần ở phải.',
+ '<div class="zw"><div class="zb"></div><img class="zl" src="../../img/logo.png" alt="" style="filter:brightness(0) invert(1)"><div class="zr">'+IG.map((g,i)=>'<div class="zi" style="--o:'+[0,50,100,150,100,50,0,50][i]+'px"><b><i>+</i>'+g[0]+'</b>'+g[1].map((x,j)=>'<span style="--f:'+j+'">'+x+'</span>').join('')+'</div>').join('')+'</div></div>',
+ '<b>Hợp khi:</b> muốn đúng phong cách tham chiếu. <b>Lưu ý:</b> Zip dùng logo hãng; mình dùng tên loại hệ thống vì Guideline chưa cho phép nêu đối tác. Nếu bạn muốn dùng logo, cần xác nhận danh sách.');
+const IB=ver('B','Dải chạy ngang (marquee)','Ba hàng pill chạy ngược chiều nhau, tạo cảm giác "kết nối được rất nhiều thứ", chiếm ít chiều cao nhất, hợp làm khối ngắn dưới phần bảo mật.',
+ '<div class="mq">'+[0,1,2].map(r=>{const items=IG.flatMap(g=>g[1].map(x=>[x,g[0]]));const part=items.filter((_,i)=>i%3===r);const html=part.map(([x,g])=>'<span class="pill"><u>'+x[0]+'</u>'+x+' <small>'+g.split(' ')[0]+'</small></span>').join('');return '<div class="mt'+(r==1?' r':'')+'">'+html+html+'</div>'}).join('')+'</div>',
+ '<b>Hợp khi:</b> khối phụ, tiết kiệm không gian. <b>Hạn chế:</b> khó đọc kỹ, ít thông tin về cách kết nối.');
+const IC=ver('C','Bento: nhóm kết nối + kiểm soát','Bố cục lưới bento: khối lớn cho chuẩn kết nối (API, Webhook, MCP, Event bus), các khối nhỏ cho từng nhóm hệ thống, một khối xanh nhấn mạnh dữ liệu lưu tại Việt Nam và AI chạy nội bộ.',
+ '<div class="bn"><div class="bc dk w2"><h4>Chuẩn kết nối mở</h4><p>Public API, Webhook, MCP và Event bus nối AgentFlow với hệ thống hiện hữu; RPA từ AutoFlow cho hệ thống không có API.</p><div class="chs"><span class="chip">API</span><span class="chip">Webhook</span><span class="chip">MCP</span><span class="chip">Event bus</span><span class="chip">RPA</span></div></div>'
+ +IG.slice(0,6).map(g=>'<div class="bc"><h4>'+g[0]+'</h4><div class="chs">'+g[1].slice(0,3).map(x=>'<span class="chip">'+x+'</span>').join('')+'</div></div>').join('')
+ +'<div class="bc w2" style="background:#eaf2ff"><h4>Kiểm soát &amp; dữ liệu</h4><p>Cloud · On-premise · Hybrid. Dữ liệu lưu tại Việt Nam, hỗ trợ model AI chạy nội bộ, mọi hành động ghi được người dùng xác nhận và có nhật ký.</p></div></div>',
+ '<b>Hợp khi:</b> muốn gộp Integration và Security thành một khối gọn. <b>Hạn chế:</b> kém giống Zip hơn A.');
+/* ---------- 5. PLAN ---------- */
+const PH=[
+ {n:'01',e:'Discovery',t:'Khảo sát & xác định phạm vi',p:'Hiểu quy trình, dữ liệu, hệ thống hiện tại và ưu tiên kinh doanh.',o:'Phạm vi triển khai & tiêu chí nghiệm thu',in:['Workshop quy trình ưu tiên','Rà soát dữ liệu & hệ thống hiện hữu','Chọn luồng đầu tiên'],cu:['Đầu mối nghiệp vụ & CNTT','Cung cấp quy trình, mẫu chứng từ','Duyệt phạm vi'],ap:['ACC'],tg:'Nền tảng lõi'},
+ {n:'02',e:'Configure',t:'Thiết kế & cấu hình',p:'Thiết lập dữ liệu, phân quyền, workflow và phương án tích hợp.',o:'Môi trường thử nghiệm & kịch bản UAT',in:['Cấu hình lõi, phân quyền','Dựng workflow & mẫu chứng từ','Thiết kế tích hợp'],cu:['Xác nhận dữ liệu danh mục','Cung cấp tài khoản hệ thống kết nối','Review cấu hình'],ap:['ACC','PUR'],tg:'+ 1 luồng nghiệp vụ'},
+ {n:'03',e:'Pilot & Go-live',t:'Thử nghiệm & vận hành',p:'Kiểm thử với người dùng, đào tạo, xử lý sai lệch và đưa vào sử dụng.',o:'Kết quả UAT & kế hoạch chuyển đổi',in:['Hỗ trợ UAT, sửa sai lệch','Đào tạo người dùng chính','Hỗ trợ go-live'],cu:['Người dùng tham gia UAT','Nghiệm thu','Quyết định go-live'],ap:['ACC','PUR','INV','SAL'],tg:'+ các app liên quan'},
+ {n:'04',e:'Scale',t:'Mở rộng & tối ưu',p:'Theo dõi hiệu quả, bổ sung phân hệ hoặc năng lực AI phù hợp.',o:'Backlog cải tiến & lộ trình mở rộng',in:['Theo dõi vận hành','Bổ sung app / agent AI','Tối ưu workflow'],cu:['Phản hồi người dùng','Ưu tiên backlog','Duyệt mở rộng'],ap:['ACC','PUR','INV','SAL','CRM','HRM','BI'],tg:'+ AI, BI, miền mới'}];
+const ZA=ver('A','Timeline ngang gọn','Bốn mốc trên một trục, mỗi mốc có mô tả ngắn và "kết quả dự kiến". Phiên bản tối giản của khối hiện tại, đọc trong 5 giây.',
+ '<div class="ph">'+PH.map(s=>'<div class="pc"><div class="n">'+s.n+'</div><h4>'+s.t+'</h4><p>'+s.p+'</p><div class="o"><b>Kết quả dự kiến</b>'+s.o+'</div></div>').join('')+'</div>',
+ '<b>Hợp khi:</b> muốn nhẹ, ít chữ. <b>Hạn chế:</b> chưa nói được "ai làm gì" và chưa tạo khác biệt.');
+const ZB=ver('B','Bậc thang mở rộng (start small, scale)','Bốn khối cao dần, mỗi bậc thêm các mini app đang được bật. Truyền tải đúng thông điệp "bắt đầu đúng phạm vi, mở rộng theo nhu cầu" bằng hình, và dùng chính logo ứng dụng của Innomation.',
+ '<div class="gr">'+PH.map((s,i)=>'<div class="gp" style="--h:'+(230+i*50)+'px"><span class="n">'+s.n+' · '+s.e.toUpperCase()+'</span><h4>'+s.t+'</h4><p>'+s.p+'</p><div class="m">'+s.ap.map(mk).join('')+'</div><span class="tag2">'+s.tg+'</span></div>').join('')+'</div>',
+ '<b>Hợp khi:</b> muốn khối có bản sắc riêng, kể chuyện bằng hình. <b>Lưu ý:</b> các app trong từng bậc chỉ là ví dụ minh họa, thực tế do phạm vi khảo sát quyết định.');
+const ZC=ver('C','Stepper chi tiết: Innomation làm gì, doanh nghiệp làm gì','Danh sách bước bên trái, bên phải là nội dung từng giai đoạn: việc Innomation phụ trách, việc doanh nghiệp tham gia và tiêu chí nghiệm thu. Phù hợp khách hàng doanh nghiệp lớn và cơ quan nhà nước cần thấy rõ trách nhiệm.',
+ '<div class="vs"><div class="vl" id="zcl"></div><div class="vd" id="zcp"></div></div>',
+ '<b>Hợp khi:</b> khách hàng cần rõ trách nhiệm hai bên. <b>Hạn chế:</b> nhiều chữ hơn; thời gian từng giai đoạn chưa nêu vì chưa có số liệu xác nhận.');
+document.getElementById('app').innerHTML=
+ sec('s2','Mục 2','One connected platform','Hiện tại là khối kính isometric (rối mắt). Ba hướng thay thế, cùng nội dung 5 tầng: Kênh · Lớp AI · Ontology · Ứng dụng nghiệp vụ · Nền tảng lõi.',PA+PB+PC)+
+ sec('s3','Mục 3','Ecosystem','Ba cách trình bày 17 ứng dụng trong 5 miền, tham khảo Base, Odoo, MISA AMIS nhưng giữ nét riêng của Innomation: Tài chính là điểm hội tụ.',EA+EB+EC)+
+ sec('s4','Mục 4','Integration & security','Tham khảo bố cục "One platform to orchestrate everything" của Zip, áp dụng cho các nhóm hệ thống doanh nghiệp có thể kết nối với AgentFlow.',IA+IB+IC)+
+ sec('s5','Mục 5','Kế hoạch triển khai','Làm lại khối Implementation journey (4 giai đoạn: Discovery, Configure, Pilot & Go-live, Scale). Không nêu thời gian cụ thể vì chưa có số liệu xác nhận.',ZA+ZB+ZC);
+/* interactions */
+document.querySelectorAll('#pa .row').forEach(r=>r.onclick=()=>{const o=r.classList.contains('on');document.querySelectorAll('#pa .row').forEach(x=>x.classList.remove('on'));if(!o)r.classList.add('on')});
+document.querySelector('#pa .row:nth-child(4)').classList.add('on');
+function pbShow(i){const l=L[i];document.querySelectorAll('#pbl .sb').forEach((b,j)=>b.classList.toggle('on',j==i));const tiles=l.k==='ap'?D.map(d=>'<div style="grid-column:1/-1;font:600 11px \'IBM Plex Mono\';color:'+d.c+';margin-top:6px">'+d.n.toUpperCase()+'</div>'+d.a.map(c=>'<div class="t">'+mk(c)+AP[c].n+'</div>').join('')).join(''):l.it.map(x=>'<div class="t" style="--c:'+l.c+'"><span class="ic">'+x[0]+'</span>'+x+'</div>').join('');document.getElementById('pbp').innerHTML='<div class="k" style="color:'+l.c+'">'+l.code+'</div><h3>'+l.n+'</h3><p>'+l.d+'</p><div class="tl">'+tiles+'</div>'}
+document.querySelectorAll('#pbl .sb').forEach(b=>{b.onclick=b.onmouseenter=()=>pbShow(+b.dataset.i)});pbShow(3);
+/* rings */
+(function(){const cx=320,cy=320,B=[{k:'ch',r0:262,r1:310},{k:'ai',r0:216,r1:258},{k:'on',r0:182,r1:212},{k:'ap',r0:92,r1:178},{k:'co',r0:0,r1:88}];const svg=document.getElementById('pcs');let s='';
+ const ring=(r0,r1,c,k)=>r0?'<path class="bd" data-k="'+k+'" d="M'+(cx+r1)+' '+cy+'A'+r1+' '+r1+' 0 1 1 '+(cx-r1)+' '+cy+'A'+r1+' '+r1+' 0 1 1 '+(cx+r1)+' '+cy+'ZM'+(cx+r0)+' '+cy+'A'+r0+' '+r0+' 0 1 0 '+(cx-r0)+' '+cy+'A'+r0+' '+r0+' 0 1 0 '+(cx+r0)+' '+cy+'Z" fill="'+c+'" fill-rule="evenodd" fill-opacity=".16" stroke="'+c+'" stroke-opacity=".5"/>':'<circle class="bd" data-k="'+k+'" cx="'+cx+'" cy="'+cy+'" r="'+r1+'" fill="'+c+'" fill-opacity=".92"/>';
+ B.forEach(b=>{const l=L.find(x=>x.k===b.k);s+=ring(b.r0,b.r1,l.c,b.k)});
+ s+='<text x="320" y="316" text-anchor="middle" fill="#fff" font-weight="800" font-size="17" font-family="Inter">Nền tảng lõi</text><text x="320" y="338" text-anchor="middle" fill="#cfe0ff" font-size="11.5" font-family="IBM Plex Mono">CORE · 14 module</text>';
+ ALLAPPS.forEach((c,i)=>{const a=-Math.PI/2+i/17*2*Math.PI,x=cx+135*Math.cos(a),y=cy+135*Math.sin(a);s+='<g transform="translate('+(x-17)+' '+(y-17)+') scale('+(34/96)+')" pointer-events="none">'+LOGO[c]+'</g>'});
+ const lab=(r,t,c)=>'<text x="320" y="'+(cy-r)+'" text-anchor="middle" font-size="12" font-weight="700" font-family="Inter" fill="'+c+'" pointer-events="none">'+t+'</text>';
+ s+=lab(236,'LỚP AI','#6D4BE0')+lab(197,'ONTOLOGY','#2563EB')+lab(286,'KÊNH TRUY CẬP','#0a8fb5');svg.innerHTML=s;
+ const lg=document.getElementById('pcl');lg.innerHTML=L.slice().reverse().map(l=>'<button class="sb" data-k="'+l.k+'" style="--c:'+l.c+'"><i></i><span><b>'+l.n+'</b><small>'+l.code+'</small><small style="display:block;font-family:Inter;font-size:12.5px;color:var(--mut);margin-top:2px;letter-spacing:0">'+l.d+'</small></span></button>').join('');
+ const on=k=>{svg.querySelectorAll('.bd').forEach(e=>{const a=e.dataset.k===k;e.style.opacity=!k||a?1:.35});lg.querySelectorAll('.sb').forEach(b=>b.classList.toggle('on',b.dataset.k===k))};
+ svg.querySelectorAll('.bd').forEach(e=>{e.onmouseenter=()=>on(e.dataset.k);e.onmouseleave=()=>on(null)});lg.querySelectorAll('.sb').forEach(b=>{b.onmouseenter=()=>on(b.dataset.k);b.onmouseleave=()=>on(null)})})();
+/* launcher */
+function ebShow(c){document.querySelectorAll('.ap').forEach(b=>b.classList.toggle('on',b.dataset.c===c));document.getElementById('ebd').innerHTML=mk(c)+'<div><b>'+AP[c].n+' · '+c+'</b><span>'+AP[c].d+' · '+AP[c].m+' module</span></div>'}
+document.querySelectorAll('.ap').forEach(b=>{b.onclick=b.onmouseenter=()=>ebShow(b.dataset.c)});ebShow('ACC');
+/* tabs eco */
+const EL=D.concat([{n:'Lớp AI & Nền tảng lõi',c:'var(--brand)',ai:1}]);
+const FLOW=[[0,['CRM','SAL','INV','ACC'],'Order-to-Cash'],[1,['INV','PUR','ACC'],'Procure-to-Pay'],[2,['ACC','BUD','AST'],'Record-to-Report'],[3,['HRM','ACC'],'Hire-to-Retire'],[4,['SVD','KMS','INV'],'Issue-to-Resolution']];
+function ecShow(i){document.querySelectorAll('#ecl .tvb').forEach((b,j)=>b.classList.toggle('on',j==i));const d=EL[i],p=document.getElementById('ecp');p.style.setProperty('--c',d.c);
+ if(d.ai){p.innerHTML='<h3>Lớp AI & Nền tảng lõi</h3><p>Dùng chung cho mọi ứng dụng</p><div class="ac"><div class="acd"><div class="h"><b>Lớp AI</b></div><small>8 MODULE</small><p>Ontology, knowledge graph, chỉ mục ngữ nghĩa, trợ lý hội thoại, tool, agent, cảnh báo, quản trị AI. MVP chỉ đọc, hành động ghi cần xác nhận.</p></div><div class="acd"><div class="h"><b>Nền tảng lõi</b></div><small>14 MODULE</small><p>Tổ chức, đối tác, danh mục, phân quyền, workflow, form, đánh số, thông báo, event bus, audit log, nhập xuất.</p></div></div>';return}
+ const f=FLOW.find(x=>x[0]===i);p.innerHTML='<h3>'+d.n+'</h3><p>'+d.en+' · '+d.tag+'</p><div class="ac">'+d.a.map(c=>'<div class="acd"><div class="h">'+mk(c)+'<div><b>'+AP[c].n+'</b><br><small>'+c+' · '+AP[c].m+' MODULE</small></div></div><p>'+AP[c].d+'</p></div>').join('')+'</div><div class="fl2"><span>Luồng liên quan <em><b>'+f[2]+'</b></em>:</span>'+f[1].map((c,j)=>(j?'<span>→</span>':'')+mk(c)).join('')+'</div>'}
+document.getElementById('ecl').innerHTML=EL.map((d,i)=>'<button class="tvb" data-i="'+i+'" style="--c:'+d.c+'"><i></i>'+d.n+'</button>').join('');
+document.querySelectorAll('#ecl .tvb').forEach(b=>b.onclick=()=>ecShow(+b.dataset.i));ecShow(2);
+/* plan stepper */
+function zcShow(i){const s=PH[i];document.querySelectorAll('#zcl button').forEach((b,j)=>b.classList.toggle('on',j==i));document.getElementById('zcp').innerHTML='<div class="k">'+s.e+'</div><h3>'+s.t+'</h3><p>'+s.p+'</p><div class="two"><div class="bx"><h5>Innomation thực hiện</h5><ul>'+s.in.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="bx"><h5>Doanh nghiệp tham gia</h5><ul>'+s.cu.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div><div class="acc"><b>Kết quả dự kiến / tiêu chí nghiệm thu</b>'+s.o+'</div>'}
+document.getElementById('zcl').innerHTML=PH.map((s,i)=>'<button data-i="'+i+'"><i>'+s.n+'</i>'+s.e+'</button>').join('');
+document.querySelectorAll('#zcl button').forEach(b=>b.onclick=()=>zcShow(+b.dataset.i));zcShow(0);
+</script></body></html>

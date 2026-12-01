@@ -71,14 +71,20 @@ const thinking=(tools,n,done)=>({c:'m a',h:`<span class="av">✦</span><div clas
 const WID={kpi:'kpi',ap:'ap',tr:'tr',dt:'dt',al:'al'};
 
 /* ---- khung bên phải: số liệu "Hôm nay" cập nhật theo quyết định ---- */
-function sidePanel(S){const pend=pendingOf(S),ok=S.ap.PR==='ok';return `<h6>Hôm nay</h6>
- <div class="srow"><small>Chờ duyệt</small><b class="${pend?'':'ok'}">${pend}</b></div>
- <div class="srow"><small>Ngân sách IT còn</small><b>${ok?'240':'420'} triệu ₫</b></div>
- <div class="srow"><small>Đơn mua PO-143</small><b class="${ok?'ok':''}">${ok?'Đã phát hành':'Chưa tạo'}</b></div>
- <div class="srow"><small>SLA TK-891</small><b class="${S.esc?'ok':'bad'}">${S.esc?'Đã chuyển cấp':'30 phút'}</b></div>
- <div class="srow"><small>Doanh thu / kế hoạch</small><b>99%</b></div>
- <p class="tiny">Dữ liệu minh họa</p>`}
-
+function summaryOf(S){const pend=pendingOf(S);
+  const a='Doanh thu tháng đạt 99% kế hoạch, công nợ thu hồi 91%.';
+  const b=pend?' Còn '+pend+' yêu cầu chờ bạn duyệt'+(S.ap.PR?'':', trong đó PR-024 ưu tiên cao')+'.':' Bạn đã xử lý hết các yêu cầu chờ duyệt.';
+  const c=S.esc?' TK-891 đã chuyển cấp.':' TK-891 sắp quá hạn SLA.';
+  const n=!S.ap.PR?'Nên duyệt PR-024 trước: ngân sách IT còn đủ.':(S.ap.CTR?(S.esc?'Theo dõi giao hàng PO-143, dự kiến 05/12.':'Chuyển cấp TK-891 để kịp SLA.'):'Xem điều khoản CTR-208 trước khi duyệt.');
+  return {txt:a+b+c,next:n}}
+function sidePanel(S){const ok=S.ap.PR==='ok',pend=pendingOf(S),sm=summaryOf(S);
+  const rows=[['PR','PR-024','Mua 12 laptop · Phòng IT','180 triệu ₫','Ưu tiên cao'],['TRV','TRV-011','Công tác phí đoàn Hà Nội','42 triệu ₫','Thường'],['CTR','CTR-208','Gia hạn hợp đồng nhà cung cấp','Còn 7 ngày','Cần xem xét'],['TK','TK-891','Ticket sắp quá hạn SLA','Mức cao','Còn 30 phút']];
+  const list=rows.map(([k,id,t,m,pr])=>{let st,tx;if(k==='TK'){st=S.esc?'done':'wait';tx=S.esc?'Đã chuyển cấp':'Sắp quá hạn'}else{const v=S.ap[k];st=v==='ok'?'done':v==='no'?'no':'wait';tx=v==='ok'?'Đã duyệt':v==='no'?'Từ chối':'Chờ duyệt'}
+    const hi=(k==='PR'||k==='TK')&&st==='wait';
+    return '<div class="tkr '+st+'"><i class="'+(hi?'hi':'')+'"></i><div class="tb2"><div class="l1"><b>'+id+'</b><span>'+t+'</span></div><div class="l2"><small>'+m+' · '+(k==='TK'&&S.esc?'Đã xử lý':pr)+'</small><em>'+tx+'</em></div></div></div>'}).join('');
+  return '<div class="aisum"><div class="aih"><i>✦</i><b>AI Summary</b><span>Thời gian thực</span></div><p>'+sm.txt+'</p><div class="nx"><small>Gợi ý tiếp theo</small>'+sm.next+'</div></div>'
+   +'<h6>Cần bạn xử lý <b>'+(pend+(S.esc?0:1))+'</b></h6><div class="tkl">'+list+'</div>'
+   +'<div class="kg"><div><small>Chờ duyệt</small><b class="'+(pend?'':'ok')+'">'+pend+'</b></div><div><small>Ngân sách IT còn</small><b>'+(ok?'240':'420')+' tr ₫</b></div><div><small>Đơn mua PO-143</small><b class="'+(ok?'ok':'')+'">'+(ok?'Đã phát hành':'Chưa tạo')+'</b></div><div><small>Doanh thu / kế hoạch</small><b>99%</b></div></div>'}
 function syncLog(msgs,scroll){const log=$('cjLog');let changed=false;
   msgs.forEach((m,i)=>{let n=log.children[i];if(!n){n=document.createElement('div');n.className=m.c;n.innerHTML=m.h;n.dataset.h=m.h;log.appendChild(n);changed=true}else if(n.dataset.h!==m.h){if(n.className!==m.c)n.className=m.c;n.innerHTML=m.h;n.dataset.h=m.h;changed=true}});
   while(log.children.length>msgs.length){log.lastElementChild.remove();changed=true}
@@ -157,7 +163,7 @@ function manAsk(text,forceKey){
     else{const T=TURNS.find(x=>x.k===key);man.log.push({t:T.a,w:key})}
     manRender(true)},REDUCE_H?0:650);
 }
-function setModeUI(){document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===hMode));const c=$('heroBrowser');c.classList.toggle('manual',hMode==='manual');
+function setModeUI(){document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===hMode));const c=$('heroBrowser');c.classList.toggle('manual',hMode==='manual');const zs=c.closest('.zscreen');if(zs)zs.classList.toggle('open',hMode==='manual');
   const ci=$('composeText');ci.readOnly=hMode!=='manual';$('cjChips').style.display=hMode==='manual'?'flex':'none';$('heroBar').style.display=hMode==='manual'?'none':'';$('heroPlay').style.display=$('heroReset').style.display=$('heroClock').style.display=hMode==='manual'?'none':'';$('heroCursor').style.opacity=0;
   $('cjHint').textContent=hMode==='manual'?'Bạn đang là CEO: hãy chọn gợi ý, gõ câu hỏi hoặc bấm Duyệt trực tiếp trong khung chat.':''}
 function enterManual(){hMode='manual';hPlaying=false;man.S={ap:{PR:null,TRV:null,CTR:null},esc:false,per:'m'};man.log=[];$('filmTime').textContent=clockOf(0);$('composeText').value='';$('composeText').placeholder='Hỏi AgentFlow về doanh nghiệp…';setModeUI();manRender(true);$('composeText').blur()}
@@ -231,7 +237,7 @@ function dialogOpen(title,html){$('dialogTitle').textContent=title;$('dialogBody
   /* ---------- Tìm kiếm module ---------- */
   const wrap=document.createElement('div');wrap.className='msearch';
   wrap.innerHTML='<label class="sr" for="mq">Tìm module trong 17 ứng dụng</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="mq" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="mres" placeholder="Tìm trong '+total+' module của 17 ứng dụng (ví dụ: SLA, hóa đơn, tồn kho)…"><div class="mres" id="mres" role="listbox" hidden></div>';
-  $('domainTabs').before(wrap);
+  $('mSearchSlot').appendChild(wrap);
   const index=[];Object.entries(APPS).forEach(([code,a])=>a.modules.forEach(m=>index.push({code,app:a.name,m,key:norm(m.id+' '+m.name+' '+m.desc+' '+a.name)})));
   const mq=$('mq'),mres=$('mres');let act=-1,hits=[];
   const hl=(t,q)=>{if(!q)return esc(t);const i=norm(t).indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))};
@@ -239,7 +245,7 @@ function dialogOpen(title,html){$('dialogTitle').textContent=title;$('dialogBody
     hits=index.filter(x=>x.key.includes(q)).slice(0,8);
     mres.innerHTML=hits.length?hits.map((h,i)=>'<button type="button" role="option" id="mr'+i+'" data-i="'+i+'">'+appMark(h.code,true)+'<span><b>'+hl(h.m.name,q)+'</b><small>'+esc(h.m.id)+' · '+esc(h.app)+' · '+esc(h.m.priority)+'</small></span></button>').join(''):'<div class="none">Không có module phù hợp với “'+esc(mq.value)+'”.</div>';
     mres.hidden=false;mq.setAttribute('aria-expanded','true')}
-  function pick(h){focusModule=h.m.id;domain=domains.findIndex(d=>d.apps.includes(h.code));selected=h.code;renderApps();mres.hidden=true;mq.setAttribute('aria-expanded','false');mq.value=h.m.id+' · '+h.m.name;document.querySelector('.app-showcase').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'});setTimeout(()=>{focusModule=null},1500)}
+  function pick(h){focusModule=h.m.id;domain=domains.findIndex(d=>d.apps.includes(h.code));selected=h.code;renderApps();window.showAppsPanel&&showAppsPanel();mres.hidden=true;mq.setAttribute('aria-expanded','false');mq.value=h.m.id+' · '+h.m.name;document.querySelector('.app-showcase').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'});setTimeout(()=>{focusModule=null},1500)}
   mq.addEventListener('input',showRes);
   mres.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)pick(hits[+b.dataset.i])});
   mq.addEventListener('keydown',e=>{const bs=[...mres.querySelectorAll('[data-i]')];
@@ -315,145 +321,226 @@ function dialogOpen(title,html){$('dialogTitle').textContent=title;$('dialogBody
     f.elements.name.focus()});
 })();
 
-/* ===== Ecosystem (kiểu lưới tile như Base): 5 miền, Tài chính là điểm hội tụ, 8 trục trao đổi theo Product Blueprint ===== */
+/* ===== Ecosystem: lưới vòng tròn, lọc theo miền ===== */
 (function(){
-  const DOMS=[{c:'#7FA2FF',en:'Customer & Revenue',tag:'Từ cơ hội đến thu tiền'},{c:'#4ADE9E',en:'Supply Chain',tag:'Từ nhu cầu đến nhập kho'},{c:'#B79BFF',en:'Finance',tag:'Điểm hội tụ của dòng tiền'},{c:'#FFB26A',en:'People & Operations',tag:'Con người và công việc'},{c:'#59D0F0',en:'Knowledge & Intelligence',tag:'Tri thức, báo cáo, cổng'}];
-  const FLOWS=[
-   {id:'o2c',name:'Order-to-Cash',sub:'Từ cơ hội đến thu tiền',edges:[['CRM','SAL','Cơ hội chuyển sang thắng → tạo báo giá nháp','CRM-03 → SAL-03'],['SAL','INV','Đơn bán được duyệt → giữ hàng','SAL-04 → INV-06'],['SAL','LOG','Phiếu giao được xác nhận → lập kế hoạch giao','SAL-05 → LOG-01'],['SAL','ACC','Xuất hóa đơn → hóa đơn điện tử, bút toán doanh thu, công nợ phải thu','SAL-04 → ACC-06'],['ACC','CRM','Thu tiền được đối chiếu → cập nhật hồ sơ khách','ACC-05 → CRM-02'],['SAL','HRM','Đơn hoàn tất → tính hoa hồng đưa vào lương','SAL-04 → HRM-08']]},
-   {id:'p2p',name:'Procure-to-Pay',sub:'Từ đề nghị mua đến thanh toán',edges:[['INV','PUR','Tồn dưới định mức → sinh đề nghị mua','INV-06 → PUR-02'],['PUR','BUD','Đề nghị mua gửi duyệt → kiểm tra và giữ ngân sách','PUR-02 → BUD-02'],['PUR','INV','Nhận hàng → nhập kho, cập nhật giá vốn','PUR-06 → INV-02'],['PUR','ACC','Khớp 3 chiều thành công → công nợ phải trả, bút toán','PUR-07 → ACC-04'],['PUR','AST','Nhận công cụ, tài sản → ghi tăng tài sản','PUR-07 → AST-02']]},
-   {id:'h2r',name:'Hire-to-Retire',sub:'Vòng đời nhân sự',edges:[['HRM','AST','Onboarding bắt đầu → cấp phát tài sản','HRM-05 → AST-03'],['HRM','KMS','Onboarding bắt đầu → văn bản cần đọc','HRM-05 → KMS-08'],['HRM','ACC','Bảng lương được chốt → bút toán chi phí lương','HRM-08 → ACC-02'],['HRM','SVD','Offboarding bắt đầu → chuyển ticket đang xử lý','HRM-05 → SVD-02']]},
-   {id:'i2r',name:'Issue-to-Resolution',sub:'Từ yêu cầu đến giải quyết',edges:[['SVD','KMS','Ticket được tạo → gợi ý bài viết và cách xử lý','SVD-02 → KMS-07'],['SVD','INV','Bảo hành được duyệt → nhập hàng lỗi, xuất hàng thay thế','SVD-04 → INV-02'],['SVD','KMS','Ticket đóng → đề xuất bài viết tri thức','SVD-02 → KMS-07']]},
-   {id:'r2r',name:'Record-to-Report',sub:'Từ ghi sổ đến báo cáo',edges:[['AST','ACC','Chạy khấu hao, phân bổ → bút toán khấu hao','AST-06 → ACC-02'],['ACC','BI','Khóa kỳ → đồng bộ dữ liệu báo cáo','ACC-10 → BI-05'],['ACC','BUD','Khóa kỳ → so sánh kế hoạch và thực tế','ACC-10 → BUD-04']]}];
-  const CORE=['Tổ chức và pháp nhân','Đối tác (Party)','Danh mục hàng hóa, dịch vụ','Danh mục dùng chung','Người dùng và phân quyền','Workflow và phê duyệt','Form và trường tùy biến','Đánh số chứng từ','Hoạt động và cộng tác','Thông báo','Event bus và tích hợp','Nhật ký kiểm toán','Nhập xuất dữ liệu','Quản trị hệ thống'];
-  const AIM=['Ontology nghiệp vụ','Knowledge graph','Chỉ mục ngữ nghĩa','Trợ lý hội thoại','Thư viện tool và hành động','Agent tự động','Cảnh báo chủ động','Bảo mật và quản trị AI'];
-  const AX={'cs':[[0,1],'↔','đơn bán → xuất, PR'],'cp':[[0,3],'↕','Phụ trách khách, agent; doanh số → KPI, hoa hồng'],'sk':[[1,4],'↕','Quy trình duyệt mua; BI đọc tồn kho'],'pk':[[3,4],'↔','quy chế, đào tạo']};
-  const FIN=[[0,'Khách hàng → Tài chính','hóa đơn → phải thu, doanh thu, thu tiền'],[1,'Chuỗi cung ứng → Tài chính','nhập, xuất → giá vốn; hóa đơn NCC → phải trả'],[3,'Con người → Tài chính','lương → bút toán; cấp phát tài sản'],[4,'Tài chính ↔ Tri thức','sổ cái → BI, BUD; kế hoạch so thực tế']];
-  const map=$('ecoMap'),chips=$('ecoChips'),det=$('ecoDetail');
-  let flow=null,sel=null,step=-1,timer=null,part=null;
-  const tile=c=>'<button type="button" class="etile" data-c="'+c+'" aria-label="'+APPS[c].name+' ('+c+')"><span class="lg">'+appMark(c)+'</span><b>'+APPS[c].name+'</b><small>'+c+'</small><i class="bd"></i></button>';
-  const xs=di=>Object.entries(AX).filter(([k,v])=>v[0].includes(di)).map(([k,v])=>{const o=v[0].find(x=>x!==di);return '<button type="button" class="xchip" data-ax="'+k+'" style="--oc:'+DOMS[o].c+'"><i></i><span><b>'+v[1]+' '+domains[o].short+'</b>'+v[2]+'</span></button>'}).join('');
-  const card=(di)=>{const d=domains[di];return '<article class="dcard d'+di+'" data-d="'+di+'" style="--ac:'+DOMS[di].c+'"><header><span class="no">0'+(di+1)+'</span><div><b>'+d.name+'</b><small>'+DOMS[di].en+' · '+d.apps.length+' app</small></div></header><p class="dtag">'+DOMS[di].tag+'</p><div class="tiles n'+d.apps.length+'">'+d.apps.map(tile).join('')+'</div><div class="xs">'+xs(di)+'</div></article>'};
-  const fin='<div class="fin-links">'+FIN.map(([di,t,s])=>'<div class="fl" data-hot="'+di+'" style="--ac:'+DOMS[di].c+'"><i></i><span><b>'+t+'</b><small>'+s+'</small></span></div>').join('')+'</div>';
-  const d2=domains[2];const finCard='<article class="dcard d2" data-d="2" style="--ac:'+DOMS[2].c+'"><div class="fw"><div><header><span class="no">03</span><div><b>'+d2.name+'</b><small>'+DOMS[2].en+' · 4 app · điểm hội tụ</small></div></header><p class="dtag">Dòng tiền của cả doanh nghiệp hội tụ về sổ cái</p><div class="tiles n4">'+d2.apps.map(tile).join('')+'</div></div>'+fin+'</div></article>';
-  map.innerHTML=card(0)+card(1)+finCard+card(3)+card(4);
-  $('ecoBase').innerHTML='<button type="button" class="base ai" data-part="ai"><b>Lớp AI · 8 module</b><small>Ontology, knowledge graph, trợ lý, tool, agent, cảnh báo, quản trị AI</small></button><button type="button" class="base core" data-part="core"><b>Nền tảng lõi · 14 module</b><small>Master data, phân quyền, workflow, event bus, audit log, nhập xuất</small></button>';
-  chips.innerHTML='<button type="button" class="on" data-f="">Tất cả</button>'+FLOWS.map(f=>'<button type="button" data-f="'+f.id+'"><b>'+f.name+'</b><small>'+f.sub+'</small></button>').join('')+'<button type="button" class="play" id="ecoPlay" disabled>▶ Chạy luồng</button>';
-  function hot(ds){map.classList.toggle('focus',!!ds);map.querySelectorAll('.dcard').forEach(c=>c.classList.toggle('hot',!!ds&&ds.includes(+c.dataset.d)))}
-  map.addEventListener('mouseover',e=>{const a=e.target.closest('.xchip'),f=e.target.closest('[data-hot]'),c=e.target.closest('.dcard');if(a)hot(AX[a.dataset.ax][0]);else if(f)hot([+f.dataset.hot,2]);else if(c&&!flow)hot([+c.dataset.d])});
-  map.addEventListener('mouseleave',()=>hot(null));
-  map.addEventListener('focusin',e=>{const a=e.target.closest('.xchip');if(a)hot(AX[a.dataset.ax][0])});map.addEventListener('focusout',()=>hot(null));
-  function paint(){
-    const F=FLOWS.find(f=>f.id===flow),on=new Set(),order={};
-    if(F)F.edges.forEach(([a,b])=>{[a,b].forEach(c=>{on.add(c);if(!(c in order))order[c]=Object.keys(order).length+1})});
-    document.querySelectorAll('.etile').forEach(t=>{const c=t.dataset.c;t.classList.toggle('dim',!!F&&!on.has(c));t.classList.toggle('sel',sel===c);const cur=F&&step>=0&&(F.edges[step][0]===c||F.edges[step][1]===c);t.classList.toggle('pulse',!!cur);t.classList.toggle('has',!!(F&&order[c]));t.querySelector('.bd').textContent=F&&order[c]?order[c]:''});
-    map.querySelectorAll('.dcard').forEach(c=>{const di=+c.dataset.d;c.classList.toggle('flowoff',!!F&&!domains[di].apps.some(a=>on.has(a)))});
-    map.querySelectorAll('.xchip').forEach(a=>a.classList.toggle('flowoff',!!F));
-    chips.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===(flow||'')));
-    $('ecoPlay').disabled=!F;$('ecoPlay').textContent=timer?'Ⅱ Dừng':'▶ Chạy luồng';
-    document.querySelectorAll('.base').forEach(b=>b.classList.toggle('sel',b.dataset.part===part));
-    detail()}
-  function detail(){
-    const F=FLOWS.find(f=>f.id===flow);let h='';
-    if(part){const arr=part==='core'?CORE:AIM,pre=part==='core'?'CORE':'AI';h+='<div class="eco-card"><span class="label">'+(part==='core'?'Nền tảng lõi · 14 module':'Lớp AI · 8 module')+'</span><h3>'+(part==='core'?'AgentFlow Core':'AI và business ontology')+'</h3><p>'+(part==='core'?'Dữ liệu gốc và dịch vụ dùng chung: mọi app dùng chung phân quyền, workflow, event bus và nhật ký kiểm toán.':'AI không sở hữu dữ liệu nghiệp vụ: đọc qua ontology và chỉ hành động qua các tool được kiểm soát quyền. Hành động ghi cần người dùng xác nhận.')+'</p><ol class="eco-mods">'+arr.map((m,i)=>'<li><i>'+pre+'-'+String(i+1).padStart(2,'0')+'</i>'+m+'</li>').join('')+'</ol></div>'}
-    else if(sel){const a=APPS[sel],di=domains.findIndex(d=>d.apps.includes(sel)),p1=a.modules.filter(m=>m.priority==='P1').length,inF=FLOWS.filter(f=>f.edges.some(e=>e[0]===sel||e[1]===sel));
-      h+='<div class="eco-card"><div class="eco-card-h">'+appMark(sel)+'<div><span class="label">'+sel+' · '+DOMS[di].en+'</span><h3>'+a.name+'</h3></div></div><p>'+a.desc+'.</p><p class="tiny">'+a.modules.length+' module · '+p1+' module ưu tiên P1</p>'+(inF.length?'<div class="eco-in">Tham gia luồng: '+inF.map(f=>'<button type="button" data-f="'+f.id+'">'+f.name+'</button>').join('')+'</div>':'')+'<button type="button" class="button secondary small" data-open="'+sel+'">Xem trong phần Ứng dụng →</button></div>'}
-    else if(!F){h+='<div class="eco-card"><span class="label">Hệ sinh thái AgentFlow</span><h3>Tài chính là điểm hội tụ, bốn miền còn lại trao đổi qua sự kiện</h3><p>Mỗi ứng dụng sở hữu dữ liệu của mình và giao tiếp với app khác qua event bus. Khách hàng có thể bật từng ứng dụng theo nhu cầu.</p><p class="tiny">Chọn một luồng nghiệp vụ phía trên, hoặc bấm vào một ứng dụng.</p></div>'}
-    if(F){h+='<div class="eco-card eco-steps"><span class="label">'+F.name+' · '+F.edges.length+' sự kiện</span><ol>'+F.edges.map((e,i)=>'<li><button type="button" data-st="'+i+'" class="'+(i===step?'on':'')+(step>=0&&i<step?' done':'')+'"><span class="n">'+(i+1)+'</span><span><b>'+e[2]+'</b><small>'+e[3]+'</small></span></button></li>').join('')+'</ol><p class="tiny">Theo ma trận tích hợp. Dữ liệu minh họa.</p></div>'}
-    det.innerHTML=h}
-  function stop(){clearInterval(timer);timer=null}
-  function setFlow(id){stop();flow=id||null;step=-1;sel=null;part=null;paint()}
-  function play(){const F=FLOWS.find(f=>f.id===flow);if(!F)return;if(timer){stop();paint();return}
-    if(step>=F.edges.length-1)step=-1;const adv=()=>{step++;if(step>=F.edges.length){step=F.edges.length-1;stop()}paint()};adv();timer=setInterval(adv,1800);paint()}
-  chips.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)setFlow(b.dataset.f)});
-  $('ecoPlay').addEventListener('click',play);
-  [map,$('ecoBase')].forEach(r=>r.addEventListener('click',e=>{const t=e.target.closest('[data-c]');if(t){stop();sel=t.dataset.c;part=null;paint();return}const p=e.target.closest('[data-part]');if(p){stop();part=p.dataset.part;sel=null;paint()}}));
-  det.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){setFlow(f.dataset.f);return}const s=e.target.closest('[data-st]');if(s){stop();step=+s.dataset.st;paint();return}const o=e.target.closest('[data-open]');if(o){const c=o.dataset.open;domain=domains.findIndex(d=>d.apps.includes(c));selected=c;renderApps();document.getElementById('apps').scrollIntoView({behavior:REDUCE?'auto':'smooth'})}});
-  paint();
-  const qp=new URLSearchParams(location.search);if(qp.get('flow')){setFlow(qp.get('flow'));if(qp.get('step')){step=+qp.get('step');paint()}}
+  const COL=['#4F7CFF','#16A34A','#8B5CF6','#F59E0B','#0EA5E9'],DOM={};domains.forEach((d,i)=>d.apps.forEach(c=>DOM[c]=i));
+  const ALL=domains.flatMap(d=>d.apps),g=$('e2g'),fc=$('e2f'),p=$('e2p');
+  g.innerHTML=ALL.map(c=>'<button type="button" class="cc" data-c="'+c+'" style="--c:'+COL[DOM[c]]+'"><span class="o">'+appMark(c)+'</span>'+APPS[c].name+'</button>').join('');
+  fc.innerHTML='<button type="button" class="on" data-f="-1">Tất cả</button>'+domains.map((d,i)=>'<button type="button" data-f="'+i+'">'+d.short+'</button>').join('');
+  const DESC={CRM:'Quản lý lead, khách hàng, cơ hội và hoạt động bán hàng',SAL:'Báo giá, đơn bán và giao hàng trên một luồng',SVD:'Tiếp nhận yêu cầu khách hàng và theo dõi SLA xử lý',PUR:'Từ đề nghị mua, hỏi giá đến đơn mua hàng',INV:'Theo dõi tồn kho, nhận hàng và các giao dịch kho',LOG:'Điều phối vận chuyển và giao nhận hàng hóa',MFG:'Định mức, lệnh sản xuất, kiểm soát chất lượng và giá thành',ACC:'Sổ cái, công nợ và hóa đơn điện tử',BUD:'Lập ngân sách và kiểm soát chi theo kế hoạch',AST:'Cấp phát, bảo trì và quản lý vòng đời tài sản',CTR:'Soạn thảo, ký và theo dõi nghĩa vụ hợp đồng',HRM:'Hồ sơ nhân viên, chấm công, lương và onboarding',PRJ:'Quản lý công việc, dự án và nguồn lực',OFF:'Tờ trình, lịch họp và phê duyệt nội bộ',KMS:'Quy trình, chính sách và tài liệu doanh nghiệp',BI:'Chỉ số thống nhất và dashboard điều hành',PTL:'Cổng tự phục vụ cho nhân viên và đối tác'};
+  function pop(c){g.querySelectorAll('.cc').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+   p.innerHTML=appMark(c)+'<div><b>'+APPS[c].name+' · '+c+'</b><span>'+DESC[c]+'</span></div>'}
+  fc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=+b.dataset.f;fc.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));g.querySelectorAll('.cc').forEach(x=>x.classList.toggle('dim',f>=0&&DOM[x.dataset.c]!==f))});
+  g.querySelectorAll('.cc').forEach(b=>{b.addEventListener('click',()=>pop(b.dataset.c));b.addEventListener('mouseenter',()=>pop(b.dataset.c));b.addEventListener('focus',()=>pop(b.dataset.c))});pop('ACC');
 })();
 
-
-/* ===== Architecture: lớp kính isometric, di chuột để "zoom" vào từng tầng và xem thành phần bên trong ===== */
+/* ===== One connected platform: tấm isometric xếp tầng + callout hai bên ===== */
 (function(){
-  const G={web:'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',mobile:'M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1zM11 18h2',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0',truck:'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17 19.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z',chat:'M4 5h16v11H9l-5 4z',api:'M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12',spark:'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z',tool:'M14 6l4 4-8 8H6v-4zM12 8l4 4',bot:'M12 3v3M5 8h14v10H5zM9 13h.01M15 13h.01',alert:'M12 4l9 16H3zM12 10v4M12 17h.01',shield:'M12 3l8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6z',graph:'M12 4a3 3 0 100 6 3 3 0 000-6zM5 20a3 3 0 100-6 3 3 0 000 6zM19 20a3 3 0 100-6 3 3 0 000 6zM12 10v4M9.5 16.5L7 15M14.5 16.5L17 15',nodes:'M5 6h.01M19 6h.01M12 18h.01M6 7l5 10M18 7l-5 10M6 6h12',vector:'M4 12h16M12 4v16M7 7l10 10M17 7L7 17',metric:'M5 20V10M12 20V4M19 20v-7',db:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6',lock:'M6 11h12v9H6zM9 11V8a3 3 0 016 0v3',flow:'M5 5h5v4H5zM14 15h5v4h-5zM7.5 9v3a2 2 0 002 2H14',hash:'M9 4L7 20M17 4l-2 16M4 9h16M3 15h16',bell:'M6 17h12l-2-3v-4a4 4 0 00-8 0v4zM10 20h4',bus:'M4 8h16M4 12h16M4 16h16M8 6v12M16 6v12',log:'M6 4h9l3 3v13H6zM9 12h6M9 16h6',io:'M12 4v10M8 10l4 4 4-4M5 19h14',usd:'M12 3v18M16 7H10a3 3 0 000 6h4a3 3 0 010 6H8',team:'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20a6 6 0 0112 0M17 8a2.5 2.5 0 110 5M17 15a5 5 0 014 5',book:'M4 5h7a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-7v15a2 2 0 012-2h5z',check:'M5 12l5 5 9-10'};
-  const IT={
-   ch:{cols:3,sp:84,tile:46,items:[['Web','web'],['Mobile','mobile'],['Cổng KH','user'],['Cổng NCC','truck'],['Chat','chat'],['API','api']]},
-   ai:{cols:3,sp:84,tile:46,items:[['Trợ lý','spark'],['Tool','tool'],['Agent','bot'],['Cảnh báo','alert'],['Quản trị AI','shield']]},
-   on:{cols:2,sp:96,tile:48,items:[['Khái niệm','graph'],['Knowledge graph','nodes'],['Chỉ mục vector','vector'],['Lớp chỉ số','metric']]},
-   co:{cols:4,sp:72,tile:42,items:[['Master data','db'],['Phân quyền','lock'],['Workflow','flow'],['Đánh số','hash'],['Thông báo','bell'],['Event bus','bus'],['Audit log','log'],['Nhập xuất','io']]}};
+  const L=[
+   {k:'ch',n:'Kênh truy cập',d:'Web, di động, cổng khách hàng và nhà cung cấp, chat, API.',t:['#9AEBFF','#3CC4EE','#1FA3D0'],tx:'#06506b',side:'l',lb:'KÊNH TRUY CẬP'},
+   {k:'ai',n:'Lớp AI',d:'Trợ lý, tool, agent, cảnh báo, quản trị AI. Hành động ghi cần người dùng xác nhận.',t:['#D8CBFF','#A594FA','#7E6BE2'],tx:'#3b2a99',side:'r',lb:'LỚP AI'},
+   {k:'on',n:'Ontology & dữ liệu ngữ nghĩa',d:'AI đọc dữ liệu qua ontology, không đọc thẳng từng app.',t:['#A9C4FF','#6B98F8','#4A7ADF'],tx:'#12347c',side:'l',lb:'ONTOLOGY'},
+   {k:'ap',n:'Ứng dụng nghiệp vụ',d:'17 ứng dụng trong 5 miền, bật tắt theo phạm vi triển khai.',t:['#8FAAFF','#4F74F0','#3658D3'],tx:'#fff',side:'r',lb:'ỨNG DỤNG NGHIỆP VỤ'},
+   {k:'co',n:'Nền tảng lõi',d:'Master data, phân quyền, workflow, event bus, audit log, nhập xuất.',t:['#7B90EC','#3A55C6','#23399C'],tx:'#fff',side:'l',lb:'NỀN TẢNG LÕI'}];
+  const CX=550,S=190,W=S*.866,H=S*.5,T=16,STEP=84,Y0=118,cyOf=i=>Y0+i*STEP;
+  const plate=(i,l)=>{const cx=CX,cy=cyOf(i),u0=-S/2+22,v0=S/2-16,tx=cx+(u0-v0)*.866,ty=cy+(u0+v0)*.5;
+   return '<g class="pl" data-i="'+i+'" tabindex="0" role="button" aria-label="'+l.n+'"><path d="M'+(cx-W)+' '+cy+'L'+cx+' '+(cy+H)+'V'+(cy+H+T)+'L'+(cx-W)+' '+(cy+T)+'Z" fill="'+l.t[1]+'" stroke="'+l.t[1]+'" stroke-linejoin="round" stroke-width="3"/><path d="M'+(cx+W)+' '+cy+'L'+cx+' '+(cy+H)+'V'+(cy+H+T)+'L'+(cx+W)+' '+(cy+T)+'Z" fill="'+l.t[2]+'" stroke="'+l.t[2]+'" stroke-linejoin="round" stroke-width="3"/><path d="M'+(cx-W)+' '+cy+'L'+cx+' '+(cy-H)+'L'+(cx+W)+' '+cy+'L'+cx+' '+(cy+H)+'Z" fill="'+l.t[0]+'" stroke="'+l.t[0]+'" stroke-linejoin="round" stroke-width="3"/><path d="M'+(cx-W+10)+' '+cy+'L'+cx+' '+(cy-H+6)+'L'+(cx+W-10)+' '+cy+'" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><text transform="translate('+tx+' '+ty+') matrix(.866 .5 -.866 .5 0 0)" fill="'+l.tx+'">'+l.lb+'</text></g>'};
+  const lines=L.map((l,i)=>{const y=cyOf(i)+T/2,left=l.side==='l',x1=left?313:787,x2=left?CX-W+8:CX+W-8;return '<g class="dg" data-i="'+i+'"><path d="M'+x1+' '+y+'H'+x2+'" stroke="'+l.t[1]+'" stroke-width="1.4"/><rect x="'+(x2-5)+'" y="'+(y-5)+'" width="10" height="10" transform="rotate(45 '+x2+' '+y+')" fill="'+l.t[1]+'"/></g>'}).join('');
+  const plates=L.map((l,i)=>[l,i]).reverse().map(([l,i])=>plate(i,l)).join('');
+  const calls=L.map((l,i)=>'<div class="cl" data-i="'+i+'" style="--c:'+l.t[1]+';top:'+((cyOf(i)-40)/640*100)+'%;'+(l.side==='l'?'left':'right')+':0"><b>'+l.n+'</b><span>'+l.d+'</span></div>').join('')+'<div class="cl ctl" style="right:0;top:'+((cyOf(4)-40)/640*100)+'%"><b>Control plane</b><span>Phân quyền · Audit log · Xác nhận hành động AI · Dữ liệu lưu tại Việt Nam</span></div>';
+  const stg=$('a2stg');stg.innerHTML='<svg viewBox="0 0 1100 640" role="img" aria-label="Năm tầng của nền tảng AgentFlow">'+lines+plates+'</svg>'+calls;
+  $('a2list').innerHTML=L.map(l=>'<div class="a2li" style="--c:'+l.t[1]+'"><b>'+l.n+'</b><span>'+l.d+'</span></div>').join('');
+  function hi(i){stg.querySelectorAll('.pl').forEach(p=>{p.classList.toggle('on',i!=null&&+p.dataset.i===i);p.classList.toggle('dim',i!=null&&+p.dataset.i!==i)});stg.querySelectorAll('.cl[data-i]').forEach(p=>p.classList.toggle('on',+p.dataset.i===i));stg.querySelectorAll('.dg').forEach(p=>p.classList.toggle('dim',i!=null&&+p.dataset.i!==i))}
+  stg.querySelectorAll('.pl,.cl[data-i]').forEach(e=>{e.addEventListener('mouseenter',()=>hi(+e.dataset.i));e.addEventListener('mouseleave',()=>hi(null));e.addEventListener('focus',()=>hi(+e.dataset.i));e.addEventListener('blur',()=>hi(null))});
+})();
 
-  const REST={ch:['web','mobile','user','truck','chat','api'],ai:['spark','tool','bot','alert','shield'],on:['graph','nodes','vector','metric'],ap:['user','truck','usd','team','book'],co:['db','lock','flow','hash','bell','bus','log','io']};
-  const T=[
-   {k:'ch',n:'Kênh truy cập',code:'ACCESS CHANNELS',d:'Web, di động, cổng khách hàng và nhà cung cấp, chat, API.',c:['#8BE8FF','#3CC4EE','#0F7FAE'],side:'r'},
-   {k:'ai',n:'Lớp AI',code:'AI-04 → AI-08',d:'Trợ lý, tool, agent, cảnh báo và quản trị AI. Hành động ghi cần người dùng xác nhận.',c:['#CDBBFF','#9B8AF8','#5F4FC8'],side:'r'},
-   {k:'on',n:'Ontology & dữ liệu ngữ nghĩa',code:'AI-01 → AI-03 · BI-01',d:'AI đọc dữ liệu qua ontology, không đọc thẳng từng app.',c:['#9BBBFF','#5F90F7','#3A66C8'],side:'r'},
-   {k:'ap',n:'Ứng dụng nghiệp vụ',code:'17 APP · 5 MIỀN',d:'17 ứng dụng trong 5 miền, bật tắt theo nhu cầu triển khai.',c:['#86A4FF','#4A70EE','#2A47B8'],side:'l'},
-   {k:'co',n:'Nền tảng lõi',code:'CORE-01 → CORE-14',d:'Master data, phân quyền, workflow, event bus, audit log.',c:['#6F86E6','#3550C2','#1F2F7A'],side:'l'}];
-  const S=280,TH=26,STEP=104,CX=600,Y0=70,HH=880,R=38,SH=46,ACT=1.1,TILE=30,TH2=9;
-  const M='matrix(.866 .5 -.866 .5 0 0)';
-  const slabs=T.map((t,i)=>({...t,i,y:Y0+i*STEP}));
-  const idx={};slabs.forEach(s=>idx[s.k]=s.i);
-  const sx=(x,y)=>CX+(x-y)*.866,sy=(Y,x,y)=>Y+(x+y)*.5;
-  /* chi tiết khi zoom */
-  function layout(it,n){const rows=Math.ceil(n/it.cols),pts=[];for(let i=0;i<n;i++){const r=Math.floor(i/it.cols),c=i%it.cols,cnt=Math.min(it.cols,n-r*it.cols);pts.push([S/2+(c-(cnt-1)/2)*it.sp,S/2+(r-(rows-1)/2)*(it.rs||it.sp*.95)+4])}return pts}
-  function detailOf(s){let plane='',lab='';const Y=s.y;
-    if(s.k==='ap'){const sp=42;domains.forEach((d,di)=>{d.apps.forEach((c,i)=>{const x=S/2+(i-(d.apps.length-1)/2)*sp,y=S/2+(di-2)*sp*.98+2;plane+='<g transform="translate('+(x-16)+' '+(y-16)+') scale(.333)"><title>'+APPS[c].name+' ('+c+')</title>'+LOGOB[c]+'</g>'})});return {plane,lab}}
-    const it=IT[s.k],n=it.items.length,pts=layout(it,n);
-    it.items.forEach((m,i)=>{const [x,y]=pts[i],t=it.tile,g=G[m[1]];
-      plane+='<rect x="'+(x-t/2)+'" y="'+(y-t/2)+'" width="'+t+'" height="'+t+'" rx="'+(t*.26)+'" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".6"/>'+(g?'<g transform="translate('+(x-t*.32)+' '+(y-t*.32)+') scale('+(t*.64/24)+')" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+g+'"/></g>':'');
-      lab+='<text x="'+sx(x,y)+'" y="'+(sy(Y,x,y)+t*.5+13)+'" class="il">'+m[0]+'</text>'});
-    return {plane,lab}}
-  /* các khối icon 3D nổi trên mặt kính (trạng thái nghỉ), xếp dọc theo cạnh trước hình chữ L */
-  function restOf(s){const arr=REST[s.k],n=arr.length,L=2*(S-92);let out='',top='';
-    for(let i=0;i<n;i++){const t=n===1?0:i/(n-1)*L;let x,y;if(t<=S-92){x=46+t;y=S-48}else{x=S-46;y=S-48-(t-(S-92))}
-      const px=sx(x,y),py=sy(s.y,x,y),g=G[arr[i]];
-      out+='<ellipse cx="'+px+'" cy="'+(py+4)+'" rx="22" ry="12" fill="#06103a" opacity=".28"/>';
-      for(let d=0;d<=TH2;d+=1.5)out+='<rect x="'+(-TILE/2)+'" y="'+(-TILE/2)+'" width="'+TILE+'" height="'+TILE+'" rx="9" transform="translate('+px+' '+(py-d)+') '+M+'" fill="'+(d>=TH2-.01?'#f2f7ff':s.c[2])+'"/>';
-      const by=py-TH2-30;
-      top+='<path d="M'+px+' '+(by+13)+' V'+(py-TH2-1)+'" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><circle cx="'+px+'" cy="'+by+'" r="17" fill="'+s.c[1]+'" stroke="#fff" stroke-opacity=".85" stroke-width="1.6"/><g transform="translate('+(px-10.5)+' '+(by-10.5)+') scale(.875)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="'+g+'"/></g>'}
-    return {out,top}}
-  /* Human in the loop */
-  const HX=170,HY=300;
-  let hh='<ellipse cx="'+HX+'" cy="'+(HY+22)+'" rx="62" ry="30" fill="#3a6bff" opacity=".18"/>';
-  for(let d=0;d<=10;d+=2)hh+='<rect x="-48" y="-48" width="96" height="96" rx="20" transform="translate('+HX+' '+(HY-d)+') '+M+'" fill="'+(d>=10?'#dfe9ff':'#3b57c9')+'"/>';
-  hh+='<circle cx="'+HX+'" cy="'+(HY-46)+'" r="26" fill="#3b6df0" stroke="#fff" stroke-opacity=".85" stroke-width="2"/><g transform="translate('+(HX-16)+' '+(HY-62)+') scale(1.33)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+G.user+'"/></g>';
-  hh+='<g transform="translate('+(HX+44)+' '+(HY-58)+')"><rect x="-13" y="-13" width="26" height="26" rx="8" fill="#3b82f6"/><path d="M-6 0l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate('+(HX-40)+' '+(HY-62)+')"><rect x="-13" y="-13" width="26" height="26" rx="8" fill="#4f6ae8"/><path d="M-5 -5l10 10M5 -5l-10 10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>';
-  let h='<defs>'+T.map(t=>'<linearGradient id="gt-'+t.k+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+t.c[0]+'"/><stop offset=".6" stop-color="'+t.c[1]+'"/><stop offset="1" stop-color="'+t.c[2]+'"/></linearGradient>').join('')+'<radialGradient id="aura"><stop offset="0" stop-color="#4f86ff" stop-opacity=".35"/><stop offset="1" stop-color="#4f86ff" stop-opacity="0"/></radialGradient></defs>';
-  h+='<ellipse cx="'+CX+'" cy="'+(Y0+2*STEP+S*.55)+'" rx="430" ry="340" fill="url(#aura)"/>';
-  const tops=[];
-  [...slabs].reverse().forEach(s=>{const y=s.y,c=s.c;let ext='';
-    for(let d=TH;d>=2;d-=2)ext+='<rect width="'+S+'" height="'+S+'" rx="'+R+'" transform="translate('+CX+' '+(y+d)+') '+M+'" fill="'+c[2]+'"/>';
-    const dt=detailOf(s),rs=restOf(s);tops.push('<g class="slab r2" data-k="'+s.k+'" style="--oy:'+(y+S/2)+'px"><g class="rest">'+rs.top+'</g></g>');
-    h+='<g class="slab" data-k="'+s.k+'" tabindex="0" role="button" aria-label="'+s.n+'" style="--oy:'+(y+S/2)+'px"><g class="glass">'+ext
-     +'<g transform="translate('+CX+' '+y+') '+M+'"><rect width="'+S+'" height="'+S+'" rx="'+R+'" fill="url(#gt-'+s.k+')"/><rect x="1.2" y="1.2" width="'+(S-2.4)+'" height="'+(S-2.4)+'" rx="'+(R-1.2)+'" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/><rect x="14" y="14" width="'+(S-28)+'" height="'+(S-28)+'" rx="'+(R-12)+'" fill="#fff" fill-opacity=".06"/></g></g>'
-     +'<g class="rest">'+rs.out+'</g><g class="items"><g transform="translate('+CX+' '+y+') '+M+'">'+dt.plane+'</g>'+dt.lab+'</g></g>'});
-  h+=tops.join('');
-  /* chú thích dạng pill + đường dẫn */
-  const cards=slabs.map(s=>{const right=s.side==='r';const idx2=slabs.filter(x=>x.side===s.side).indexOf(s);const cy=right?(150+idx2*140):(600+idx2*118);return {s,right,cy,cornerY:s.y+S*.5}});
-  const cx2=S*.866;
-  cards.forEach(({s,right,cy,cornerY})=>{const x1=right?910:290,x2=right?CX+cx2+4:CX-cx2-4;h+='<g class="lead" data-k="'+s.k+'"><path d="M'+x1+' '+cy+' H'+(right?(x2+34):(x2-34))+' L'+x2+' '+cornerY+'"/><circle cx="'+x2+'" cy="'+cornerY+'" r="3.5"/></g>'});
-  h+='<g class="lead hl"><path d="M'+(HX+70)+' '+(HY-4)+' H'+(CX-cx2-40)+' L'+(CX-cx2-4)+' '+(slabs[1].y+S*.5)+'"/></g><g class="hum">'+hh+'</g>';
-  const svg='<svg class="arch-svg" viewBox="0 0 1200 '+HH+'" aria-label="Kiến trúc 5 tầng của AgentFlow">'+h+'</svg>';
-  const cardHtml=cards.map(({s,right,cy})=>'<button type="button" class="acard '+(right?'r':'l')+'" data-k="'+s.k+'" style="top:'+(cy-30)+'px;--ac:'+s.c[0]+'"><span class="at">'+s.n+'</span><i>'+s.code+'</i></button>').join('')
-    +'<div class="acard hum-l" style="top:'+(HY+66)+'px;left:'+(HX-110)+'px"><span class="at">Người dùng xác nhận</span><i>HUMAN IN THE LOOP</i></div>';
-  const stage=$('archStage');stage.className='arch-stage';stage.innerHTML='<div class="arch-inner" id="archInner">'+svg+cardHtml+'</div><p class="arch-info" id="archInfo" aria-live="polite"></p>';
-  $('archList').innerHTML=slabs.map(s=>'<div class="acard m" style="--ac:'+s.c[0]+'"><span class="at">'+s.n+'</span><i>'+s.code+'</i><span class="ad">'+s.d+'</span></div>').join('');
-  const inner=$('archInner'),info=$('archInfo');
-  function fit(){const sc=Math.min(1,stage.clientWidth/1200);inner.style.transform='scale('+sc+')';inner.style.height=HH+'px';stage.style.height=(HH*sc+44)+'px'}
-  new ResizeObserver(fit).observe(stage);fit();
-  const DEF='Rê chuột vào một tầng để zoom và xem thành phần bên trong. Hành động ghi dữ liệu luôn cần người dùng xác nhận.';
-  let act=null,locked=null,tOut=null;
-  const el={},el2={};inner.querySelectorAll('.slab').forEach(e=>{(e.classList.contains('r2')?el2:el)[e.dataset.k]=e});
-  function apply(k){act=k;slabs.forEach(s=>{[el[s.k],el2[s.k]].forEach(e=>{const a=k?idx[k]:-1;e.classList.toggle('act',s.k===k);e.classList.toggle('ghost',!!k&&s.k!==k);
-      e.style.setProperty('--dy',(!k?0:s.i<a?-SH:s.i>a?SH:-4)+'px');e.style.setProperty('--sc',(k&&s.k===k)?ACT:1)})});
-    inner.classList.toggle('has',!!k);inner.querySelectorAll('.acard,.lead').forEach(e=>e.classList.toggle('on',e.dataset.k===k));
-    info.innerHTML=k?'<b>'+slabs[idx[k]].n+'</b> · '+slabs[idx[k]].d:DEF}
-  inner.addEventListener('mouseover',e=>{const t=e.target.closest('[data-k]');if(!t)return;clearTimeout(tOut);if(!act&&!locked)apply(t.dataset.k)});
-  inner.addEventListener('mouseout',()=>{clearTimeout(tOut);tOut=setTimeout(()=>{if(!locked)apply(null)},260)});
-  inner.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(!t)return;const k=t.dataset.k;if(locked===k){locked=null;apply(null)}else{locked=k;apply(k)}});
-  inner.addEventListener('focusin',e=>{const t=e.target.closest('[data-k]');if(t){locked=t.dataset.k;apply(t.dataset.k)}});
-  inner.addEventListener('focusout',e=>{if(!inner.contains(e.relatedTarget)){locked=null;apply(null)}});
-  inner.addEventListener('keydown',e=>{if(e.key==='Escape'){locked=null;apply(null)}});
-  apply(null);
-  const qa=new URLSearchParams(location.search).get('arch');if(qa&&idx[qa]!==undefined){locked=qa;apply(qa)}
+/* ===== Gộp Ứng dụng + Quy trình: chuyển giữa các miền và tab Quy trình ===== */
+(function(){
+  const win=document.querySelector('.mwin'),pa=$('paneApps'),pw=$('paneWf'),wf=$('wfTab');if(!win)return;
+  function showWf(){win.classList.add('wf');pa.hidden=true;pw.hidden=false;wf.classList.add('active');wf.setAttribute('aria-pressed','true')}
+  function showApps(){win.classList.remove('wf');pa.hidden=false;pw.hidden=true;wf.classList.remove('active');wf.setAttribute('aria-pressed','false')}
+  window.showAppsPanel=showApps;
+  wf.addEventListener('click',showWf);
+  $('domainTabs').addEventListener('click',e=>{if(e.target.closest('[data-domain]'))showApps()});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href="#workflows"]');if(!a)return;e.preventDefault();showWf();$('apps').scrollIntoView({behavior:'smooth',block:'start'})});
+  if(location.hash==='#workflows')showWf();
+})();
+
+/* ===== Mockup luồng end-to-end cho từng miền: hàm của thời gian, dựng như hero ===== */
+(function(){
+  const host=$('mScene'),pill=$('mpill');if(!host||!pill)return;
+  const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SPEED=.6,ST=7600,I0=1300,I1=1750,TY0=1800,TY1=4500,B0=4650,B1=5300,PR0=5350,DONE=5600,EVT=5900,HOT=4300,SUM=3200,CW=1280,CH=720;
+  const F=[
+   {n:'Order-to-Cash',s:'Từ cơ hội đến thu tiền',steps:[
+    {a:'CRM',l:'Cơ hội thắng',t:"Cơ hội · Nâng cấp hạ tầng mạng",sub:'',f:[["Khách hàng", "Công ty TNHH Thương mại ABC"], ["Người liên hệ", "Trần Thị Hạnh"], ["Giá trị dự kiến", "180.000.000 ₫"], ["Giai đoạn", "Đàm phán"], ["Phụ trách", "Lê Thu Lan"], ["Dự kiến chốt", "05/12/2026"]],in:5,r:[["Hoạt động gần đây", "Thời gian", "Người thực hiện"], ["Gửi báo giá lần 2", "28/11 · 14:20", "Lê Thu Lan"], ["Khách mở báo giá (lần 3)", "29/11 · 09:05", "Hệ thống"], ["Họp trao đổi cấu hình", "30/11 · 15:30", "Lê Thu Lan"]],s:["Xác suất thắng", "80%"],u:["Lê Thu Lan", "Trưởng nhóm Kinh doanh"],mk:["Trần Quốc Việt", "Chuyên viên Kinh doanh"],c:['Đang đàm phán','run','Đã thắng','ok'],b:'Chuyển sang Thắng',e:['CRM-03 → SAL-03','Cơ hội chuyển sang thắng → tạo báo giá nháp']},
+    {a:'SAL',l:'Đơn bán',t:"Đơn bán SO-0412",sub:'',f:[["Khách hàng", "Công ty TNHH Thương mại ABC"], ["Ngày đặt", "01/12/2026"], ["Điều khoản", "Thanh toán 30 ngày"], ["Kho xuất", "Kho trung tâm"], ["Nhân viên bán", "Lê Thu Lan"], ["Báo giá gốc", "Q-0398"]],in:2,r:[["Hạng mục", "SL", "Đơn giá", "Thành tiền"], ["Switch 48 cổng PoE", "2", "48.000.000 ₫", "96.000.000 ₫"], ["Dịch vụ cài đặt & cấu hình", "1", "84.000.000 ₫", "84.000.000 ₫"]],s:["Tổng (chưa VAT)", "180.000.000 ₫"],u:["Nguyễn Hoàng Long", "Trưởng phòng Kinh doanh"],mk:["Lê Thu Lan", "Trưởng nhóm Kinh doanh"],c:['Chờ duyệt','wait','Đã duyệt','ok'],b:'Duyệt đơn bán',e:['SAL-04 → INV-06','Đơn bán được duyệt → giữ hàng']},
+    {a:'INV',l:'Giữ hàng',t:"Giữ hàng cho SO-0412",sub:'',f:[["Đơn bán", "SO-0412"], ["Kho", "Kho trung tâm"], ["Phiếu giao", "DO-0388"], ["Người lấy hàng", "Phạm Quốc Bảo"], ["Xuất dự kiến", "01/12/2026"], ["Trạng thái đơn", "Đã duyệt"]],in:4,r:[["Mã hàng", "Tên hàng", "Vị trí", "Tồn khả dụng", "Cần giữ"], ["SW-48P", "Switch 48 cổng PoE", "Kệ B-07", "14", "2"], ["SV-INST", "Dịch vụ cài đặt", "—", "—", "1"], ["SW-ACC", "Cáp nguồn & giá đỡ", "Kệ B-08", "40", "2"]],s:["Sau khi giữ", "Còn 12"],u:["Phạm Quốc Bảo", "Thủ kho"],mk:["Nguyễn Hoàng Long", "Trưởng phòng Kinh doanh"],c:['Chưa giữ','wait','Đã giữ hàng','ok'],b:'Xác nhận phiếu giao',e:['SAL-05 → LOG-01','Phiếu giao được xác nhận → lập kế hoạch giao']},
+    {a:'LOG',l:'Giao hàng',t:"Kế hoạch giao DO-0388",sub:'',f:[["Phiếu giao", "DO-0388"], ["Tuyến", "Quận 1 · Chiều"], ["Phương tiện", "Xe tải 1,5 tấn · 51D-482.17"], ["Tài xế", "Võ Thanh Sơn"], ["Dự kiến giao", "Hôm nay 16:00"], ["Người nhận", "Trần Thị Hạnh"]],in:4,r:[["Điểm dừng", "Địa điểm", "Giờ dự kiến"], ["1", "Kho trung tâm", "14:30 · Xuất kho"], ["2", "Công ty TNHH Thương mại ABC", "16:00 · Giao hàng"], ["3", "Công ty TNHH Thương mại ABC", "16:20 · Ký biên bản nhận"]],s:["Quãng đường", "12,4 km"],u:["Võ Thanh Sơn", "Điều phối vận chuyển"],mk:["Phạm Quốc Bảo", "Thủ kho"],c:['Lên kế hoạch','run','Đã giao','ok'],b:'Xác nhận giao xong',e:['SAL-04 → ACC-06','Xuất hóa đơn → hóa đơn điện tử, bút toán doanh thu, công nợ phải thu']},
+    {a:'ACC',l:'Hóa đơn & thu tiền',t:"Hóa đơn 1C26TAA-0912",sub:'',f:[["Số hóa đơn", "1C26TAA-0912"], ["Khách hàng", "Công ty TNHH Thương mại ABC"], ["Ngày phát hành", "01/12/2026"], ["Hạn thanh toán", "31/12/2026"], ["Hóa đơn điện tử", "Đã gửi cơ quan thuế"], ["Tài khoản phải thu", "131"]],in:3,r:[["Hạng mục", "Thành tiền", "VAT 10%", "Tổng"], ["Switch 48 cổng PoE", "96.000.000 ₫", "9.600.000 ₫", "105.600.000 ₫"], ["Dịch vụ cài đặt", "84.000.000 ₫", "8.400.000 ₫", "92.400.000 ₫"], ["Phụ kiện đi kèm", "0 ₫", "0 ₫", "0 ₫"]],s:["Phải thu", "198.000.000 ₫"],u:["Đặng Mai Phương", "Kế toán trưởng"],mk:["Hệ thống", "Tự động lập"],c:['Chờ thu','wait','Đã thu tiền','ok'],b:'Ghi nhận thu tiền',e:['ACC → CRM','Thu tiền → cập nhật công nợ trên hồ sơ khách hàng']}]},
+  {n:'Procure-to-Pay',s:'Từ nhu cầu đến thanh toán',steps:[
+    {a:'INV',l:'Tồn dưới định mức',t:"Cảnh báo tồn kho · SW-48P",sub:'',f:[["Mã hàng", "SW-48P"], ["Tên hàng", "Switch 48 cổng PoE"], ["Tồn hiện tại", "3"], ["Định mức tối thiểu", "10"], ["Kho", "Kho trung tâm"], ["Số lượng đề xuất", "12"]],in:5,r:[["Kỳ", "Xuất kho", "Tồn cuối kỳ"], ["Tháng 9/2026", "11", "9"], ["Tháng 10/2026", "13", "4"], ["Tháng 11/2026", "12", "3"]],s:["Đề xuất mua", "12"],u:["Phạm Quốc Bảo", "Thủ kho"],mk:["Hệ thống", "Cảnh báo tự động"],c:['Dưới định mức','wait','Đã tạo đề nghị','ok'],b:'Tạo đề nghị mua',e:['INV-06 → PUR-02','Tồn dưới định mức → sinh đề nghị mua']},
+    {a:'PUR',l:'Đề nghị mua',t:"Đề nghị mua PR-024",sub:'',f:[["Số đề nghị", "PR-024"], ["Phòng ban", "CNTT"], ["Người đề nghị", "Hoàng Gia Huy"], ["Ngày cần hàng", "10/12/2026"], ["Nhà cung cấp", "Công ty CP Thiết bị Mạng Việt Tín"], ["Mục đích", "Bổ sung tồn kho"]],in:3,r:[["Hạng mục", "SL", "Đơn giá", "Thành tiền"], ["Switch 48 cổng PoE", "12", "33.000.000 ₫", "396.000.000 ₫"], ["Cáp quang SFP 10G", "24", "1.000.000 ₫", "24.000.000 ₫"], ["Bảo hành mở rộng 36 tháng", "12", "0 ₫", "0 ₫"]],s:["Tổng ước tính", "420.000.000 ₫"],u:["Hoàng Gia Huy", "Chuyên viên CNTT"],mk:["Phạm Quốc Bảo", "Thủ kho"],c:['Nháp','run','Đã gửi duyệt','ok'],b:'Gửi duyệt',e:['PUR-02 → BUD-02','Đề nghị mua gửi duyệt → kiểm tra và giữ ngân sách']},
+    {a:'BUD',l:'Giữ ngân sách',t:"Ngân sách phòng CNTT 2026",sub:'',f:[["Phòng ban", "CNTT"], ["Năm ngân sách", "2026"], ["Ngân sách năm", "1.200.000.000 ₫"], ["Đã cam kết & chi", "780.000.000 ₫"], ["Khả dụng", "420.000.000 ₫"], ["Số tiền giữ", "420.000.000 ₫"]],in:5,r:[["Khoản mục", "Kế hoạch", "Đã dùng", "Còn lại"], ["Thiết bị mạng", "600.000.000 ₫", "180.000.000 ₫", "420.000.000 ₫"], ["Phần mềm", "400.000.000 ₫", "400.000.000 ₫", "0 ₫"], ["Dịch vụ", "200.000.000 ₫", "200.000.000 ₫", "0 ₫"]],s:["Sau khi giữ", "Còn 0 ₫"],u:["Trần Thị Bích Ngọc", "Giám đốc Tài chính"],mk:["Hoàng Gia Huy", "Chuyên viên CNTT"],c:['Đang kiểm tra','run','Đã giữ 420 tr','ok'],b:'Duyệt và giữ ngân sách',e:['PUR-06 → INV-02','Nhận hàng → nhập kho, cập nhật giá vốn']},
+    {a:'INV',l:'Nhận hàng',t:"Nhận hàng PO-0155",sub:'',f:[["Đơn mua", "PO-0155"], ["Nhà cung cấp", "Công ty CP Thiết bị Mạng Việt Tín"], ["Ngày nhận", "08/12/2026"], ["Kho", "Kho trung tâm"], ["Người nhận", "Phạm Quốc Bảo"], ["Phiếu nhập", "GR-0301"]],in:2,r:[["Mã hàng", "Tên hàng", "Đặt", "Nhận"], ["SW-48P", "Switch 48 cổng PoE", "12", "12"], ["SFP-10G", "Cáp quang SFP 10G", "24", "24"], ["—", "Số serial đã quét", "12/12", "OK"]],s:["Chênh lệch", "0"],u:["Phạm Quốc Bảo", "Thủ kho"],mk:["Hoàng Gia Huy", "Chuyên viên CNTT"],c:['Chờ nhập','wait','Đã nhập kho','ok'],b:'Xác nhận nhập kho',e:['PUR-07 → ACC-04','Khớp 3 chiều thành công → công nợ phải trả, bút toán']},
+    {a:'ACC',l:'Khớp 3 chiều',t:"Đối chiếu hóa đơn NCC",sub:'',f:[["Hóa đơn NCC", "VT-26-4471"], ["Nhà cung cấp", "Công ty CP Thiết bị Mạng Việt Tín"], ["Ngày hóa đơn", "09/12/2026"], ["Hạn thanh toán", "08/01/2027"], ["Tài khoản phải trả", "331"], ["Dung sai cho phép", "±0,5%"]],in:3,r:[["Chứng từ", "Số", "Giá trị", "Kết quả"], ["Đơn mua", "PO-0155", "420.000.000 ₫", "Khớp"], ["Phiếu nhập", "GR-0301", "420.000.000 ₫", "Khớp"], ["Hóa đơn NCC", "VT-26-4471", "420.000.000 ₫", "Khớp"]],s:["Chênh lệch", "0 ₫"],u:["Đặng Mai Phương", "Kế toán trưởng"],mk:["Phạm Quốc Bảo", "Thủ kho"],c:['Đang đối chiếu','run','Khớp, ghi công nợ','ok'],b:'Ghi công nợ phải trả',e:['ACC','Hóa đơn sẵn sàng cho thanh toán']}]},
+  {n:'Record-to-Report',s:'Từ ghi sổ đến báo cáo',steps:[
+    {a:'AST',l:'Khấu hao tài sản',t:"Chạy khấu hao tháng 11/2026",sub:'',f:[["Kỳ", "11/2026"], ["Nhóm tài sản", "Thiết bị văn phòng"], ["Phương pháp", "Đường thẳng · 36 tháng"], ["Số tài sản", "48"], ["Nguyên giá", "1.260.000.000 ₫"], ["Khấu hao kỳ", "21.000.000 ₫"]],in:0,r:[["Mã", "Tài sản", "Nguyên giá", "Khấu hao tháng"], ["AST-0187", "Laptop văn phòng", "32.000.000 ₫", "888.889 ₫"], ["AST-0201", "Màn hình 27 inch", "8.500.000 ₫", "236.111 ₫"], ["AST-0212", "Laptop văn phòng", "32.000.000 ₫", "888.889 ₫"]],s:["Tổng khấu hao kỳ", "21.000.000 ₫"],u:["Bùi Anh Tuấn", "Kế toán tài sản"],mk:["Hệ thống", "Tự động lập"],c:['Chờ chạy','wait','Đã tính','ok'],b:'Chạy khấu hao',e:['AST-06 → ACC-02','Chạy khấu hao, phân bổ → bút toán khấu hao']},
+    {a:'ACC',l:'Bút toán',t:"Bút toán khấu hao JE-1107",sub:'',f:[["Số bút toán", "JE-1107"], ["Ngày ghi sổ", "30/11/2026"], ["Kỳ", "11/2026"], ["Nguồn", "Tài sản · Khấu hao"], ["Người lập", "Hệ thống"], ["Trạng thái", "Nháp"]],in:1,r:[["Tài khoản", "Diễn giải", "Nợ", "Có"], ["6424", "Khấu hao · Khối Kinh doanh", "12.000.000 ₫", ""], ["6424", "Khấu hao · Khối Vận hành", "9.000.000 ₫", ""], ["2141", "Hao mòn lũy kế", "", "21.000.000 ₫"]],s:["Cân đối", "Nợ = Có"],u:["Đặng Mai Phương", "Kế toán trưởng"],mk:["Bùi Anh Tuấn", "Kế toán tài sản"],c:['Nháp','run','Đã ghi sổ','ok'],b:'Ghi sổ',e:['ACC','Bút toán sẵn sàng khóa kỳ']},
+    {a:'ACC',l:'Khóa kỳ',t:"Khóa kỳ 11/2026",sub:'',f:[["Kỳ", "11/2026"], ["Hạn khóa", "03/12/2026"], ["Người khóa", "Đặng Mai Phương"], ["Bút toán nháp", "0"], ["Chênh lệch đối chiếu", "0 ₫"], ["Trạng thái kỳ", "Đang mở"]],in:1,r:[["Hạng mục", "Chi tiết", "Trạng thái"], ["Bút toán đã ghi sổ", "126 bút toán", "Hoàn tất"], ["Đối chiếu công nợ", "Phải thu · Phải trả", "Hoàn tất"], ["Phân bổ chi phí", "12 quy tắc", "Hoàn tất"]],s:["Sẵn sàng khóa", "3/3"],u:["Đặng Mai Phương", "Kế toán trưởng"],mk:["Bùi Anh Tuấn", "Kế toán tài sản"],c:['Đang mở','run','Đã khóa kỳ','ok'],b:'Khóa kỳ',e:['ACC-10 → BI-05','Khóa kỳ → đồng bộ dữ liệu báo cáo']},
+    {a:'BI',l:'Báo cáo',t:"Báo cáo điều hành 11/2026",sub:'',f:[["Doanh thu", "2,84 tỷ ₫"], ["Chi phí", "2,31 tỷ ₫"], ["Lợi nhuận gộp", "0,53 tỷ ₫"], ["Công nợ phải thu", "1,92 tỷ ₫"], ["Công nợ phải trả", "1,36 tỷ ₫"], ["Ghi chú", "Họp giao ban tháng 12"]],in:5,r:[["Chỉ số", "Kỳ này", "Kỳ trước", "Thay đổi"], ["Doanh thu", "2,84 tỷ", "2,71 tỷ", "+4,8%"], ["Chi phí", "2,31 tỷ", "2,19 tỷ", "+5,5%"], ["Chi phí CNTT", "0,31 tỷ", "0,26 tỷ", "+19,2%"]],s:["Cập nhật lúc", "03/12 · 08:00"],u:["Trần Thị Bích Ngọc", "Giám đốc Tài chính"],mk:["Đặng Mai Phương", "Kế toán trưởng"],c:['Đang đồng bộ','run','Đã cập nhật','ok'],b:'Xem dashboard',e:['ACC-10 → BUD-04','Khóa kỳ → so sánh kế hoạch và thực tế']},
+    {a:'BUD',l:'Kế hoạch so thực tế',t:"So sánh ngân sách 11/2026",sub:'',f:[["Kỳ", "11/2026"], ["Phạm vi", "Toàn công ty"], ["Tổng kế hoạch", "2,53 tỷ ₫"], ["Tổng thực tế", "1,68 tỷ ₫"], ["Mức sử dụng", "66%"], ["Người nhận", "Ban điều hành"]],in:5,r:[["Phòng ban", "Kế hoạch", "Thực tế", "Sử dụng"], ["CNTT", "1,2 tỷ", "780 tr", "65%"], ["Nhân sự", "800 tr", "550 tr", "69%"], ["Hành chính", "530 tr", "350 tr", "66%"]],s:["Chênh lệch", "−0,85 tỷ ₫"],u:["Trần Thị Bích Ngọc", "Giám đốc Tài chính"],mk:["Hệ thống", "Báo cáo tự động"],c:['Đang so sánh','run','Hoàn tất kỳ','ok'],b:'Gửi báo cáo ban điều hành',e:['BI','Báo cáo sẵn sàng cho cuộc họp tháng']}]},
+  {n:'Hire-to-Retire',s:'Vòng đời nhân sự',steps:[
+    {a:'HRM',l:'Onboarding',t:"Onboarding · Nguyễn Văn An",sub:'',f:[["Nhân viên", "Nguyễn Văn An"], ["Mã nhân viên", "NV-0245"], ["Vị trí", "Chuyên viên kinh doanh"], ["Phòng ban", "Kinh doanh"], ["Ngày bắt đầu", "01/12/2026"], ["Quản lý", "Lê Thu Lan"]],in:4,r:[["Việc cần làm", "Phụ trách", "Hạn"], ["Cấp phát thiết bị", "Tài sản", "01/12"], ["Giao văn bản cần đọc", "Tri thức", "03/12"], ["Tạo tài khoản & phân quyền", "CNTT", "01/12"]],s:["Tiến độ", "0/3"],u:["Ngô Thị Hà", "Trưởng phòng Nhân sự"],mk:["Lê Thu Lan", "Trưởng nhóm Kinh doanh"],c:['Chuẩn bị','wait','Đã bắt đầu','ok'],b:'Bắt đầu onboarding',e:['HRM-05 → AST-03','Onboarding bắt đầu → cấp phát tài sản']},
+    {a:'AST',l:'Cấp phát tài sản',t:"Cấp phát thiết bị NV-0245",sub:'',f:[["Nhân viên", "Nguyễn Văn An"], ["Kho", "Kho thiết bị"], ["Ngày bàn giao", "01/12/2026 · 09:00"], ["Người bàn giao", "Phạm Quốc Bảo"], ["Yêu cầu từ", "Onboarding NV-0245"], ["Biên bản", "BB-TS-0118"]],in:2,r:[["Thiết bị", "Mã tài sản", "Serial", "Tình trạng"], ["Laptop văn phòng", "AST-0212", "SN-4471-A8", "Sẵn sàng"], ["Thẻ ra vào", "AST-0213", "—", "Sẵn sàng"], ["Phụ kiện: chuột, tai nghe", "AST-0214", "—", "Sẵn sàng"]],s:["Số thiết bị", "2"],u:["Bùi Anh Tuấn", "Quản lý tài sản"],mk:["Ngô Thị Hà", "Trưởng phòng Nhân sự"],c:['Chờ cấp phát','wait','Đã cấp phát','ok'],b:'Xác nhận cấp phát',e:['HRM-05 → KMS-08','Onboarding bắt đầu → văn bản cần đọc']},
+    {a:'KMS',l:'Văn bản cần đọc',t:"Gói văn bản chào đón",sub:'',f:[["Nhân viên", "Nguyễn Văn An"], ["Vai trò", "Chuyên viên kinh doanh"], ["Gói tài liệu", "Chào đón nhân viên mới"], ["Hạn hoàn thành", "05/12/2026"], ["Số tài liệu", "2"], ["Tiến độ", "0/2"]],in:3,r:[["Tài liệu", "Loại", "Hạn đọc", "Phiên bản"], ["Nội quy lao động", "Chính sách", "03/12/2026", "v3.1"], ["Quy trình bán hàng", "Quy trình", "05/12/2026", "v2.4"], ["Bảo mật thông tin", "Chính sách", "05/12/2026", "v1.8"]],s:["Nhắc tự động", "Sau 3 ngày"],u:["Nguyễn Văn An", "Chuyên viên Kinh doanh"],mk:["Hệ thống", "Giao tự động"],c:['Đã giao','run','Đã đọc','ok'],b:'Xác nhận đã đọc',e:['HRM-08 → ACC-02','Bảng lương được chốt → bút toán chi phí lương']},
+    {a:'HRM',l:'Chốt lương',t:"Bảng lương 11/2026",sub:'',f:[["Kỳ lương", "11/2026"], ["Phòng ban", "Kinh doanh"], ["Số nhân viên", "24"], ["Tổng thu nhập", "412.500.000 ₫"], ["Khấu trừ BHXH, thuế", "74.250.000 ₫"], ["Thực lĩnh", "338.250.000 ₫"]],in:1,r:[["Nhân viên", "Ngày công", "Thu nhập", "Thực lĩnh"], ["Lê Thu Lan", "22/22", "28.000.000 ₫", "24.080.000 ₫"], ["Võ Minh Tuấn", "21/22", "19.500.000 ₫", "16.900.000 ₫"], ["Đỗ Hải Yến", "20/22", "17.000.000 ₫", "14.810.000 ₫"]],s:["Cần kiểm tra", "1 nhân viên"],u:["Ngô Thị Hà", "Trưởng phòng Nhân sự"],mk:["Cao Thanh Mai", "Chuyên viên Nhân sự"],c:['Chờ chốt','wait','Đã chốt','ok'],b:'Chốt bảng lương',e:['HRM-08 → ACC-02','Bút toán chi phí lương được tạo tự động']},
+    {a:'ACC',l:'Chi phí lương',t:"Bút toán chi phí lương JE-1121",sub:'',f:[["Số bút toán", "JE-1121"], ["Kỳ", "11/2026"], ["Nguồn", "Nhân sự · Bảng lương"], ["Ngày ghi sổ", "30/11/2026"], ["Người lập", "Hệ thống"], ["Trạng thái", "Nháp"]],in:3,r:[["Tài khoản", "Diễn giải", "Nợ", "Có"], ["6411", "Chi phí lương bộ phận Kinh doanh", "412.500.000 ₫", ""], ["3341", "Phải trả người lao động", "", "338.250.000 ₫"], ["3383", "Phải nộp BHXH, thuế", "", "74.250.000 ₫"]],s:["Cân đối", "Nợ = Có"],u:["Đặng Mai Phương", "Kế toán trưởng"],mk:["Hệ thống", "Tự động lập"],c:['Nháp','run','Đã ghi sổ','ok'],b:'Ghi sổ',e:['ACC','Dòng tiền nhân sự đã hội tụ về sổ cái']}]},
+  {n:'Issue-to-Resolution',s:'Từ yêu cầu đến giải quyết',steps:[
+    {a:'SVD',l:'Tiếp nhận',t:"Ticket SVD-891 · Switch không lên nguồn",sub:'',f:[["Khách hàng", "Công ty TNHH Thương mại ABC"], ["Người báo", "Trần Thị Hạnh"], ["Kênh", "Cổng khách hàng"], ["Mức ưu tiên", "Cao"], ["SLA phản hồi", "4 giờ"], ["Thiết bị", "SW-48P · SN-3120-C2"]],in:3,r:[["Thời gian", "Hoạt động", "Người"], ["08:42", "Khách gửi yêu cầu qua cổng", "Trần Thị Hạnh"], ["08:42", "Tạo ticket, bắt đầu tính SLA", "Hệ thống"], ["08:45", "AI phân loại: lỗi nguồn, ưu tiên cao", "Agent"]],s:["SLA còn lại", "3 giờ 52 phút"],u:["Lý Thùy Dương", "Nhân viên hỗ trợ"],mk:["Trần Thị Hạnh", "Khách hàng"],c:['Mới','wait','Đã phân loại','ok'],b:'Phân loại ticket',e:['SVD-02 → KMS-07','Ticket được tạo → gợi ý bài viết và cách xử lý']},
+    {a:'KMS',l:'Gợi ý xử lý',t:"Gợi ý xử lý từ kho tri thức",sub:'',f:[["Truy vấn", "Switch không lên nguồn"], ["Phạm vi", "Kho tri thức · Bảo hành"], ["Số kết quả", "2"], ["Độ tin cậy", "Cao"], ["Ngôn ngữ", "Tiếng Việt"], ["Quyền truy cập", "Nhóm hỗ trợ"]],in:0,r:[["Bài viết", "Mã", "Độ phù hợp", "Cập nhật"], ["Khắc phục lỗi nguồn thiết bị", "KB-112", "96%", "12/10/2026"], ["Quy trình bảo hành & đổi mới", "KB-087", "88%", "03/09/2026"], ["Hướng dẫn kiểm tra nguồn tại chỗ", "KB-130", "71%", "21/08/2026"]],s:["Trích dẫn", "2 nguồn"],u:["Lý Thùy Dương", "Nhân viên hỗ trợ"],mk:["Agent", "Trợ lý AI"],c:['Đang tìm','run','Đã gợi ý','ok'],b:'Áp dụng cách xử lý',e:['SVD-04 → INV-02','Bảo hành được duyệt → nhập hàng lỗi, xuất hàng thay thế']},
+    {a:'SVD',l:'Duyệt bảo hành',t:"Duyệt bảo hành SVD-891",sub:'',f:[["Ticket", "SVD-891"], ["Bảo hành đến", "30/06/2027"], ["Số serial", "SN-3120-C2"], ["Hướng xử lý", "Đổi mới"], ["SLA còn lại", "1 giờ 20 phút"], ["Người duyệt", "Cao Minh Khôi"]],in:3,r:[["Điều kiện", "Kết quả", "Chi tiết"], ["Còn thời hạn bảo hành", "Đạt", "Đến 30/06/2027"], ["Lỗi do nhà sản xuất", "Đạt", "Theo KB-112"], ["Chưa đổi trước đó", "Đạt", "Không có lịch sử"]],s:["Điều kiện đạt", "3/3"],u:["Cao Minh Khôi", "Trưởng nhóm hỗ trợ"],mk:["Lý Thùy Dương", "Nhân viên hỗ trợ"],c:['Chờ duyệt','wait','Đã duyệt','ok'],b:'Duyệt bảo hành',e:['SVD-04 → INV-02','Nhập hàng lỗi, xuất hàng thay thế']},
+    {a:'INV',l:'Đổi hàng',t:"Nhập lỗi, xuất thay thế",sub:'',f:[["Ticket", "SVD-891"], ["Kho nhận hàng lỗi", "Kho bảo hành"], ["Kho xuất", "Kho trung tâm"], ["Phiếu nhập", "GR-0309"], ["Phiếu xuất", "DO-0392"], ["Người thực hiện", "Phạm Quốc Bảo"]],in:4,r:[["Giao dịch", "Mã hàng", "SL", "Kho"], ["Nhập hàng lỗi", "SW-48P", "1", "Kho bảo hành"], ["Xuất hàng thay thế", "SW-48P", "1", "Kho trung tâm"], ["Cập nhật tồn kho", "SW-48P", "—", "Tự động"]],s:["Tồn sau xuất", "Còn 11"],u:["Phạm Quốc Bảo", "Thủ kho"],mk:["Cao Minh Khôi", "Trưởng nhóm hỗ trợ"],c:['Chờ xử lý','run','Hoàn tất','ok'],b:'Xác nhận giao dịch kho',e:['SVD-02 → KMS-07','Ticket đóng → đề xuất bài viết tri thức']},
+    {a:'KMS',l:'Đề xuất bài viết',t:"Bài viết đề xuất từ SVD-891",sub:'',f:[["Tiêu đề", "Switch không lên nguồn"], ["Nguồn", "Ticket SVD-891"], ["Danh mục", "Bảo hành"], ["Người soạn", "Agent (AI)"], ["Biên tập viên", "Nhóm hỗ trợ"], ["Trạng thái", "Bản nháp"]],in:0,r:[["Mục", "Nội dung"], ["Triệu chứng", "Thiết bị không lên nguồn, đèn không sáng"], ["Nguyên nhân", "Lỗi bộ nguồn nội bộ"], ["Cách xử lý", "Đổi thiết bị theo bảo hành"]],s:["Trạng thái", "Chờ biên tập"],u:["Lý Thùy Dương", "Nhân viên hỗ trợ"],mk:["Agent", "Trợ lý AI"],c:['Bản nháp','run','Đã đề xuất','ok'],b:'Gửi biên tập',e:['KMS','Tri thức mới sẵn sàng cho các ticket sau']}]}];
+  const mk=c=>appMark(c);
+  /* AI cho từng bước: [nội dung, nguồn/nhãn, thao tác] */
+  const AI=[
+   [['Xác suất thắng 80%. Khách đã mở báo giá 3 lần trong 2 ngày qua.','Hoạt động CRM','Chuyển sang Thắng và tạo báo giá nháp'],['Đã soạn đơn bán từ báo giá. Chiết khấu 5% nằm trong hạn mức, không cần duyệt cấp cao.','Báo giá Q-0398','Duyệt đơn bán'],['Tồn khả dụng 14, đủ cho 2 thiết bị. Gợi ý giữ tại Kệ B-07 để giao trong ngày.','Tồn kho','Giữ hàng và tạo phiếu giao'],['Tuyến Quận 1 buổi chiều thuận lợi nhất, kịp hẹn giao 16:00.','Điều phối giao nhận','Xác nhận kế hoạch giao'],['Đã xuất hóa đơn điện tử khớp phiếu giao. Nhắc thu tiền sau 30 ngày.','Hóa đơn 1C26TAA-0912','Ghi nhận thu tiền']],
+   [['Tồn thấp hơn định mức, nhu cầu 30 ngày tới khoảng 12 thiết bị. Đề xuất mua 12.','Lịch sử xuất kho','Tạo đề nghị mua'],['Đã điền nhà cung cấp theo lịch sử mua và giá gần nhất.','Đơn mua trước đó','Gửi duyệt'],['Ngân sách IT còn 420 tr, đủ cho đề nghị này. Không vượt hạn mức.','Ngân sách IT 2026','Giữ ngân sách'],['Số lượng nhận khớp đơn mua, không phát hiện hàng lỗi.','PO-0155','Nhập kho'],['Khớp 3 chiều đạt 3/3, không có chênh lệch. Sẵn sàng đưa vào thanh toán.','PO · GR · Hóa đơn','Ghi công nợ']],
+   [['48 tài sản đủ điều kiện khấu hao. 1 tài sản mới cần xác nhận ngày đưa vào sử dụng.','Sổ tài sản','Chạy khấu hao'],['Bút toán cân đối Nợ bằng Có, đúng tài khoản theo nhóm tài sản.','Quy tắc kế toán','Ghi sổ'],['Danh sách kiểm tra 3/3 hoàn tất, không còn bút toán nháp trong kỳ.','Checklist cuối kỳ','Khóa kỳ'],['Chi phí kỳ này tăng nhẹ so với tháng trước, đáng chú ý ở chi phí IT.','Sổ cái 11/2026','Xem dashboard'],['IT đã dùng 65% ngân sách kỳ, xu hướng ổn định so với kế hoạch.','Ngân sách vs thực tế','Gửi báo cáo']],
+   [['Đã tạo checklist onboarding theo vai trò Sales, gồm thiết bị, tài liệu và quyền truy cập.','Mẫu onboarding','Bắt đầu onboarding'],['Laptop AST-0212 sẵn sàng tại kho, đã đặt lịch bàn giao ngày 01/12.','Kho tài sản','Xác nhận cấp phát'],['Giao 2 tài liệu theo vai trò, tự nhắc đọc sau 3 ngày nếu chưa xong.','Thư viện chính sách','Xác nhận đã đọc'],['Phát hiện 1 nhân viên thiếu ngày công, đã gắn cờ để nhân sự kiểm tra trước khi chốt.','Dữ liệu chấm công','Chốt bảng lương'],['Bút toán chi phí lương cân đối, sẵn sàng ghi sổ.','Bảng lương 11/2026','Ghi sổ']],
+   [['Phân loại: lỗi nguồn thiết bị, mức ưu tiên cao. Tìm thấy 2 ticket tương tự đã xử lý.','Ticket tương tự','Phân loại ticket'],['Trả lời dựa trên bài KB-112, độ tin cậy cao. Mọi câu trả lời đều kèm trích dẫn nguồn.','KB-112 · KB-087','Áp dụng cách xử lý'],['Thiết bị còn bảo hành, đề xuất đổi mới. Còn 1 giờ 20 phút theo SLA.','Hợp đồng bảo hành','Duyệt bảo hành'],['Kho còn hàng thay thế, đã giữ 1 thiết bị cho khách.','Tồn kho','Xác nhận giao dịch kho'],['Đã soạn sẵn bài viết từ cách xử lý thành công, chờ biên tập viên duyệt.','Ticket SVD-891','Gửi biên tập']]];
+  const html=(a,fl)=>'<div class="fc-top"><span class="fc-brand"><img class="fc-logo" src="../img/logo.png" alt="Innomation"></span><span class="fc-search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Tìm kiếm mọi thứ…</span><span class="fc-user" id="fcUser"></span></div><div class="fc-flow"><span class="fc-fn"><b>'+fl.n+'</b><small>'+fl.s+'</small></span><ol id="fcSteps">'+fl.steps.map((s,i)=>'<li data-i="'+i+'" role="button" tabindex="0"><span class="fc-lg">'+mk(s.a)+'</span><span><b>'+s.l+'</b></span><i class="fc-tk" aria-hidden="true">✓</i></li>').join('')+'</ol></div><div class="fc-body"><div class="fc-main"><div class="fc-hd"><span class="fc-lg big" id="fcLg"></span><div><b id="fcApp"></b><small id="fcCrumb"></small></div><span class="fc-chip" id="fcChip"></span></div><div class="fc-card" id="fcCard"></div><div class="fc-evt" id="fcEvt"></div><div class="fc-sum" id="fcSum"></div></div><aside class="fc-ai" id="fcAi"><div class="fc-aih"><span class="fc-sp">✦</span><div><b>Chat với Agent</b><small>AgentFlow AI</small></div><em>Trực tuyến</em></div><div class="fc-chat" id="fcChat"></div><div class="fc-qs" id="fcQs"><button type="button" data-q="why">Vì sao đề xuất này?</button><button type="button" data-q="src">Nguồn dữ liệu?</button><button type="button" data-q="next">Bước tiếp theo?</button></div><form class="fc-in" id="fcIn" autocomplete="off"><input id="fcTxt" type="text" placeholder="Hỏi Agent về bước này…" aria-label="Hỏi Agent"><button type="submit" aria-label="Gửi">➤</button></form><div class="fc-aif">AI đề xuất · Người dùng xác nhận</div></aside></div><div class="fc-cur" id="fcCur"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l15 9-7 1.5L9 20z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></div><div class="fc-bar"><i id="fcBar"></i></div>';
+  let fi=-1,fl=null,t0=0,play=true,vis=false,raf=0,lastStep=-2;
+  const scene=document.createElement('div');scene.className='fc-canvas';host.appendChild(scene);
+  function fit(){const s=host.clientWidth/CW;scene.style.transform='scale('+s+')';host.style.height=(CH*s)+'px'}
+  new ResizeObserver(fit).observe(host);
+  function load(i){fi=i;fl=F[i];scene.innerHTML=html(0,fl);t0=performance.now();T=0;lastStep=-2;fit();
+    pill.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
+    $('mvTitle').textContent='AgentFlow · '+fl.n;
+    
+    if(REDUCE){stepView(fl.steps.length-1,ST);}}
+  const AVC=['#0ea5e9','#8b5cf6','#16a34a','#f59e0b','#ec4899','#2563eb','#14b8a6','#ef4444'];
+  const ini=n=>{const p=n.trim().split(/\s+/);return (p.length>1?p[p.length-2][0]+p[p.length-1][0]:p[0].slice(0,2)).toUpperCase()};
+  const col=n=>AVC[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%AVC.length];
+  const av=(p,sz)=>'<span class="fc-av'+(sz?' '+sz:'')+'" style="background:'+(p[0]==='Hệ thống'||p[0]==='Agent'?'#6D4BE0':col(p[0]))+'">'+(p[0]==='Hệ thống'?'⚙':p[0]==='Agent'?'✦':ini(p[0]))+'</span>';
+  let extra=[],chatKey='',edited=new Set();
+  const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  function answer(kind,k,s,ai){const n=fl.steps.length,nx=fl.steps[k+1];
+    if(kind==='why')return ai[0];
+    if(kind==='src')return 'Dữ liệu lấy từ: '+ai[1]+'. Mọi câu trả lời của Agent đều kèm trích dẫn nguồn và tuân theo phân quyền của bạn.';
+    if(kind==='next')return nx?'Sau khi bạn xác nhận, sự kiện '+s.e[0]+' sẽ chuyển dữ liệu sang '+APPS[nx.a].name+' ('+nx.l+'). '+s.e[1]+'.':'Đây là bước cuối của luồng. Dữ liệu đã hội tụ về sổ cái và sẵn sàng cho báo cáo.';
+    if(kind==='act')return 'Bạn bấm “'+s.b+'” hoặc chọn gợi ý ✦ ở trên, mình sẽ ghi lại thao tác. Hành động ghi luôn cần bạn xác nhận.';
+    return 'Mình hỗ trợ trả lời về bước này: lý do đề xuất, nguồn dữ liệu và bước tiếp theo. Bạn thử các câu gợi ý bên dưới nhé.'}
+  function ask(text,kind){if(lastStep<0)return;const k=lastStep,s=fl.steps[k],ai=AI[fi][k];
+    if(!kind){const q=text.toLowerCase();kind=/nguồn|dữ liệu|trích dẫn/.test(q)?'src':/vì sao|lý do|tại sao|sao lại/.test(q)?'why':/tiếp|sau đó|kế/.test(q)?'next':/bấm|áp dụng|duyệt|làm gì|thực hiện/.test(q)?'act':'x'}
+    extra.push(['u',text]);extra.push(['a',answer(kind,k,s,ai)]);chatKey='';render()}
+  function drawChat(k,loc,s,ai,done){const p1=loc>=350,p2=loc>=900,p3=loc>=1500,p4=loc>=2000,hot=loc>=HOT;
+    const key=[k,p1,p2,p3,p4,hot,done,extra.length].join();if(key===chatKey)return;chatKey=key;
+    let h='<div class="cm a"><p>Xin chào <b>'+s.u[0]+'</b> ('+s.u[1]+'). Mình đang cùng bạn theo dõi bước “'+s.l+'”.</p></div>';if(p1)h+='<div class="cm u" style="--d:0s">Gợi ý xử lý bước “'+s.l+'”?</div>';
+    if(p2&&!p3)h+='<div class="cm a ty"><i></i><i></i><i></i></div>';
+    if(p3)h+='<div class="cm a"><p>'+ai[0]+'</p><div class="fc-src"><small>Nguồn</small><span>'+ai[1]+'</span></div></div>';
+    if(p4)h+='<div class="fc-sug'+(hot?' hot':'')+'">✦ '+ai[2]+'</div>';
+    if(done)h+='<div class="fc-done show">✓ '+s.u[0]+' đã xác nhận gợi ý của AI</div>';
+    extra.forEach(m=>{h+=m[0]==='u'?'<div class="cm u">'+esc(m[1])+'</div>':'<div class="cm a"><p>'+esc(m[1])+'</p></div>'});
+    $('fcChat').innerHTML=h}
+  function stepView(k,loc){const s=fl.steps[k],ai=AI[fi][k];
+    if(k!==lastStep){lastStep=k;
+      scene.querySelectorAll('#fcSteps li').forEach((li,j)=>{li.classList.toggle('on',j===k);li.classList.toggle('done',j<k)});
+      $('fcLg').innerHTML=mk(s.a);$('fcUser').innerHTML=av(s.u)+'<span><b>'+s.u[0]+'</b><small>'+s.u[1]+'</small></span>';$('fcApp').textContent=s.t;$('fcCrumb').textContent=APPS[s.a].name+' · '+s.a+' / '+s.l;
+      const pillc=c=>/^(Khớp|Hoàn tất|Đạt|Sẵn sàng|OK)$/.test(c)?'<em class="fc-ok">'+c+'</em>':c;
+      const body='<div class="fc-fields">'+s.f.map((r,i)=>'<label class="fc-edit" data-i="'+i+'"><small>'+r[0]+'</small><input type="text" data-i="'+i+'" autocomplete="off" placeholder="Nhập '+r[0].toLowerCase()+'…"></label>').join('')+'</div><table class="fc-tb">'+s.r.map((r,ri)=>'<tr>'+r.map(c=>ri?'<td>'+pillc(c)+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>';
+      $('fcCard').innerHTML='<div class="fc-tabs"><span class="on">Tổng quan</span><span>Chi tiết</span><span>Tệp đính kèm</span><span>Lịch sử</span></div>'+body+'<div class="fc-act">'+(s.s?'<div class="fc-sm"><small>'+s.s[0]+'</small><b>'+s.s[1]+'</b></div>':'')+'<div class="fc-chain" id="fcChain"></div><button type="button" class="fc-btn" id="fcBtn">'+s.b+'</button></div>';
+      $('fcCard').classList.remove('in');void $('fcCard').offsetWidth;$('fcCard').classList.add('in');
+      extra=[];chatKey='';edited=new Set();
+      $('fcEvt').className='fc-evt';$('fcSum').className='fc-sum';}
+    const done=loc>=DONE;
+    const ins=[...scene.querySelectorAll('.fc-edit input')],L=s.f.map(r=>r[1].length),C=L.reduce((a,b)=>a+b,0);let typed=loc<TY0?0:loc>=TY1?C:Math.ceil((loc-TY0)/(TY1-TY0)*C),act=-1,actP=0;
+    ins.forEach((inp,i)=>{const v=s.f[i][1];let n=Math.max(0,Math.min(L[i],typed));if(loc>=TY0&&loc<TY1&&act<0&&n<L[i]){act=i;actP=n/L[i]}typed-=L[i];if(!edited.has(i)&&inp.value!==v.slice(0,n))inp.value=v.slice(0,n);const lb=inp.parentNode;lb.classList.toggle('typing',play&&act===i);lb.classList.toggle('filled',!!inp.value)});
+    if(loc>=TY0&&loc<TY1&&act<0)act=ins.length-1,actP=1;
+    $('fcChip').className='fc-chip '+(done?s.c[3]:s.c[1]);$('fcChip').textContent=done?s.c[2]:s.c[0];
+    $('fcChain')&&($('fcChain').className='fc-chain'+(done?' ok':''),$('fcChain').innerHTML='<div class="fc-pp">'+av(s.mk,'sm')+'<span><b>'+s.mk[0]+'</b><small>'+s.mk[1]+' · Người lập</small></span></div><i>›</i><div class="fc-pp ap">'+av(s.u,'sm')+'<span><b>'+s.u[0]+'</b><small>'+s.u[1]+' · '+(done?'Đã duyệt':'Chờ duyệt')+'</small></span></div>');
+    drawChat(k,loc,s,ai,done);
+    if($('fcBtn')){$('fcBtn').textContent=done?(k<fl.steps.length-1?'Tiếp tục →':'Hoàn tất luồng'):s.b;$('fcBtn').classList.toggle('press',loc>=PR0&&loc<PR0+300)}
+    const evt=$('fcEvt');evt.innerHTML='<span class="fc-ev-ic">⇄</span><div><small>Sự kiện tích hợp · '+s.e[0]+'</small><b>'+s.e[1]+'</b></div>';evt.classList.toggle('show',loc>=EVT);
+    const btn=$('fcBtn');if(btn){const sr=scene.getBoundingClientRect(),br=btn.getBoundingClientRect(),sc=sr.width/CW;const tx=(br.left-sr.left+br.width*.55)/sc,ty=(br.top-sr.top+br.height*.55)/sc;
+      const ez=p=>{p=Math.min(1,Math.max(0,p));return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2};
+      const pos=i=>{const e=ins[i];if(!e)return [tx,ty];const r=e.getBoundingClientRect();return [(r.left-sr.left+Math.min(r.width*.35,80))/sc,(r.top-sr.top+r.height*.6)/sc]};
+      const sx=820,sy=560;let x,y;
+      if(loc<TY0){const [ax,ay]=pos(0),e=ez((loc-I0)/(I1-I0));x=sx+(ax-sx)*e;y=sy+(ay-sy)*e}
+      else if(loc<B0){const j=Math.max(0,act),[ax,ay]=pos(j),[px,py]=j>0?pos(j-1):pos(0),e=ez(actP*3);x=px+(ax-px)*e;y=py+(ay-py)*e}
+      else{const [ax,ay]=pos(ins.length-1),e=ez((loc-B0)/(B1-B0));x=ax+(tx-ax)*e;y=ay+(ty-ay)*e}
+      $('fcCur').style.transform='translate('+x+'px,'+y+'px)'}}
+  function sumView(loc){lastStep=-1;scene.querySelectorAll('#fcSteps li').forEach(li=>{li.classList.add('done');li.classList.remove('on')});
+    $('fcCard').innerHTML='';$('fcEvt').className='fc-evt';$('fcChip').className='fc-chip ok';$('fcChip').textContent='Hoàn tất';$('fcApp').textContent='Luồng '+fl.n;$('fcCrumb').textContent='Kết thúc';$('fcLg').innerHTML='';
+    $('fcChat').innerHTML='<div class="cm a"><p>Luồng đã chạy xuyên '+new Set(fl.steps.map(s=>s.a)).size+' ứng dụng. AI đề xuất ở mỗi bước, bạn là người xác nhận. Bấm một bước phía trên để xem lại.</p></div>';chatKey='sum';
+    $('fcSum').innerHTML='<div class="fc-ck">✓</div><b>Luồng hoàn tất</b><span>'+fl.steps.length+' bước trên '+new Set(fl.steps.map(s=>s.a)).size+' ứng dụng, cùng một dòng dữ liệu</span><div class="fc-sa">'+[...new Set(fl.steps.map(s=>s.a))].map(mk).join('')+'</div>';$('fcSum').classList.add('show');$('fcCur').style.transform='translate(1180px,660px)'}
+  let T=0,last=0;const tot=()=>fl.steps.length*ST+SUM;
+  function render(){const n=fl.steps.length,total=tot();$('fcBar').style.width=(T/total*100)+'%';
+    if(T<n*ST){const k=Math.floor(T/ST);stepView(k,T-k*ST)}else sumView(T-n*ST)}
+  function setHint(){const h=$('mvHint');if(h)h.textContent=play?'Đang chạy tự động · rê chuột để tự thao tác':'Đã tạm dừng · bấm nút hoặc chọn bước để thao tác'}
+  function tick(now){raf=requestAnimationFrame(tick);const dt=Math.min(100,now-last);last=now;if(!vis||REDUCE)return;if(play)T=(T+dt*SPEED)%tot();render()}
+  function advance(){const n=fl.steps.length;if(T>=n*ST){T=0;return}const k=Math.floor(T/ST),loc=T-k*ST;if(loc<DONE){scene.querySelectorAll('.fc-edit input').forEach(i=>{if(!i.value.trim())edited.delete(+i.dataset.i)});T=k*ST+DONE}else T=(k+1<n)?(k+1)*ST+1200:n*ST;render()}
+  function jump(i){T=i*ST+1200;render()}
+  scene.addEventListener('click',e=>{const q=e.target.closest('#fcQs button');if(q){const m={why:'Vì sao đề xuất này?',src:'Nguồn dữ liệu?',next:'Bước tiếp theo?'};ask(m[q.dataset.q],q.dataset.q);return}
+    if(e.target.closest('.fc-btn,.fc-sug'))advance();else{const li=e.target.closest('#fcSteps li');if(li)jump(+li.dataset.i);else if(e.target.closest('.fc-sum.show'))advance()}});
+  scene.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('#fcSteps li')){e.preventDefault();jump(+e.target.closest('li').dataset.i)}});
+  scene.addEventListener('input',e=>{const i=e.target.closest('.fc-edit input');if(i)edited.add(+i.dataset.i)});
+  scene.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.fc-edit input')){e.preventDefault();advance()}});
+  scene.addEventListener('submit',e=>{e.preventDefault();const i=$('fcTxt'),v=i.value.trim();if(v){ask(v);i.value=''}});
+  const hold=on=>{if(play===!on)return;play=!on;scene.classList.toggle('manual',on);setHint()};
+  host.addEventListener('mouseenter',()=>hold(true));host.addEventListener('mouseleave',()=>{if(!host.contains(document.activeElement))hold(false)});
+  host.addEventListener('focusin',()=>hold(true));host.addEventListener('focusout',()=>{if(!host.matches(':hover'))hold(false)});
+  pill.innerHTML=F.map((f,i)=>{const d=domains[i];return '<button type="button" role="tab" data-i="'+i+'">'+mark(d.icon,false)+'<span>'+d.short+'</span></button>'}).join('');
+  pill.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;load(+b.dataset.i);T=0});
+  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting}),{threshold:.2}).observe(host);
+  load(+(new URLSearchParams(location.search).get('flow')||0));setHint();raf=requestAnimationFrame(tick);
+  window.__flowSeek=(i,ms)=>{load(i);T=ms;vis=true;play=true;render()};
+})();
+
+/* ===== AgentFlow Intelligence: thread chat với Agent trên nền bảng công việc AgentFlow ===== */
+(function(){
+  const root=$('ai2Stage');if(!root)return;
+  const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const AVC=['#0ea5e9','#8b5cf6','#16a34a','#f59e0b','#ec4899','#2563eb','#14b8a6','#ef4444'];
+  const ini=n=>{const p=n.split(' ');return (p[p.length-2][0]+p[p.length-1][0]).toUpperCase()};
+  const col=n=>AVC[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%AVC.length];
+  const av=n=>'<span class="a2av" style="background:'+col(n)+'">'+ini(n)+'</span>';
+  const tag=c=>'<span class="a2tg">'+appMark(c)+APPS[c].name+'</span>';
+  const card=(id,t,c,who,x)=>'<div class="a2cd'+(x?' '+x:'')+'"><div class="a2ch"><small>'+id+'</small>'+av(who)+'</div><b>'+t+'</b><div class="a2ct">'+tag(c)+'</div></div>';
+  const COLS=[
+   ['Cần xử lý','#9aa5bb',[['SVD-891','Switch không lên nguồn','SVD','Lý Thùy Dương'],['HRM-245','Onboarding Nguyễn Văn An','HRM','Ngô Thị Hà'],['CRM-118','Gửi báo giá Công ty ABC','CRM','Lê Thu Lan']]],
+   ['Đang xử lý','#f59e0b',[['SO-0412','Giao hàng Công ty ABC','SAL','Võ Thanh Sơn'],['ACC-1107','Khóa kỳ 11/2026','ACC','Đặng Mai Phương'],['INV-077','Kiểm kê kho trung tâm','INV','Phạm Quốc Bảo']]],
+   ['Chờ duyệt','#6D4BE0',[['PR-019','Mua màn hình 27 inch','PUR','Hoàng Gia Huy'],['CTR-033','Gia hạn hợp đồng bảo trì','CTR','Đặng Mai Phương'],['BUD-012','Điều chỉnh ngân sách Marketing','BUD','Trần Thị Bích Ngọc']]],
+   ['Hoàn tất','#16a34a',[['AST-0212','Cấp phát laptop NV-0245','AST','Bùi Anh Tuấn'],['KMS-112','Cập nhật bài viết bảo hành','KMS','Lý Thùy Dương']]]];
+  const NEW=['PR-024','Mua 12 switch 48 cổng PoE','PUR','Hoàng Gia Huy'];
+  const board='<div class="a2bd"><div class="a2bt"><img src="../img/logo.png" alt="Innomation"><span class="a2bn">Bảng công việc</span><span class="a2f on">Tất cả ứng dụng</span><span class="a2f">Việc của tôi</span><span class="a2f">Chờ tôi duyệt</span></div><div class="a2cols">'+COLS.map((c,i)=>'<div class="a2col"><div class="a2colh"><i style="background:'+c[1]+'"></i>'+c[0]+'<em>'+(c[2].length+(i===0||i===2?0:0))+'</em></div>'+(i===0?card(NEW[0],NEW[1],NEW[2],NEW[3],'nw n1'):'')+(i===2?card(NEW[0],NEW[1],NEW[2],NEW[3],'nw n2'):'')+c[2].map(x=>card(...x)).join('')+'</div>').join('')+'</div></div>';
+  const M=[['Phạm Quốc Bảo','Thủ kho','Switch 48 cổng còn 3 cái, dưới định mức rồi.'],['Lê Thu Lan','Trưởng nhóm Kinh doanh','Tuần sau có 2 đơn giao lớn, cần bổ sung khoảng 12 cái.'],['Đặng Mai Phương','Kế toán trưởng','Nhớ kiểm tra ngân sách CNTT trước khi gửi duyệt nhé.']];
+  const ME='Hoàng Gia Huy',CMD='tạo đề nghị mua 12 switch, kiểm tra ngân sách và giao cho tôi';
+  const chat='<div class="a2th"><div class="a2thh"><span class="a2hash">#</span><b>mua-hàng</b><small>Kênh nhóm · 6 thành viên</small></div><div class="a2log" id="a2Log">'+M.map((m,i)=>'<div class="a2m m'+i+'">'+av(m[0])+'<div><p><b>'+m[0]+'</b><small>'+m[1]+' · 09:1'+(2+i)+'</small></p><span>'+m[2]+'</span></div></div>').join('')
+   +'<div class="a2m mu">'+av(ME)+'<div><p><b>'+ME+'</b><small>Chuyên viên CNTT · 09:16</small></p><span><em class="a2at">@Agent</em> <span id="a2Ut"></span></span></div></div>'
+   +'<div class="a2m ag ty"><span class="a2av ai">✦</span><div><p><b>Agent</b><small>AgentFlow AI</small></p><span class="a2dots"><i></i><i></i><i></i></span></div></div>'
+   +'<div class="a2m ag rp"><span class="a2av ai">✦</span><div><p><b>Agent</b><small>AgentFlow AI · 09:16</small></p><span>Đã tạo đề nghị mua <b>PR-024</b>: 12 switch 48 cổng PoE, ước tính 420.000.000 ₫. Ngân sách CNTT còn 420.000.000 ₫, đủ cho đề nghị. Đã giao cho bạn.</span><div class="a2src"><small>Nguồn</small><span>Kho hàng · SW-48P</span><span>Ngân sách CNTT 2026</span></div><button type="button" class="a2ok" id="a2Ok">Xác nhận gửi duyệt</button></div></div>'
+   +'<div class="a2m ag dn"><span class="a2av ai">✦</span><div><p><b>Agent</b><small>AgentFlow AI · 09:17</small></p><span>✓ Đã gửi <b>PR-024</b> tới Trần Thị Bích Ngọc (Giám đốc Tài chính) để duyệt.</span></div></div>'
+   +'</div><form class="a2cp" id="a2Cp" autocomplete="off"><div class="a2in"><em class="a2at">@Agent</em><input id="a2In" type="text" aria-label="Nhắn cho Agent" placeholder="Nhắn cho Agent…"></div><div class="a2tl"><span>＋</span><span>Aa</span><span>☺</span><span>@</span><button type="submit" aria-label="Gửi">➤</button></div></form></div>';
+  root.innerHTML=board+chat;
+  const T0={m0:200,m1:800,m2:1400,ty0:2200,ty1:4300,send:4500,dot:4900,rep:6000,card:6300,press:8600,ok:8900,end:14500};
+  let T=0,last=0,play=true,vis=false,utext=CMD,edited=false;const inp=$('a2In'),ut=$('a2Ut'),log=$('a2Log');
+  function render(){const t=T,on=(c,v)=>root.classList.toggle(c,v);
+    on('s-m0',t>=T0.m0);on('s-m1',t>=T0.m1);on('s-m2',t>=T0.m2);on('s-mu',t>=T0.send);on('s-ty',t>=T0.dot&&t<T0.rep);on('s-rp',t>=T0.rep);on('s-cd',t>=T0.card);on('s-pr',t>=T0.press&&t<T0.ok);on('s-ok',t>=T0.ok);
+    on('s-typing',play&&t>=T0.ty0&&t<T0.send);
+    if(!edited){const n=t<T0.ty0||t>=T0.send?0:Math.ceil((t-T0.ty0)/(T0.ty1-T0.ty0)*CMD.length);const v=t>=T0.send?'':CMD.slice(0,Math.min(n,CMD.length));if(inp.value!==v)inp.value=v}
+    const em=root.querySelectorAll('.a2colh em'),c1=t>=T0.card&&t<T0.ok?4:3,c3=t>=T0.ok?4:3;if(em[0].textContent!=c1)em[0].textContent=c1;if(em[2].textContent!=c3)em[2].textContent=c3;
+    if(ut.textContent!==utext)ut.textContent=utext;
+    log.scrollTop=log.scrollHeight}
+  function tick(now){requestAnimationFrame(tick);const dt=Math.min(100,now-last);last=now;if(!vis||REDUCE)return;if(play){T+=dt*.85;if(T>T0.end){T=0;utext=CMD}}render()}
+  const hold=h=>{play=!h;root.classList.toggle('manual',h)};
+  root.addEventListener('mouseenter',()=>hold(true));root.addEventListener('mouseleave',()=>{if(!root.contains(document.activeElement))hold(false)});
+  root.addEventListener('focusin',()=>hold(true));root.addEventListener('focusout',()=>{if(!root.matches(':hover'))hold(false)});
+  inp.addEventListener('input',()=>{edited=true});
+  $('a2Cp').addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim();utext=v||CMD;edited=false;inp.value='';T=T0.send;render()});
+  $('a2Ok').addEventListener('click',()=>{T=T0.ok;render()});
+  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting}),{threshold:.2}).observe(root);
+  if(REDUCE){T=T0.ok+100;render()}
+  requestAnimationFrame(tick);window.__aiSeek=ms=>{T=ms;vis=true;render()};
 })();
