@@ -30,65 +30,160 @@ function flowBody(index,done=false,reject=false,hero=false){let s=flowStages[Mat
 function heroFinal(){return shell('BI',toolbar('Tóm tắt cuối ngày','AI tổng hợp · 17:40')+`<div class="panel"><div class="panel-title"><b>Hoàn tất xử lý PR-024</b>${tag('Hoàn thành','ok')}</div><p style="font-size:12px">Đề nghị mua 12 laptop được phê duyệt, tạo PO, nhận hàng, đối chiếu hóa đơn và xác nhận thanh toán trong kịch bản minh họa.</p><div class="flowline">${['PR','Duyệt','PO','GR','Match','AP'].map(x=>`<span class="done">✓ ${x}</span>`).join('')}</div></div>${table(['Chứng từ','Phân hệ','Nội dung','Trạng thái'],[['PR-024','PUR','Yêu cầu mua','Đã duyệt'],['PO-143','PUR','Đơn mua','Đã duyệt'],['GR-028','INV','Nhập kho','Đã nhận'],['VB-331','PUR','Đối chiếu','Đạt'],['AP-331','ACC','Thanh toán','Hoàn thành']])}`,`<div class="message user">Tóm tắt tiến độ mua thiết bị onboarding hôm nay.</div><div class="message"><b>Đã hoàn thành.</b><br>12 laptop được nhận và hóa đơn khớp với PO, phiếu nhận. Toàn bộ lịch sử xử lý có thể truy vết về PR-024.<div class="source">PUR · INV · ACC · CORE</div></div><div class="message">Bước tiếp theo: HR và IT kiểm tra kế hoạch cấp phát tài sản.</div><div class="scene-controls"><button class="button small" data-hero-replay>↻ Xem lại câu chuyện</button></div>`)}
 const $=id=>document.getElementById(id);
 const heroScenes=[{"time": "08:00", "name": "Tổng quan", "q": "Tóm tắt tình hình kinh doanh sáng nay.", "intro": "Chào buổi sáng! Đây là 3 chỉ số cần chú ý.", "lines": [["Doanh thu tháng", "24,8 tỷ ₫ · 99% kế hoạch"], ["Công nợ", "91% đã thu hồi"], ["Phê duyệt", "3 yêu cầu · 1 ưu tiên cao"]], "dataTitle": "Tổng quan điều hành", "dataSub": "Tháng 11/2026", "metric": "24,8 tỷ ₫", "metricLabel": "Doanh thu tháng", "detail": "99% kế hoạch", "status": "3 yêu cầu chờ duyệt", "sources": ["BI", "ACC", "OFF"], "caption": "08:00 — AI tổng hợp dữ liệu từ các phòng ban."}, {"time": "10:15", "name": "Phê duyệt", "q": "Kiểm tra và duyệt đề nghị mua laptop PR-024.", "intro": "Đơn mua 12 laptop trị giá 180 triệu ₫. Đã kiểm tra điều kiện phê duyệt.", "lines": [["Ngân sách IT", "420 triệu ₫ khả dụng"], ["Chính sách mua hàng", "Đủ điều kiện"], ["Ngày cần hàng", "05/12/2026"]], "dataTitle": "Đề nghị mua hàng", "dataSub": "PR-024 / Procurement", "metric": "180.000.000 ₫", "metricLabel": "Tổng giá trị", "detail": "12 laptop × 15 triệu ₫", "status": "Chờ xác nhận", "sources": ["PUR", "BUD", "OFF"], "caption": "10:15 — Duyệt chứng từ ngay trong chat, có xác nhận."}, {"time": "14:00", "name": "Kiểm tra", "q": "Đơn mua đã xử lý đến đâu? Có công việc nào bị chậm không?", "intro": "PR-024 đã duyệt, PO-143 đã phát hành. Một ticket dịch vụ cần ưu tiên.", "lines": [["PO-143", "Chờ giao hàng · 05/12"], ["Onboarding", "12 nhân sự · đang theo dõi"], ["TK-891", "Còn 30 phút trước hạn SLA"]], "dataTitle": "Theo dõi công việc", "dataSub": "Cross-app status", "metric": "PO-143", "metricLabel": "Đơn mua đã phát hành", "detail": "Ngân sách còn 240 triệu ₫", "status": "Chờ giao hàng", "sources": ["PUR", "HRM", "SVD"], "caption": "14:00 — AI kiểm tra tiến độ và phát hiện việc cần xử lý."}, {"time": "17:30", "name": "Tổng kết", "q": "Tổng kết ngày hôm nay và các việc cần theo dõi ngày mai.", "intro": "Các quyết định hôm nay đã được ghi nhận. Đây là các việc tiếp theo.", "lines": [["PR-024", "Đã duyệt · PO-143 đã tạo"], ["TK-891", "Đã chuyển cấp xử lý"], ["Ngày mai", "Theo dõi ETA và báo cáo công nợ"]], "dataTitle": "Kết quả trong ngày", "dataSub": "Activity summary", "metric": "2 tác vụ", "metricLabel": "Đã thực hiện", "detail": "Có lịch sử xử lý", "status": "Đã cập nhật", "sources": ["OFF", "PUR", "SVD"], "caption": "17:30 — Tổng kết công việc và đề xuất ưu tiên ngày mai."}];
-/* ===== Hero: video xuyên suốt "Một ngày làm việc của CEO" (điều khiển bằng timeline, tua được) ===== */
-const ACT={1:{label:'Xác nhận phê duyệt →',done:'✓ Đã xác nhận · Tạo PO-143 · Cập nhật BUD'},2:{label:'Chuyển cấp ticket TK-891 →',done:'✓ Đã chuyển cấp TK-891'}};
-const TOOLS=[['BI-02 · Báo cáo điều hành','ACC-04 · Công nợ','OFF-03 · Phê duyệt'],['PUR-02 · Đề nghị mua','BUD-02 · Ngân sách','CORE-06 · Workflow'],['PUR-05 · Đơn mua','HRM-02 · Onboarding','SVD-03 · SLA'],['CORE-06 · Nhật ký','PUR-05 · Đơn mua','SVD-02 · Ticket']];
-const HD=15,HTOT=HD*4;
-let ht=0,hPlaying=!matchMedia('(prefers-reduced-motion: reduce)').matches,hVisible=true,hLast=0,hKey='',hBtn=null;
-const hc=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),hease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
-const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-function heroRender(){
-  const i=Math.min(3,Math.floor(ht/HD)),lt=ht-i*HD,s=heroScenes[i],act=ACT[i];
-  const typed=lt<2.6?Math.floor(hc((lt-.4)/2)*s.q.length):0,sent=lt>=2.6;
-  const toolN=lt<2.8?0:Math.min(3,Math.floor((lt-2.8)/.5)+1),toolsDone=lt>=4.4;
-  const introN=lt<4.6?0:Math.floor(hc((lt-4.6)/1.8)*s.intro.length);
-  const lineN=lt<6.6?0:Math.min(3,Math.floor((lt-6.6)/.6)+1);
-  const btn=!!act&&lt>=8.8,ok=!!act&&lt>=10.4,pressing=!!act&&lt>=10.2&&lt<10.4;
-  const reveal=hc((lt-4.8)/1.4);
-  /* tiến trình, đồng hồ, chương */
-  $('heroProgress').style.width=Math.min(100,ht/HTOT*100)+'%';$('heroBar').setAttribute('aria-valuenow',Math.round(Math.min(ht,HTOT)));$('heroBar').setAttribute('aria-valuetext',fmt(Math.min(ht,HTOT))+' trên '+fmt(HTOT));
-  $('heroClock').textContent=fmt(Math.min(ht,HTOT))+' / '+fmt(HTOT);
-  const key=[i,typed,sent,toolN,toolsDone,introN,lineN,btn,ok,pressing,Math.round(reveal*20)].join('|');
-  if(key!==hKey){hKey=key;
-    $('filmTime').textContent=s.time;$('heroCaption').textContent=s.caption;
-    $('storyTabs').innerHTML=heroScenes.map((v,k)=>`<button class="storytab ${i===k?'active':''}" data-scene="${k}" aria-pressed="${i===k}"><small>${v.time}</small><b>${v.name}</b></button>`).join('');
-    $('composeText').textContent=typed?s.q.slice(0,typed):(sent?'':'Hỏi AgentFlow về doanh nghiệp…');$('composeText').className=typed?'typing-in':'ph';
-    let h='';
-    if(sent)h+=`<div class="film-user">${s.q}</div>`;
-    if(toolN&&!introN)h+=`<div class="film-tools">${TOOLS[i].slice(0,toolN).map((x,k)=>`<div class="${k<toolN-1||toolsDone?'ok':'run'}"><i></i>${x}</div>`).join('')}</div>`;
-    if(introN){h+=`<div class="film-reply"><div class="film-toolsum">✓ Đã đọc 3 nguồn dữ liệu</div><p>${s.intro.slice(0,introN)}${introN<s.intro.length?'<span class="caret"></span>':''}</p>`;
-      if(lineN)h+=`<div class="film-results">${s.lines.slice(0,lineN).map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
-      if(act){if(ok)h+=`<div class="film-confirmed">${act.done}</div>`;else if(btn)h+=`<button data-film-confirm class="film-action${pressing?' press':''}" tabindex="-1">${act.label}</button>`}
-      else if(lineN===3)h+=`<div class="film-source">Nguồn: ${s.sources.join(' · ')}</div>`;
-      h+='</div>'}
-    $('heroScreen').innerHTML=h;$('heroScreen').scrollTop=1e5;
-    /* khung dữ liệu bên phải */
-    const approved=ok&&i===1,esc2=ok&&i===2;
-    $('filmData').innerHTML=`<div class="fd-top"><span class="fd-icon">${appMark(s.sources[0],true)}</span><div><b>${s.dataTitle}</b><small>${s.dataSub}</small></div></div><div class="fd-metric ${reveal>0?'in':'sk'}"><small>${s.metricLabel}</small><strong>${approved?'PO-143':s.metric}</strong><span>${approved?'Đơn mua đã tạo':s.detail}</span></div>${i===0?`<svg viewBox="0 0 160 59" width="100%" aria-label="Xu hướng doanh thu minh họa"><path d="M0 48H160M0 30H160M0 12H160" stroke="#e4e9f2"/><path d="M0 48L28 37 52 41 80 25 105 29 132 12 160 6L160 59H0Z" fill="#e6edff" opacity="${reveal}"/><path d="M0 48L28 37 52 41 80 25 105 29 132 12 160 6" fill="none" stroke="#001AAD" stroke-width="2" stroke-dasharray="200" stroke-dashoffset="${(1-reveal)*200}"/></svg>`:`<div class="fd-doc ${reveal>0?'in':'sk'}"><b>${i===1?'PR-024':i===2?'PO-143':'Nhật ký hoạt động'}</b><span>${approved?'✓ Phê duyệt đã xác nhận':esc2?'✓ Đã chuyển cấp':s.status}</span></div>`}<div class="fd-status ${reveal>0?'in':'sk'}">${tag(approved||esc2?'Đã cập nhật':s.status,approved||esc2||i===3?'ok':i<2?'warn':'gray')}</div><div class="fd-sources"><small>Ứng dụng liên quan</small><div>${s.sources.map(c=>`<span>${appMark(c,true)}<small>${c}</small></span>`).join('')}</div></div>`;
-    hBtn=$('heroScreen').querySelector('[data-film-confirm]');
-  }
-  /* con trỏ chuột giả lập (tính theo thời gian nên tua được) */
-  const cur=$('heroCursor'),host=$('heroBrowser');
-  if(act&&lt>=8.6&&lt<11.6){
-    const b=hBtn;if(b){const hr=host.getBoundingClientRect(),br=b.getBoundingClientRect();hPos={x:br.left-hr.left+br.width*.62,y:br.top-hr.top+br.height*.62}}
-    if(typeof hPos!=='undefined'&&hPos){const p=hease(hc((lt-9)/1.2)),sx=hPos.x+150,sy=hPos.y+110;cur.style.opacity=lt>11.2?Math.max(0,1-(lt-11.2)/.4):1;cur.style.transform=`translate(${sx+(hPos.x-sx)*p}px,${sy+(hPos.y-sy)*p}px)`;cur.classList.toggle('click',lt>=10.2&&lt<10.6)}
-  }else{cur.style.opacity=0}
+/* ===== Hero: hành trình của CEO trong MỘT cuộc chat với AgentFlow AI (không chia chương) =====
+   Chế độ 1: tự chạy như video, tua được theo thời gian.  Chế độ 2: người xem tự thao tác như CEO. */
+const REDUCE_H=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HTOT=60;
+const TURNS=[
+ {k:'kpi',q:'Tóm tắt tình hình kinh doanh sáng nay.',t:0,tools:['BI-02 · Báo cáo điều hành','ACC-04 · Công nợ','SAL-04 · Đơn bán'],a:'Chào buổi sáng! Doanh thu tháng 11 đạt 24,8 tỷ ₫ (99% kế hoạch) và công nợ đã thu hồi 91%. Đây là bảng điều hành.'},
+ {k:'ap',q:'Có yêu cầu nào cần tôi duyệt không?',t:8,tools:['PUR-02 · Đề nghị mua','BUD-02 · Ngân sách','CORE-06 · Workflow'],a:'Có 3 yêu cầu đang chờ. Tôi đã kiểm tra ngân sách và chính sách cho từng yêu cầu, bạn có thể duyệt ngay tại đây.'},
+ {k:'tr',q:'Đơn mua laptop đã xử lý đến đâu rồi?',t:20,tools:['PUR-05 · Đơn mua','INV-02 · Nhận hàng'],a:'PR-024 đã được duyệt và PO-143 đã phát hành. Đang chờ nhà cung cấp giao hàng, dự kiến ngày 05/12.'},
+ {k:'dt',q:'Cho tôi xem dashboard doanh thu chi tiết.',t:29,tools:['BI-01 · Lớp chỉ số','BI-03 · Dashboard'],a:'Đây là doanh thu theo khu vực và xu hướng 6 tháng gần nhất. Bạn có thể đổi kỳ xem ngay trên bảng.'},
+ {k:'al',q:'Có cảnh báo nào tôi cần chú ý không?',t:43,tools:['SVD-03 · SLA','AI-07 · Cảnh báo chủ động'],a:'Có 1 ticket mức cao sắp quá hạn SLA. Tôi đề xuất chuyển cấp cho nhóm chuyên trách.'}];
+const SUMMARY_T=54;
+const REG={m:[['TP.HCM',9.6],['Hà Nội',7.2],['Đà Nẵng',4.1],['Khác',3.9]],q:[['TP.HCM',26.5],['Hà Nội',20.1],['Đà Nẵng',11.8],['Khác',10.9]]};
+const TREND=[17.2,19.5,18.8,21.4,23.1,24.8];
+const APR=[['PR','PR-024','Mua 12 laptop · Phòng IT','180 triệu ₫','Ngân sách IT còn 420 triệu ₫, đủ điều kiện mua hàng.','Khuyến nghị duyệt','ok'],['TRV','TRV-011','Công tác phí đoàn Hà Nội','42 triệu ₫','Nằm trong định mức công tác.','Khuyến nghị duyệt','ok'],['CTR','CTR-208','Gia hạn hợp đồng nhà cung cấp','Còn 7 ngày','Giá thay đổi so với kỳ trước, cần xem điều khoản.','Cần xem xét','warn']];
+const STEPS6=['Đề nghị mua','Phê duyệt','Đơn mua','Nhận hàng','Đối chiếu','Thanh toán'];
+const hc=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),q20=x=>Math.round(x*20)/20,hease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const vn=(n,d=1)=>n.toFixed(d).replace('.',',');
+const clockOf=t=>{const m=Math.round(480+hc(t/HTOT)*570);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const pendingOf=S=>Object.values(S.ap).filter(v=>!v).length;
+
+/* ---- widget ---- */
+const W={
+ kpi(S,p){const rev=24.8*p,pend=pendingOf(S);return `<div class="w-kpis">
+  <div><small>Doanh thu tháng</small><b>${vn(rev)} tỷ ₫</b><span class="up">99% kế hoạch</span><svg viewBox="0 0 80 24" aria-hidden="true"><path d="M0 20 L16 15 32 17 48 9 64 11 80 3" fill="none" stroke="#001AAD" stroke-width="2" stroke-dasharray="110" stroke-dashoffset="${110*(1-p)}"/></svg></div>
+  <div><small>Công nợ thu hồi</small><b>${Math.round(91*p)}%</b><span class="bar"><i style="width:${91*p}%"></i></span></div>
+  <div><small>Đơn hàng mới</small><b>${Math.round(18*p)}</b><span class="up">+12% so với tuần trước</span></div>
+  <div class="pend ${pend?'warn':'ok'}"><small>Chờ duyệt</small><b>${pend}</b><span>${pend?'1 yêu cầu ưu tiên cao':'Đã xử lý hết'}</span></div></div>`},
+ ap(S,p,press){return `<div class="w-ap">${APR.map(([k,id,t,amt,ai,tag,tg],i)=>{const st=S.ap[k];return `<div class="apc ${st||''}" style="opacity:${hc(p*3-i*.6,0,1)}"><div class="ah"><b>${id}</b><span>${t}</span><em>${amt}</em></div><p><i>✦</i> ${ai}</p><div class="aa">${st==='ok'?'<span class="done">✓ Đã duyệt'+(k==='PR'?' · Tạo PO-143':'')+'</span>':st==='no'?'<span class="rej">Đã từ chối · trả về người đề xuất</span>':`<span class="tg ${tg}">${tag}</span><button type="button" class="b-ok${press&&k==='PR'?' press':''}" data-ap="${k}">Duyệt</button><button type="button" class="b-no" data-rj="${k}">Từ chối</button>`}</div></div>`}).join('')}</div>`},
+ tr(S,p){const done=S.ap.PR==='ok'?3:1;return `<div class="w-tr"><div class="trh"><b>PR-024 · 12 laptop</b><span class="tg ${S.ap.PR==='ok'?'ok':'warn'}">${S.ap.PR==='ok'?'PO-143 đã phát hành':'Chờ duyệt'}</span></div><ol>${STEPS6.map((s,i)=>{const on=hc(p*7-i*.9,0,1);const st=i<done?'done':i===done?'cur':'';return `<li class="${st}" style="opacity:${.35+.65*on}"><i>${i<done?'✓':i+1}</i><span>${s}</span></li>`}).join('')}</ol><div class="trf">${S.ap.PR==='ok'?'Bước hiện tại: nhận hàng · dự kiến 05/12/2026 · ngân sách IT còn 240 triệu ₫':'Bước hiện tại: chờ người có thẩm quyền phê duyệt'}</div></div>`},
+ dt(S,p,pressQ){const data=REG[S.per],max=S.per==='m'?10:28,tot=data.reduce((a,b)=>a+b[1],0);return `<div class="w-dt"><div class="dth"><div><small>${S.per==='m'?'Doanh thu tháng 11':'Doanh thu quý 4 (lũy kế)'}</small><b>${vn(tot*p)} tỷ ₫</b></div><div class="seg" role="group" aria-label="Kỳ xem"><button type="button" class="${S.per==='m'?'on':''}" data-per="m">Tháng</button><button type="button" class="${S.per==='q'?'on':''}${pressQ?' press':''}" data-per="q">Quý</button></div></div><div class="dtc"><div class="bars">${data.map(([n,v])=>`<div><i style="height:${v/max*100*p}%"></i><b>${vn(v*p)}</b><span>${n}</span></div>`).join('')}</div><div class="line"><small>Xu hướng 6 tháng (tỷ ₫)</small><svg viewBox="0 0 150 60" aria-hidden="true"><path d="${TREND.map((v,i)=>(i?'L':'M')+(i*28+5)+' '+(55-(v-16)*5.2)).join(' ')}" fill="none" stroke="#001AAD" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="190" stroke-dashoffset="${190*(1-p)}"/>${TREND.map((v,i)=>`<circle cx="${i*28+5}" cy="${55-(v-16)*5.2}" r="2.6" fill="#001AAD" opacity="${p>(i+1)/7?1:0}"/>`).join('')}</svg></div></div></div>`},
+ al(S,p,press){return `<div class="w-al ${S.esc?'ok':''}" style="opacity:${hc(p*2,0,1)}"><div class="alh"><b>TK-891</b><span>Kết nối hệ thống · Mức cao</span><em class="${S.esc?'ok':'bad'}">${S.esc?'Đã chuyển cấp':'Còn 30 phút'}</em></div><p><i>✦</i> ${S.esc?'Đã chuyển cho nhóm chuyên trách và thông báo quản lý dịch vụ.':'Đề xuất: chuyển cấp cho nhóm chuyên trách để kịp SLA.'}</p>${S.esc?'':`<div class="aa"><button type="button" class="b-ok${press?' press':''}" data-esc>Chuyển cấp xử lý</button><button type="button" class="b-no" data-esc-no>Để sau</button></div>`}</div>`}
+};
+const FOLLOW={ap:'Đã duyệt PR-024 và tạo PO-143. Ngân sách IT còn 240 triệu ₫. Quyết định đã được ghi vào nhật ký kiểm toán.',rj:'Đã từ chối yêu cầu và trả về người đề xuất kèm ghi chú. Quyết định đã được ghi nhật ký.',esc:'Đã chuyển cấp TK-891 cho nhóm chuyên trách. Tôi sẽ nhắc bạn nếu vẫn chưa xử lý trước hạn.'};
+const SUM='Tổng kết: bạn đã duyệt PR-024 (tạo PO-143) và chuyển cấp TK-891. Còn 2 yêu cầu chờ duyệt. Doanh thu đang ở mức 99% kế hoạch.';
+const me=(t)=>`<div class="m u">${t}</div>`;
+const ai=(t,w,cls)=>`<div class="m a"><span class="av">✦</span><div class="bd2">${t?`<p>${t}</p>`:''}${w||''}</div></div>`;
+const thinking=(tools,n,done)=>`<div class="m a"><span class="av">✦</span><div class="bd2"><div class="tools">${tools.slice(0,n).map((x,k)=>`<div class="${k<n-1||done?'ok':'run'}"><i></i>${x}</div>`).join('')}</div></div></div>`;
+const WID={kpi:'kpi',ap:'ap',tr:'tr',dt:'dt',al:'al'};
+
+/* ---- khung bên phải: số liệu "Hôm nay" cập nhật theo quyết định ---- */
+function sidePanel(S){const pend=pendingOf(S),ok=S.ap.PR==='ok';return `<h6>Hôm nay</h6>
+ <div class="srow"><small>Chờ duyệt</small><b class="${pend?'':'ok'}">${pend}</b></div>
+ <div class="srow"><small>Ngân sách IT còn</small><b>${ok?'240':'420'} triệu ₫</b></div>
+ <div class="srow"><small>Đơn mua PO-143</small><b class="${ok?'ok':''}">${ok?'Đã phát hành':'Chưa tạo'}</b></div>
+ <div class="srow"><small>SLA TK-891</small><b class="${S.esc?'ok':'bad'}">${S.esc?'Đã chuyển cấp':'30 phút'}</b></div>
+ <div class="srow"><small>Doanh thu / kế hoạch</small><b>99%</b></div>
+ <p class="tiny">Dữ liệu minh họa</p>`}
+
+/* ---- chế độ 1: hành trình tự chạy (hàm thuần theo thời gian t) ---- */
+let ht=0,hPlaying=!REDUCE_H,hVisible=true,hLast=0,hKey='',hMode='journey',hPos=null;
+const man={log:[],S:null,busy:false};
+function stateAt(t){return {ap:{PR:t>=16.1?'ok':null,TRV:null,CTR:null},esc:t>=50.6,per:t>=39.6?'q':'m'}}
+function journeyView(t){
+  const S=stateAt(t),out=[];let typed='',compose='';let target=null,tpos=0;
+  TURNS.forEach((T,i)=>{const lt=t-T.t,len=T.q.length;
+    const typeS=T.t+.3,typeE=T.t+1.8,send=T.t+2.0;
+    if(t>=typeS&&t<send){typed=T.q.slice(0,Math.floor(hc((t-typeS)/(typeE-typeS))*len))}
+    if(t>=send){out.push(me(T.q));
+      const tl=lt-2.1;
+      if(lt>=2.1){const n=lt<3.2?Math.min(T.tools.length,Math.floor(tl/.4)+1):T.tools.length;
+        const textP=hc((lt-3.3)/1.3);
+        if(lt<3.3)out.push(thinking(T.tools,n,lt>=3.0));
+        else{const txt=T.a.slice(0,Math.floor(textP*T.a.length));
+          let wp,press=false,pq=false;
+          const wStart=[4.6,12.6,24.8,33.9,47.4][i];
+          wp=q20(hc((t-T.t-(wStart-T.t))/ (i===1||i===4?1.0:(i===2?2.7:2.4))));
+          if(i===3&&t>=39.6)wp=q20(hc((t-39.6)/1.4));
+          if(i===1)press=t>=15.9&&t<16.15;if(i===3)pq=t>=39.4&&t<39.65;if(i===4)press=t>=50.4&&t<50.65;
+          const w=textP>=1?W[T.k](S,wp,i===3?pq:press):'';
+          out.push(ai(txt+(textP<1?'<span class="caret"></span>':''),w));
+          if(i===1&&t>=16.6){const f=FOLLOW.ap;out.push(ai(f.slice(0,Math.floor(hc((t-16.6)/1.5)*f.length)),''))}
+          if(i===4&&t>=51){const f=FOLLOW.esc;out.push(ai(f.slice(0,Math.floor(hc((t-51)/1.4)*f.length)),''))}
+        }}
+    }});
+  if(t>=SUMMARY_T){out.push(ai(SUM.slice(0,Math.floor(hc((t-SUMMARY_T)/3)*SUM.length)),''))}
+  return {S,html:out.join(''),typed};
 }
-var hPos=null;
-function heroSeek(t,play){ht=hc(t,0,HTOT+2.4);if(play!==undefined)hPlaying=play;hKey='';heroRender();$('heroPlay').textContent=hPlaying?'Ⅱ':'▶';$('heroPlay').setAttribute('aria-label',hPlaying?'Tạm dừng':'Phát')}
+function cursorTarget(t){
+  if(t>=14.6&&t<16.6)return ['[data-ap="PR"]',14.6,15.9];
+  if(t>=38.0&&t<40.2)return ['[data-per="q"]',38.0,39.4];
+  if(t>=49.0&&t<51.2)return ['[data-esc]',49.0,50.4];
+  return null;
+}
+function heroRender(){
+  if(hMode!=='journey')return;
+  const t=Math.min(ht,HTOT),v=journeyView(t);
+  $('heroProgress').style.width=Math.min(100,t/HTOT*100)+'%';$('heroBar').setAttribute('aria-valuenow',Math.round(t));$('heroBar').setAttribute('aria-valuetext',fmtT(t)+' trên '+fmtT(HTOT));
+  $('heroClock').textContent=fmtT(t)+' / '+fmtT(HTOT);$('filmTime').textContent=clockOf(t);
+  const wq=[ ...v.html.matchAll(/style="opacity:[^"]*"/g)].length;
+  const key=v.html.length+'|'+v.typed.length+'|'+JSON.stringify(v.S)+'|'+Math.round(t*12);
+  if(key!==hKey){hKey=key;
+    const log=$('cjLog'),nearEnd=true;log.innerHTML=v.html;log.scrollTop=log.scrollHeight;
+    $('cjSide').innerHTML=sidePanel(v.S);
+    const ci=$('composeText');ci.value=v.typed;ci.placeholder='Hỏi AgentFlow về doanh nghiệp…';ci.className=v.typed?'typing-in':'';
+    const hint=$('cjHint');hint.textContent=t>=SUMMARY_T+3?'Hết hành trình. Bấm “Tự thao tác” để thử như CEO.':'';
+  }
+  /* con trỏ chuột giả lập */
+  const cur=$('heroCursor'),host=$('heroBrowser'),ct=cursorTarget(t);
+  if(ct){const el=$('cjLog').querySelector(ct[0]);if(el){const hr=host.getBoundingClientRect(),br=el.getBoundingClientRect();hPos={x:br.left-hr.left+br.width*.6,y:br.top-hr.top+br.height*.6}}
+    if(hPos){const p=hease(hc((t-ct[1])/(ct[2]-ct[1]))),sx=hPos.x+160,sy=hPos.y+120;cur.style.opacity=1;cur.style.transform='translate('+(sx+(hPos.x-sx)*p)+'px,'+(sy+(hPos.y-sy)*p)+'px)';cur.classList.toggle('click',t>=ct[2]&&t<ct[2]+.4)}}
+  else cur.style.opacity=0;
+}
+function heroSeek(t,play){hMode='journey';setModeUI();ht=hc(t,0,HTOT+2.4);if(play!==undefined)hPlaying=play;hKey='';heroRender();$('heroPlay').textContent=hPlaying?'Ⅱ':'▶';$('heroPlay').setAttribute('aria-label',hPlaying?'Tạm dừng':'Phát')}
 function heroLoop(ts){if(!hLast)hLast=ts;const dt=Math.min(.1,(ts-hLast)/1000);hLast=ts;
-  if(hPlaying&&hVisible&&!document.hidden){ht+=dt;if(ht>=HTOT+2.4){ht=0;hKey=''}}
+  if(hMode==='journey'&&hPlaying&&hVisible&&!document.hidden){ht+=dt;if(ht>=HTOT+2.4){ht=0;hKey=''}}
   heroRender();requestAnimationFrame(heroLoop)}
+
+/* ---- chế độ 2: tự thao tác như CEO (trạng thái thật, widget bấm được) ---- */
+const INTENT=[['dt',/dashboard|chi tiet|khu vuc|bieu do|doanh thu theo/],['al',/canh bao|sla|ticket|tk-891|chu y|rui ro/],['tr',/tien do|pr-024|don mua|po-143|xu ly den dau|laptop/],['ap',/duyet|yeu cau|cho toi|phe duyet/],['kpi',/tinh hinh|kinh doanh|doanh thu|tong quan|tom tat|chi so/]];
+const GREET='Xin chào! Tôi là AgentFlow AI. Bạn có thể hỏi tình hình kinh doanh, duyệt yêu cầu, theo dõi tiến độ hoặc xem dashboard ngay trong cuộc chat này.';
+const CHIPS=[['kpi','Tình hình kinh doanh'],['ap','Có gì cần tôi duyệt?'],['tr','Tiến độ đơn mua PR-024'],['dt','Dashboard doanh thu'],['al','Cảnh báo cần chú ý']];
+function manRender(scroll){
+  const S=man.S,out=[ai(GREET,'')];
+  man.log.forEach((e,i)=>{if(e.u)out.push(me(e.u));else if(e.typing)out.push(thinking(['AgentFlow AI đang tổng hợp…'],1,false));else out.push(ai(e.t||'',e.w?W[e.w](S,1,false):''))});
+  const log=$('cjLog');log.innerHTML=out.join('');if(scroll)log.scrollTop=log.scrollHeight;
+  $('cjSide').innerHTML=sidePanel(S);
+  $('cjChips').innerHTML=CHIPS.map(([k,l])=>'<button type="button" data-ask="'+k+'">'+l+'</button>').join('');
+}
+function manAsk(text,forceKey){
+  if(!text.trim())return;man.log.push({u:text});man.log.push({typing:1});manRender(true);
+  const v=String(text).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+  let key=forceKey;if(!key){const m=INTENT.find(([k,re])=>re.test(v));key=m&&m[0]}
+  setTimeout(()=>{man.log=man.log.filter(e=>!e.typing);
+    if(!key){man.log.push({t:'Bản demo này hiểu các câu hỏi về tình hình kinh doanh, yêu cầu cần duyệt, tiến độ PR-024, dashboard doanh thu và cảnh báo. Hãy thử một gợi ý bên dưới.'})}
+    else{const T=TURNS.find(x=>x.k===key);man.log.push({t:T.a,w:key})}
+    manRender(true)},REDUCE_H?0:650);
+}
+function setModeUI(){document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===hMode));const c=$('heroBrowser');c.classList.toggle('manual',hMode==='manual');
+  const ci=$('composeText');ci.readOnly=hMode!=='manual';$('cjChips').style.display=hMode==='manual'?'flex':'none';$('heroBar').style.display=hMode==='manual'?'none':'';$('heroPlay').style.display=$('heroReset').style.display=$('heroClock').style.display=hMode==='manual'?'none':'';$('heroCursor').style.opacity=0;
+  $('cjHint').textContent=hMode==='manual'?'Bạn đang là CEO: hãy chọn gợi ý, gõ câu hỏi hoặc bấm Duyệt trực tiếp trong khung chat.':''}
+function enterManual(){hMode='manual';hPlaying=false;man.S={ap:{PR:null,TRV:null,CTR:null},esc:false,per:'m'};man.log=[];$('filmTime').textContent=clockOf(0);$('composeText').value='';$('composeText').placeholder='Hỏi AgentFlow về doanh nghiệp…';setModeUI();manRender(true);$('composeText').blur()}
+document.addEventListener('click',e=>{const b=e.target.closest('#heroBrowser [data-mode]');if(b){if(b.dataset.mode==='manual')enterManual();else heroSeek(0,true);return}
+  if(hMode!=='manual'||!e.target.closest('#heroBrowser'))return;
+  const ask=e.target.closest('[data-ask]');if(ask){const k=ask.dataset.ask;manAsk(CHIPS.find(c=>c[0]===k)[1],k);return}
+  const S=man.S;
+  const a=e.target.closest('[data-ap]');if(a){S.ap[a.dataset.ap]='ok';man.log.push({t:a.dataset.ap==='PR'?FOLLOW.ap:'Đã duyệt yêu cầu. Quyết định đã được ghi vào nhật ký kiểm toán.'});manRender(true);return}
+  const r=e.target.closest('[data-rj]');if(r){S.ap[r.dataset.rj]='no';man.log.push({t:FOLLOW.rj});manRender(true);return}
+  if(e.target.closest('[data-esc]')&&!e.target.closest('[data-esc-no]')){S.esc=true;man.log.push({t:FOLLOW.esc});manRender(true);return}
+  const p=e.target.closest('[data-per]');if(p){S.per=p.dataset.per;manRender(false)}});
+$('composeText').addEventListener('keydown',e=>{if(e.key==='Enter'&&hMode==='manual'){e.preventDefault();const v=$('composeText').value;$('composeText').value='';manAsk(v)}});
+$('cjSend').addEventListener('click',()=>{if(hMode!=='manual'){enterManual();return}const v=$('composeText').value;$('composeText').value='';manAsk(v)});
+/* điều khiển video */
 $('heroPlay').onclick=()=>{hPlaying=!hPlaying;if(hPlaying&&ht>=HTOT)ht=0;heroSeek(ht)};
 $('heroReset').onclick=()=>heroSeek(0,true);
-$('storyTabs').onclick=e=>{const b=e.target.closest('[data-scene]');if(b)heroSeek(+b.dataset.scene*HD+.1,true)};
 $('heroBar').addEventListener('click',e=>{const r=$('heroBar').getBoundingClientRect();heroSeek((e.clientX-r.left)/r.width*HTOT)});
 $('heroBar').addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();heroSeek(ht+(k==='ArrowRight'?5:-5))}else if(k==='Home'){e.preventDefault();heroSeek(0)}else if(k==='End'){e.preventDefault();heroSeek(HTOT-.1)}else if(k===' '||k==='Enter'){e.preventDefault();$('heroPlay').click()}});
 new IntersectionObserver(es=>{hVisible=es[0].isIntersecting},{threshold:.15}).observe($('heroBrowser'));
-if(!hPlaying)ht=12;
+if(!hPlaying)ht=SUMMARY_T+3;
 const qt=new URLSearchParams(location.search).get('t');if(qt!==null){ht=+qt;hPlaying=false}
-$('heroPlay').textContent=hPlaying?'Ⅱ':'▶';
+if(new URLSearchParams(location.search).get('mode')==='manual')enterManual();
+$('heroPlay').textContent=hPlaying?'Ⅱ':'▶';setModeUI();
 requestAnimationFrame(heroLoop);
+$('cjLog').addEventListener('click',()=>{if(hMode==='journey'&&hPlaying){hPlaying=false;$('heroPlay').textContent='▶';$('heroPlay').setAttribute('aria-label','Phát')}});
 
 const appVisuals={"CRM": ["Pipeline cơ hội", "Tiềm năng", "Báo giá", "Đàm phán", "95 triệu", "180 triệu", "420 triệu"], "SAL": ["Order-to-cash", "Báo giá", "Đơn bán", "Giao hàng", "QT-018", "SO-018", "DO-018"], "SVD": ["SLA monitor", "Phản hồi", "Đang xử lý", "Cảnh báo", "12 phút", "46 phút", "30 phút"], "PUR": ["Procure-to-pay", "Đề nghị mua", "Duyệt ngân sách", "Đơn mua", "PR-024", "180 triệu", "PO-143"], "INV": ["Quản lý tồn kho", "Kho HCM", "Kho HN", "Tồn khả dụng", "6 laptop", "18 màn hình", "Theo vị trí"], "LOG": ["Theo dõi vận đơn", "Lấy hàng", "Vận chuyển", "Giao nhận", "08:30", "14:20", "Chờ POD"], "MFG": ["Lệnh sản xuất MO-041", "Xuất vật tư", "Gia công", "Kiểm tra QC", "BOM", "WIP · 62%", "Chờ QC"], "ACC": ["Đối chiếu 3 chiều", "Purchase order", "Goods receipt", "Invoice", "PO-143", "GR-028", "VB-331"], "BUD": ["Kiểm soát ngân sách IT", "Ngân sách", "Cam kết & chi", "Khả dụng", "1,2 tỷ", "780 triệu", "420 triệu"], "AST": ["Vòng đời tài sản", "Tiếp nhận", "Bàn giao", "Bảo trì", "LT-2041", "IT → HR", "Lịch bảo trì"], "CTR": ["Vòng đời hợp đồng", "Soạn thảo", "Phê duyệt", "Gia hạn", "CTR-208", "Điều khoản", "Còn 7 ngày"], "HRM": ["Onboarding Nguyễn Anh", "Hồ sơ", "Cấp tài sản", "Đào tạo", "Đã tạo", "Chờ laptop", "05/12"], "PRJ": ["Milestones · ERP rollout", "Thiết kế", "Triển khai", "UAT", "100%", "85%", "76%"], "OFF": ["Approval inbox", "Đề nghị mua", "Công tác", "Hành chính", "PR-024", "TRV-011", "ADM-208"], "KMS": ["Kho tri thức", "Chính sách", "Hướng dẫn", "Quy trình", "v2.4", "v1.9", "v3.1"], "BI": ["Báo cáo điều hành", "Doanh thu", "Thu hồi công nợ", "Mục tiêu", "24,8 tỷ", "91%", "25 tỷ"], "PTL": ["Cổng tự phục vụ", "Nhân viên", "Nhà cung cấp", "Khách hàng", "ESS-108", "VND-019", "Tra cứu"]};
 function professionalVisual(code){let v=appVisuals[code];let specialized='';if(code==='CRM'){specialized=`<div class="pv-kanban">${[1,2,3].map((k,i)=>`<div><small>${v[k]}</small><article><b>${['Dịch vụ định kỳ','Nâng cấp hạ tầng','Hợp đồng phân phối'][i]}</b><span>${v[k+3]}</span><div class="pv-person"><i>${['A','L','M'][i]}</i>${['An','Lan','Minh'][i]}</div></article></div>`).join('')}</div>`}else if(code==='ACC'){specialized=`<div class="pv-docs">${[1,2,3].map(k=>`<div>${appMark(k===1?'PUR':k===2?'INV':'ACC',true)}<small>${v[k]}</small><b>${v[k+3]}</b><span>12 × 15.000.000 ₫</span></div>`).join('')}</div><div class="pv-ok">✓ Dữ liệu mẫu khớp số lượng và giá trị · Chờ xác nhận</div>`}else if(code==='BUD'||code==='BI'||code==='PRJ'||code==='MFG'||code==='INV'){specialized=`<div class="pv-bars">${[1,2,3].map((k,i)=>`<div><span>${v[k]}</span><div><i style="width:${(code==='BUD'?[100,65,35]:code==='PRJ'?[100,85,76]:code==='MFG'?[100,62,12]:[85,64,48])[i]}%"></i></div><b>${v[k+3]}</b></div>`).join('')}</div>`}else{specialized=`<div class="pv-process">${[1,2,3].map((k,i)=>`<div><span class="pv-num ${i===0?'done':i===1?'active':''}">${i===0?'✓':i+1}</span><b>${v[k]}</b><small>${v[k+3]}</small></div>`).join('')}</div>`}return `<div class="pv"><div class="pv-heading"><b>${v[0]}</b><span>Workspace / ${code}</span></div>${specialized}</div>`}
