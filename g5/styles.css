@@ -781,3 +781,70 @@ body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;-webk
 @media(max-width:640px){.role-tabs{grid-template-columns:1fr 1fr}.role-panel{padding:18px}.fgrid{grid-template-columns:1fr}.msearch input{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{scroll-behavior:auto!important}}
 @media(max-width:700px){.navright>.button:not(.mobile){display:none}.navright .mobile{display:inline-flex}.brand img{height:22px}}
+
+/* ===== Vì sao AgentFlow (3 cột, isometric nét mảnh) ===== */
+.why2{background:#fff;padding:72px 0 64px;border-bottom:1px solid #eef1f9}
+.why2 .wh{max-width:760px;margin:0 0 36px}.why2 .wh h2{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.035em;color:#0b1020}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr)}
+.wy{padding:8px 34px 10px;border-left:1px solid #e3e8f4}.wy:first-child{border-left:0;padding-left:0}.wy:last-child{padding-right:0}
+.wfig{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:#9aa5bb}
+.wy svg{display:block;width:100%;max-width:330px;height:auto;margin:14px auto 26px;overflow:visible}
+.wy svg polygon{stroke:#001AAD;stroke-opacity:.45;stroke-width:1;stroke-linejoin:round}
+.wy svg .tp{fill:#fff}.wy svg .lf{fill:#f6f8ff}.wy svg .rt{fill:#edf2ff}
+.wy svg .tp.hot{fill:#f2fbff;stroke:#10CBFF;stroke-opacity:.9}
+.wy svg .spk{fill:#10CBFF}.wy svg .hd{fill:none;stroke:#001AAD;stroke-opacity:.5;stroke-width:1.2}
+.wy svg g{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.wy:hover .ly{transform:translateY(calc(var(--i) * -7px))}
+.wy:hover .cb.ag{transform:translateY(-14px)}
+.wy:hover .sl{transform:translateX(calc(var(--i) * 4px))}
+.wy h3{font-size:17px;font-weight:600;color:#171C2B;margin:0 0 8px}
+.wy p{font-size:15px;line-height:1.6;color:#5b6478;margin:0;max-width:330px}
+@media(max-width:900px){.wgrid{grid-template-columns:1fr}.wy,.wy:first-child,.wy:last-child{border-left:0;border-top:1px solid #e3e8f4;padding:24px 0}.wy:first-child{border-top:0}}
+@media(prefers-reduced-motion:reduce){.wy svg g{transition:none}}
+
+/* ===== Triển khai (Cloud / On-premise / Hybrid) ===== */
+.dep{background:#fff;padding:84px 0}
+.dep .dh h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.04em;line-height:1.05;color:#0b1020}
+.dep .dh p{font-size:18px;color:#3b4660;margin:14px 0 0;max-width:540px}
+.dfa{display:grid;grid-template-columns:470px 1fr;align-items:center;margin-top:48px;position:relative}
+.dfa ol{list-style:none;margin:0;padding:0}
+.dfa li{display:flex;align-items:center;gap:16px;padding:20px 0;border-top:1px solid #e3e8f4;cursor:pointer;outline:none}.dfa li:first-child{border-top:0}
+.dfa li .t{flex:1}.dfa li b{display:block;font-size:26px;letter-spacing:-.02em;color:#171C2B;transition:color .3s}.dfa li small{font-size:14.5px;color:#5b6478}
+.dnd{width:46px;height:46px;border-radius:50%;background:#eef2ff;color:#001AAD;display:grid;place-items:center;box-shadow:0 0 0 6px #f6f8ff;transition:.3s;flex:none}
+.dnd svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dfa li.on b{color:#001AAD}.dfa li.on .dnd{background:#001AAD;color:#fff;box-shadow:0 0 0 6px #dfe6ff}
+.dfa li:focus-visible .dnd{outline:3px solid #10CBFF;outline-offset:3px}
+.dfa svg.dln{position:absolute;left:448px;top:0;height:100%;width:calc(100% - 448px - 340px);overflow:visible;pointer-events:none}
+.dfa svg.dln path{fill:none;stroke:#b9c7ff;stroke-width:1.6;transition:stroke .3s,stroke-width .3s}.dfa svg.dln path.on{stroke:#2347e0;stroke-width:2.4}
+.dfa svg.dln .pt{fill:#2347e0}.dfa svg.dln .halo{fill:#2347e0;opacity:.15}
+.dout{justify-self:end;width:340px}.dout b{display:block;font-size:40px;line-height:1.05;letter-spacing:-.035em;color:#2347e0}
+.dout p{margin:12px 0 0;color:#5b6478;font-size:15px;min-height:46px}
+.dchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.dchips span{font-size:12.5px;font-weight:600;color:#001AAD;background:#eef2ff;border-radius:99px;padding:5px 12px}
+.dthen{margin-top:56px;padding-top:26px;border-top:1px solid #e3e8f4}.dthen small{color:#5b6478;font-size:14px}
+.dthen div{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:8px}.dthen span{font-size:30px;letter-spacing:-.02em;color:#b7bfd0;transition:color .4s}.dthen span.on{color:#2347e0}
+@media(max-width:1000px){.dfa{grid-template-columns:1fr}.dfa svg.dln{display:none}.dout{justify-self:start;width:auto;margin-top:22px}.dthen span{font-size:22px}}
+.dthen div{justify-content:space-between;gap:6px 24px}
+.dout b.sw{animation:dkw .35s ease}@keyframes dkw{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Customer stories: cấu trúc case study mới + nền đáy không bị tối */
+.csroot{background:linear-gradient(180deg,#00128a 0%,#001AAD 45%,#2347e0 100%)}
+.cstag{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#10CBFF;margin-bottom:12px}
+.csh{font-size:clamp(24px,2.6vw,34px);line-height:1.2;letter-spacing:-.025em;color:#fff;margin:0 0 18px;max-width:540px;font-weight:600}
+.csroot blockquote{font-size:16px;line-height:1.55;font-weight:400;color:rgba(255,255,255,.88);border-left:2px solid #10CBFF;padding-left:16px;margin:0 0 22px}
+.csroot blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:13.5px;color:rgba(255,255,255,.7)}
+.csroot .pend{color:rgba(255,255,255,.6);font-style:italic}
+.csd{color:#171C2B}.csd.in{animation:csin .45s both}
+.css{padding:14px 20px;border-bottom:1px solid #eef1f9}.css:last-child{border:0}
+.css h5{margin:0 0 10px;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#001AAD}
+.csg{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}.csg small{display:block;font-size:11.5px;color:#7a879c}.csg b{font-size:14px;font-weight:600}
+.css ul{margin:0;padding-left:18px;font-size:14px;color:#2b3550;display:grid;gap:4px}
+.csks{display:grid;grid-template-columns:1fr 1fr;gap:10px}.csk{background:#f5f8ff;border-radius:12px;padding:10px 14px}.csk b{display:block;font-size:26px;letter-spacing:-.02em;color:#001AAD;line-height:1.1}.csk span{font-size:12.5px;color:#5b6478}
+.csd .pend{color:#9aa5bb;font-style:italic;font-weight:400}
+.cswm{font:700 18px Inter,sans-serif;letter-spacing:.02em;color:#171C2B;white-space:nowrap}.cst .cswm{color:#fff;font-size:15px}
+.cst{grid-template-columns:repeat(6,1fr)}
+
+/* Customer stories: khung ảnh cố định thay cho thẻ thông tin */
+.csd.csimg{aspect-ratio:4/3;padding:0;overflow:hidden;background:#0b1a6e;border-radius:18px}
+.csd.csimg img{display:block;width:100%;height:100%;object-fit:cover}
+.csph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(140deg,#eef3ff,#dbe5ff)}
+.csph img{height:48px!important;width:auto!important;object-fit:contain}.csph .cswm{font-size:28px}.csph small{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#7a879c}

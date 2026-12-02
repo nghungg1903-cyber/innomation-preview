@@ -1,0 +1,102 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>g5 · Đề xuất section Triển khai</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#001AAD;--cyan:#10CBFF;--ink:#171C2B;--mut:#5b6478;--line:#e3e8f4;--bg:#F7F9FF;--blue:#2347e0}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.5}button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.top div{max-width:1200px;margin:auto;padding:12px 24px;display:flex;gap:8px;align-items:center}.top b{margin-right:auto;color:var(--brand)}.top a{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.wrap{max-width:1200px;margin:auto;padding:0 24px}.intro{padding:40px 0 10px}.intro h1{font-size:30px;letter-spacing:-.03em;margin:0 0 8px}.intro p{color:var(--mut);max-width:760px;margin:0}
+.k{font:600 11.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.ver{border:1px solid var(--line);border-radius:22px;margin:30px 0;overflow:hidden;box-shadow:0 18px 40px -28px rgba(0,26,173,.3)}
+.vh{display:flex;gap:14px;align-items:flex-start;padding:16px 22px;border-bottom:1px solid var(--line);background:var(--bg)}.vh .tag{flex:none;width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800}.vh b{display:block;font-size:17px}.vh span{font-size:13.5px;color:var(--mut)}.vh .ref{margin-left:auto;flex:none;font:600 10.5px 'IBM Plex Mono';color:var(--blue);background:#e8eeff;border-radius:99px;padding:4px 10px}
+.vb{padding:48px 52px}.note{padding:12px 22px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}.note b{color:var(--ink)}
+.sh h2{font-size:44px;letter-spacing:-.04em;margin:0;line-height:1.05;color:#0b1020}.sh p{font-size:18px;color:#3b4660;margin:12px 0 0;max-width:520px}
+.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* A */
+.fa{display:grid;grid-template-columns:470px 1fr;align-items:center;margin-top:44px;position:relative}
+.fa ol{list-style:none;margin:0;padding:0}
+.fa li{display:flex;align-items:center;gap:16px;padding:20px 0;border-top:1px solid var(--line);cursor:pointer;transition:.3s}.fa li:first-child{border-top:0}
+.fa li .t{flex:1}.fa li b{display:block;font-size:26px;letter-spacing:-.02em;transition:.3s}.fa li small{font-size:14.5px;color:var(--mut)}
+.fa li .nd{width:44px;height:44px;border-radius:50%;background:#eef2ff;color:var(--brand);display:grid;place-items:center;box-shadow:0 0 0 6px #f6f8ff;transition:.3s;flex:none}
+.fa li.on b{color:var(--brand)}.fa li.on .nd{background:var(--brand);color:#fff;box-shadow:0 0 0 6px #dfe6ff}
+.fa svg.ln{position:absolute;left:448px;top:0;height:100%;width:calc(100% - 448px - 330px);overflow:visible;pointer-events:none}
+.fa svg.ln path{fill:none;stroke:#b9c7ff;stroke-width:1.6;transition:.3s}.fa svg.ln path.on{stroke:var(--blue);stroke-width:2.4}
+.fa .out{justify-self:end;width:330px}.fa .out b{display:block;font-size:40px;line-height:1.05;letter-spacing:-.035em;color:var(--blue)}.fa .out p{margin:12px 0 0;color:var(--mut);font-size:15px;min-height:46px}
+.fa .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{font-size:12.5px;font-weight:600;color:var(--brand);background:#eef2ff;border-radius:99px;padding:5px 12px}
+.fa .dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 6px rgba(35,71,224,.15)}
+.then{margin-top:52px;padding-top:26px;border-top:1px solid var(--line)}.then small{color:var(--mut);font-size:14px}.then div{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:8px}.then span{font-size:30px;letter-spacing:-.02em;color:#b7bfd0;transition:.4s}.then span.on{color:var(--blue)}
+/* B */
+.seg{display:inline-flex;gap:4px;padding:5px;border-radius:99px;background:#eef2ff;margin:30px 0 26px}.seg button{padding:10px 22px;border-radius:99px;font-weight:600;font-size:15px;color:#47536b}.seg button.on{background:var(--brand);color:#fff}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.zone{border:1.5px dashed #c9d6ff;border-radius:20px;padding:22px;min-height:290px;background:#fbfcff;position:relative}.zone h4{margin:0 0 4px;font-size:16px}.zone>small{color:var(--mut);font-size:13px}
+.zone.cust{border-color:#9db3ff;background:#f5f8ff}
+.slots{display:grid;gap:10px;margin-top:18px}
+.comp{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 8px 18px -14px rgba(0,26,173,.45);transition:.45s cubic-bezier(.2,.7,.2,1)}
+.comp i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#eef2ff;color:var(--brand);flex:none}.comp b{display:block;font-size:14.5px}.comp small{font-size:12.5px;color:var(--mut)}
+.comp.ai i{background:linear-gradient(135deg,#6D4BE0,#001AAD);color:#fff}
+.comp.gh{opacity:.25;border-style:dashed;box-shadow:none}
+.bcap{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+/* C */
+.cc3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.dc{border:1px solid var(--line);border-radius:20px;padding:24px;background:#fff;transition:.3s}.dc:hover{border-color:#9db3ff;box-shadow:0 20px 40px -26px rgba(0,26,173,.5);transform:translateY(-4px)}
+.dc .di{width:52px;height:52px;border-radius:14px;background:#eef2ff;color:var(--brand);display:grid;place-items:center}.dc .di .ic{width:28px;height:28px}
+.dc h4{margin:16px 0 4px;font-size:20px}.dc>p{margin:0;color:var(--mut);font-size:14.5px}
+.dc ul{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;font-size:14px}.dc li:before{content:"✓";color:#16a34a;font-weight:800;margin-right:8px}
+.dc .fit{margin-top:14px;font:600 11px 'IBM Plex Mono';color:var(--blue);letter-spacing:.04em;text-transform:uppercase}
+.band{margin-top:18px;border-radius:20px;background:linear-gradient(120deg,#001AAD,#2347e0);color:#fff;padding:24px 28px;display:flex;align-items:center;gap:26px}
+.band h4{margin:0;font-size:21px}.band p{margin:4px 0 0;color:rgba(255,255,255,.8);font-size:14.5px}
+.flow{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}.flow span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:9px 14px;font-weight:600;font-size:14px}.flow em{font-style:normal;color:var(--cyan)}
+@media(max-width:900px){.vb{padding:28px 20px}.fa{grid-template-columns:1fr}.fa svg.ln{display:none}.fa .out{justify-self:start;margin-top:20px}.zones,.cc3{grid-template-columns:1fr}.band{flex-direction:column;align-items:flex-start}.flow{margin-left:0;flex-wrap:wrap}}
+</style></head><body>
+<div class="top"><div><b>Đề xuất · Section Triển khai</b><a href="#A">A</a><a href="#B">B</a><a href="#C">C</a></div></div>
+<main class="wrap"><div class="intro"><div class="k">Đặt dưới AgentFlow Intelligence</div><h1>Section Triển khai: 3 phương án</h1><p>Nội dung theo Guideline mục 3.3: triển khai Cloud, On-premise, Hybrid; dữ liệu lưu tại Việt Nam; hỗ trợ model AI chạy nội bộ. Rê chuột hoặc bấm để thử tương tác.</p></div>
+
+<div class="ver" id="A"><div class="vh"><span class="tag">A</span><div><b>Ba cách triển khai hội tụ về một kết quả</b><span>Bố cục như reference: ba lựa chọn bên trái, đường cong hội tụ về "Dữ liệu trong tầm kiểm soát". Rê vào từng lựa chọn để đổi mô tả. Dòng dưới cùng liệt kê năng lực bảo mật, tự chạy lần lượt.</span></div><span class="ref">THEO REFERENCE</span></div>
+<div class="vb"><div class="sh"><h2>Triển khai theo cách của bạn.</h2><p>Chạy AgentFlow trên hạ tầng phù hợp với quy định và mức độ nhạy cảm dữ liệu của doanh nghiệp.</p></div>
+<div class="fa" id="fa"><ol>
+<li data-i="0" class="on"><div class="t"><b>Cloud</b><small>Khởi chạy nhanh, dữ liệu lưu tại Việt Nam.</small></div><span class="nd"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg></span></li>
+<li data-i="1"><div class="t"><b>On-premise</b><small>Cài trên hạ tầng của doanh nghiệp.</small></div><span class="nd"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg></span></li>
+<li data-i="2"><div class="t"><b>Hybrid</b><small>Dữ liệu nhạy cảm ở lại, phần còn lại trên cloud.</small></div><span class="nd"><svg class="ic" viewBox="0 0 24 24"><path d="M4 15h7"/><rect x="4" y="15" width="7" height="5" rx="1.5"/><path d="M13 13h5a3 3 0 0 0 .3-6 4.5 4.5 0 0 0-8.6 1"/><path d="M11 17.5h3a3 3 0 0 0 3-3V13"/></svg></span></li>
+</ol><svg class="ln" id="faLn" preserveAspectRatio="none"></svg>
+<div class="out"><b>Dữ liệu trong tầm kiểm soát</b><p id="faTxt"></p><div class="chips"><span class="chip">Dữ liệu tại Việt Nam</span><span class="chip">AI chạy nội bộ</span></div></div></div>
+<div class="then"><small>Kèm theo mọi phương án triển khai</small><div id="faThen"><span>Phân quyền</span><span>SSO</span><span>Audit log</span><span>Mã hóa dữ liệu</span><span>Private LLM</span><span>Sao lưu</span></div></div></div>
+<div class="note"><b>Hợp khi:</b> muốn giống reference, gọn, đọc nhanh. <b>Lưu ý:</b> các năng lực ở dòng dưới (SSO, mã hóa, sao lưu…) cần bạn xác nhận AgentFlow đã có trước khi công bố; Guideline hiện chỉ ghi rõ SSO và audit.</div></div>
+
+<div class="ver" id="B"><div class="vh"><span class="tag">B</span><div><b>Sơ đồ "cái gì nằm ở đâu"</b><span>Chọn Cloud, On-premise hoặc Hybrid; các khối Ứng dụng AgentFlow, Dữ liệu doanh nghiệp và Model AI tự di chuyển giữa hai vùng hạ tầng. Giải thích rõ nhất cho khối CNTT và cơ quan nhà nước.</span></div></div>
+<div class="vb"><div class="sh"><h2>Dữ liệu ở đâu, do bạn quyết định.</h2><p>Mỗi phương án triển khai cho biết rõ ứng dụng, dữ liệu và model AI chạy ở đâu.</p></div>
+<div class="seg" id="seg"><button class="on" data-m="cloud">Cloud</button><button data-m="onprem">On-premise</button><button data-m="hybrid">Hybrid</button></div>
+<div class="zones"><div class="zone"><h4>Cloud của Innomation</h4><small>Đặt tại Việt Nam</small><div class="slots" id="zA"></div></div><div class="zone cust"><h4>Hạ tầng của doanh nghiệp</h4><small>Máy chủ, trung tâm dữ liệu riêng</small><div class="slots" id="zB"></div></div></div>
+<div class="bcap" id="bcap"></div></div>
+<div class="note"><b>Hợp khi:</b> cần trả lời câu hỏi bảo mật ngay trên website. <b>Hạn chế:</b> kỹ thuật hơn, ít "marketing" hơn A.</div></div>
+
+<div class="ver" id="C"><div class="vh"><span class="tag">C</span><div><b>Ba thẻ so sánh + dải AI nội bộ</b><span>Ba thẻ cho Cloud, On-premise, Hybrid với điểm phù hợp và lợi ích; bên dưới là dải xanh nhấn mạnh AI chạy ngay trong hạ tầng doanh nghiệp, dữ liệu không ra ngoài.</span></div></div>
+<div class="vb"><div class="sh"><h2>Linh hoạt triển khai, an tâm dữ liệu.</h2></div>
+<div class="cc3">
+<div class="dc"><span class="di"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg></span><h4>Cloud</h4><p>Bắt đầu nhanh, không cần hạ tầng riêng.</p><ul><li>Dữ liệu lưu tại Việt Nam</li><li>Cập nhật phiên bản tự động</li><li>Mở rộng theo nhu cầu</li></ul><div class="fit">Phù hợp: doanh nghiệp muốn triển khai nhanh</div></div>
+<div class="dc"><span class="di"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg></span><h4>On-premise</h4><p>Cài trên máy chủ của doanh nghiệp.</p><ul><li>Dữ liệu không rời hạ tầng nội bộ</li><li>Kết nối hệ thống hiện hữu</li><li>Kiểm soát toàn bộ truy cập</li></ul><div class="fit">Phù hợp: cơ quan nhà nước, doanh nghiệp lớn</div></div>
+<div class="dc"><span class="di"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="15" width="7" height="5" rx="1.5"/><path d="M13 13h5a3 3 0 0 0 .3-6 4.5 4.5 0 0 0-8.6 1"/><path d="M11 17.5h3a3 3 0 0 0 3-3V13"/></svg></span><h4>Hybrid</h4><p>Kết hợp cloud và hạ tầng riêng.</p><ul><li>Dữ liệu nhạy cảm ở lại nội bộ</li><li>Ứng dụng chung chạy trên cloud</li><li>Chuyển dần theo lộ trình</li></ul><div class="fit">Phù hợp: tập đoàn nhiều đơn vị</div></div>
+</div>
+<div class="band"><div><h4>AI chạy ngay trong hạ tầng của bạn</h4><p>Hỗ trợ model AI nội bộ (private LLM). Dữ liệu không bị đưa ra ngoài.</p></div><div class="flow"><span>Dữ liệu doanh nghiệp</span><em>→</em><span>Private LLM</span><em>→</em><span>Agent</span></div></div></div>
+<div class="note"><b>Hợp khi:</b> muốn so sánh rõ từng phương án. <b>Lưu ý:</b> các gạch đầu dòng là đề xuất câu chữ, cần bạn duyệt trước khi dùng.</div></div>
+<p style="color:var(--mut);font-size:13px;padding-bottom:60px">Bản đề xuất, chưa áp dụng vào trang chính.</p>
+</main>
+<script>
+/* A */
+(function(){const fa=document.getElementById('fa'),ln=document.getElementById('faLn'),txt=document.getElementById('faTxt');
+ const T=['Khởi chạy trong thời gian ngắn trên cloud của Innomation, dữ liệu lưu trữ tại Việt Nam.','AgentFlow và model AI chạy trên máy chủ của doanh nghiệp. Dữ liệu không rời hạ tầng nội bộ.','Dữ liệu nhạy cảm ở lại hạ tầng nội bộ, các ứng dụng chung chạy trên cloud.'];
+ let cur=0;function draw(){const fr=fa.getBoundingClientRect(),lr=ln.getBoundingClientRect();if(!lr.width)return;ln.setAttribute('viewBox','0 0 '+lr.width+' '+lr.height);
+  const tx=lr.width,ty=lr.height/2;let s='';fa.querySelectorAll('li .nd').forEach((n,i)=>{const r=n.getBoundingClientRect(),y=r.top+r.height/2-lr.top,x=r.right-lr.left+4;s+='<path class="'+(i===cur?'on':'')+'" d="M'+x+' '+y+'C'+(x+tx*.45)+' '+y+' '+(tx*.55)+' '+ty+' '+tx+' '+ty+'"/>'});
+  s+='<circle cx="'+tx+'" cy="'+ty+'" r="6" fill="#2347e0"/><circle cx="'+tx+'" cy="'+ty+'" r="12" fill="#2347e0" opacity=".15"/>';ln.innerHTML=s}
+ function sel(i){cur=i;fa.querySelectorAll('li').forEach((l,j)=>l.classList.toggle('on',j===i));txt.textContent=T[i];draw()}
+ fa.querySelectorAll('li').forEach(l=>{l.onmouseenter=l.onclick=()=>sel(+l.dataset.i)});addEventListener('resize',draw);sel(0);
+ const th=[...document.querySelectorAll('#faThen span')];let k=0;setInterval(()=>{th.forEach((s,j)=>s.classList.toggle('on',j===k));k=(k+1)%th.length},1400)})();
+/* B */
+(function(){const C={app:['Ứng dụng AgentFlow','17 ứng dụng, workflow, phân quyền','<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'],data:['Dữ liệu doanh nghiệp','Chứng từ, master data, tệp đính kèm','<svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>'],ai:['Model AI','Agent, trợ lý, tìm kiếm ngữ nghĩa','✦']};
+ const M={cloud:{a:['app','data','ai'],b:[],cap:['Dữ liệu lưu tại Việt Nam','Không cần hạ tầng riêng']},onprem:{a:[],b:['app','data','ai'],cap:['Dữ liệu không rời hạ tầng nội bộ','Model AI chạy nội bộ (private LLM)']},hybrid:{a:['app'],b:['data','ai'],cap:['Dữ liệu nhạy cảm ở lại nội bộ','AI xử lý ngay tại chỗ']}};
+ const box=(k,g)=>'<div class="comp'+(k==='ai'?' ai':'')+(g?' gh':'')+'"><i>'+C[k][2]+'</i><div><b>'+C[k][0]+'</b><small>'+C[k][1]+'</small></div></div>';
+ function set(m){document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));const x=M[m];
+  document.getElementById('zA').innerHTML=x.a.map(k=>box(k)).join('')+(x.a.length?'':'<div class="comp gh"><i>·</i><div><b>Không sử dụng</b><small>Toàn bộ chạy tại doanh nghiệp</small></div></div>');
+  document.getElementById('zB').innerHTML=x.b.map(k=>box(k)).join('')+(x.b.length?'':'<div class="comp gh"><i>·</i><div><b>Không cần máy chủ riêng</b><small>Innomation vận hành hạ tầng</small></div></div>');
+  document.getElementById('bcap').innerHTML=x.cap.map(c=>'<span class="chip">✓ '+c+'</span>').join('')}
+ document.getElementById('seg').onclick=e=>{const b=e.target.closest('button');if(b)set(b.dataset.m)};set('cloud')})();
+</script></body></html>
