@@ -848,3 +848,37 @@ body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;-webk
 .csd.csimg img{display:block;width:100%;height:100%;object-fit:cover}
 .csph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(140deg,#eef3ff,#dbe5ff)}
 .csph img{height:48px!important;width:auto!important;object-fit:contain}.csph .cswm{font-size:28px}.csph small{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#7a879c}
+
+/* Why: hình minh họa mới (form, chuỗi bước, hub kết nối) */
+.wy svg .hd2{fill:#eef3ff;stroke:#001AAD;stroke-opacity:.35;stroke-width:1}
+.wy svg .slot{fill:none;stroke:#10CBFF;stroke-opacity:.8;stroke-dasharray:3 3}
+.wy svg .cur{fill:#0b1020;stroke:#fff;stroke-width:1}
+.wy svg .lnk{fill:none;stroke:#001AAD;stroke-opacity:.35;stroke-width:1.2;stroke-dasharray:4 4}
+.wy svg .ok{fill:none;stroke:#10CBFF;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wy svg text{font:600 10.5px 'IBM Plex Mono',monospace;fill:#001AAD;fill-opacity:.7;text-anchor:middle;letter-spacing:.06em}
+.wy svg .wdot{fill:#10CBFF;opacity:0;transition:opacity .3s}
+.wy:hover svg .wdot{opacity:1}
+.wy svg .drg{transform:translate(20px,-34px)}
+.wy:hover svg .drg{transform:none}
+.wy:hover .cb.ag{transform:translateY(-10px)}
+.wy:hover .hub{transform:translateY(-6px)}
+@media(prefers-reduced-motion:reduce){.wy svg .wdot{display:none}}
+
+/* Why v2: trợ lý AI + puzzle tích hợp */
+.wy svg .lt{stroke-opacity:.28}
+.wy svg .bu{fill:#eef3ff;stroke:#001AAD;stroke-opacity:.3;stroke-width:1}
+.wy svg .ba{fill:#f2fbff;stroke:#10CBFF;stroke-opacity:.85;stroke-width:1}
+.wy svg .dt{fill:#10CBFF;stroke:none}
+.wy svg .spk.sm{fill:#10CBFF}
+.wy svg .ps{stroke-width:.8}
+.wy svg .orbc{fill:#fff;stroke:#10CBFF;stroke-width:1.2}
+.wy svg .orb{animation:wbob 3s ease-in-out infinite}
+@keyframes wbob{50%{transform:translateY(-5px)}}
+.wy svg .typ{transition:none}
+.wy:hover svg .typ{animation:wtyp 1s ease-in-out infinite;animation-delay:calc(var(--k)*.15s)}
+@keyframes wtyp{30%{transform:translateY(-3px)}60%{transform:none}}
+.wy svg .pz{transform:translate(6px,-58px)}
+.wy:hover svg .pz{transform:none}
+@media(prefers-reduced-motion:reduce){.wy svg .orb,.wy:hover svg .typ{animation:none}}
+.wy svg .ovl{opacity:0;transition:opacity .15s}
+.wy:hover svg .ovl{opacity:1;transition:opacity .2s .45s}
