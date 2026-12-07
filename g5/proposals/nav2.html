@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Navigation – đề xuất</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#001AAD;--cyan:#10CBFF;--ink:#171C2B;--mute:#5b6478;--line:#e6ebf5}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef3ff,#f7f9ff 420px,#fff);width:1280px;min-height:820px;padding:24px 40px}
+.tag{display:inline-block;font:700 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#fff;background:var(--ink);padding:5px 10px;border-radius:6px;margin-bottom:18px}
+.bar{display:flex;align-items:center;height:66px;padding:0 14px 0 26px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px -18px rgba(0,26,173,.35)}
+.bar img{height:24px}
+.nav{display:flex;gap:4px;margin:0 auto}
+.nav a{font-size:15px;font-weight:500;padding:9px 14px;border-radius:999px;color:#2b3246;display:flex;align-items:center;gap:6px}
+.nav a.on{background:#eef1f8;color:var(--ink)}
+.nav a i{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.6}
+.nav a.on i{transform:rotate(-135deg) translate(-1px,-1px)}
+.rt{display:flex;align-items:center;gap:10px}
+.lang{font:600 12px 'IBM Plex Mono',monospace;color:var(--mute);padding:0 6px}
+.lang b{color:var(--blue)}
+.btn{height:44px;padding:0 20px;border-radius:999px;display:flex;align-items:center;font-size:14.5px;font-weight:600}
+.btn.o{border:1px solid #d5dcea;background:#fff}
+.btn.p{background:linear-gradient(135deg,#001AAD,#0a2bd0);color:#fff;box-shadow:0 8px 18px -8px rgba(0,26,173,.6)}
+.mm{margin:12px 0 0 230px;width:900px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -30px rgba(0,26,173,.35);display:grid;grid-template-columns:1.25fr .85fr 1fr;overflow:hidden}
+.col{padding:24px 22px}
+.col+.col{border-left:1px solid var(--line)}
+.h{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#8a92a6;margin-bottom:12px}
+.it{display:flex;gap:12px;padding:10px;border-radius:12px;margin:0 -10px}
+.it.on{background:#f3f6ff}
+.ic{width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center}
+.ic svg{width:20px;height:20px}
+.it b{display:block;font-size:15px;font-weight:650}
+.it span{display:block;font-size:12.5px;color:var(--mute);line-height:1.45;margin-top:2px}
+.st{display:inline-block;font:700 9.5px 'IBM Plex Mono',monospace;color:var(--blue);background:#e7edff;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:2px}
+.ln{font-size:14px;color:#2b3246;padding:7px 0;display:flex;align-items:center;gap:10px}
+.ln:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan)}
+.fc{background:linear-gradient(160deg,#001AAD,#0a2bd0 70%,#1e6bff);color:#fff;margin:14px;border-radius:16px;padding:22px;position:relative;overflow:hidden}
+.fc svg.b{position:absolute;right:-20px;bottom:-40px;height:190px;opacity:.35}
+.fc .h{color:#8feaff}
+.fc h4{font-size:20px;line-height:1.25;margin:6px 0 10px;letter-spacing:-.02em}
+.fc p{font-size:13px;color:#d8e4ff;line-height:1.5}
+.fc a{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:600;background:#fff;color:var(--blue);padding:9px 14px;border-radius:999px}
+.ft{grid-column:1/-1;border-top:1px solid var(--line);background:#f8faff;padding:13px 22px;display:flex;gap:22px;font-size:13px;color:var(--mute);align-items:center}
+.ft b{color:var(--ink);font-weight:600}
+.ft em{margin-left:auto;font-style:normal;color:var(--blue);font-weight:600}
+.ft span:before{content:"✓";color:#10a8e0;font-weight:800;margin-right:6px}
+
+.mm2{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -30px rgba(0,26,173,.35);padding:26px 26px 18px}
+.mmh{display:flex;align-items:center;gap:12px;padding:0 4px 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.mmh b{font-size:17px}.mmh span{font-size:13px;color:var(--mute)}
+.mmh .pl{font:700 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:var(--blue);background:#e7edff;padding:4px 8px;border-radius:6px}
+.mmh em{margin-left:auto;font-style:normal;font-size:13px;color:var(--mute)}
+.g5c{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.gh{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.gh i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none}
+.gh i svg{width:20px;height:20px}
+.gh b{display:block;font-size:15px;font-weight:700;line-height:1.2}
+.gh span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.gc .ap:last-of-type{margin-bottom:12px}.ap{display:flex;gap:10px;align-items:flex-start;padding:7px 0}
+.ap svg{width:30px;height:30px;flex:none}
+.ap b{display:block;font-size:13.5px;font-weight:600;line-height:1.3}
+.ap span{display:block;font-size:11.5px;color:var(--mute);line-height:1.35}
+.gc{display:flex;flex-direction:column}.gh span{white-space:nowrap}.gx{display:block;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
+.all{margin-top:20px;background:#f3f7ff;border-radius:14px;padding:13px 16px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mute)}
+.all i{width:32px;height:32px;border-radius:9px;background:var(--blue);display:grid;place-items:center}
+.all b{color:var(--blue);font-size:14px}
+.all em{margin-left:auto;font-style:normal;color:var(--blue);font-weight:600;font-size:14px}
+</style></head><body>
+<span class="tag">ĐỀ XUẤT v2 · AGENTFLOW LÀ NỀN TẢNG CHÍNH · 5 HỆ VẬN HÀNH</span>
+<div class="bar">
+ <img src="../../img/logo.png" alt="innomation">
+ <nav class="nav"><a class="on">Sản phẩm<i></i></a><a>Giải pháp<i></i></a><a>Bảng giá</a><a>Khách hàng</a><a>Tài nguyên<i></i></a></nav>
+ <div class="rt"><span class="lang"><b>VI</b> / EN</span><span class="btn o">Đăng nhập</span><span class="btn p">Đặt lịch Demo / Tư vấn</span></div>
+</div>
+<div class="mm2">
+ <div class="mmh"><span class="pl">PLATFORM</span><b>AgentFlow</b><span>Nền tảng AI vận hành doanh nghiệp: 5 hệ, 17 ứng dụng, chung một lõi dữ liệu</span><em>Cloud · On-premise · Hybrid</em></div>
+ <div class="g5c" id="g"></div>
+ <div class="all"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></i><b>Xem tất cả ứng dụng</b> – Bật/tắt từng ứng dụng theo phạm vi triển khai, mở rộng dần khi cần<em>Khám phá →</em></div>
+</div>
+<script src="logob.js"></script>
+<script>
+const A={CRM:['Khách hàng','Hành trình khách hàng & cơ hội'],SAL:['Bán hàng','Báo giá, đơn bán, giao hàng'],SVD:['Service Desk','Tiếp nhận yêu cầu, SLA'],PUR:['Mua hàng','Đề nghị mua, hỏi giá, đơn mua'],INV:['Kho hàng','Tồn kho, nhập xuất'],LOG:['Vận chuyển','Điều phối & giao nhận'],MFG:['Sản xuất','Định mức, lệnh SX, QC'],ACC:['Kế toán','Sổ cái, công nợ, hóa đơn'],BUD:['Ngân sách','Lập & kiểm soát chi'],AST:['Tài sản','Cấp phát, bảo trì'],CTR:['Hợp đồng','Soạn thảo, ký, theo dõi'],HRM:['Nhân sự','Hồ sơ, chấm công, lương'],PRJ:['Dự án','Công việc & nguồn lực'],OFF:['Văn phòng số','Tờ trình, lịch, phê duyệt'],KMS:['Tri thức','Quy trình, chính sách, tài liệu'],BI:['Báo cáo','Dashboard điều hành'],PTL:['Cổng thông tin','Tự phục vụ nhân viên, đối tác']};
+const G=[['Khách hàng','Doanh thu & CSKH','#1f5bff','#eaf0ff','M16 19v-1a4 4 0 0 0-8 0v1M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6',['CRM','SAL','SVD']],
+['Cung ứng','Mua hàng, kho, sản xuất','#0e9f8a','#e3f7f3','M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',['PUR','INV','LOG','MFG']],
+['Tài chính','Kế toán, ngân sách, tài sản','#7a4ff0','#f0ebff','M5 4h14v16H5zM8 8h8M8 12h3M13 12h3M8 16h3M13 16h3',['ACC','BUD','AST','CTR']],
+['Vận hành','Nhân sự, dự án, văn phòng','#e2557a','#fdebf0','M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 19a6 6 0 0 1 12 0M16 7h5M16 11h5M18 15h3',['HRM','PRJ','OFF']],
+['Tri thức','Tài liệu, báo cáo, cổng','#0b86c4','#e4f5ff','M4 19V5M4 19h16M8 15l3-4 3 2 5-6',['KMS','BI','PTL']]];
+document.getElementById('g').innerHTML=G.map(g=>`<div class="gc"><div class="gh"><i style="background:${g[3]}"><svg viewBox="0 0 24 24" fill="none" stroke="${g[2]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${g[4]}"/></svg></i><div><b>Hệ ${g[0]}</b><span>${g[1]}</span></div></div>${g[5].map(c=>`<div class="ap"><svg viewBox="0 0 96 96">${LOGOB[c]}</svg><div><b>${A[c][0]}</b><span>${A[c][1]}</span></div></div>`).join('')}<a class="gx" style="color:${g[2]}">Khám phá →</a></div>`).join('');
+</script>
+</body></html>

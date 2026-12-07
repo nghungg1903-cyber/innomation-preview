@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Navigation – đề xuất</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#001AAD;--cyan:#10CBFF;--ink:#171C2B;--mute:#5b6478;--line:#e6ebf5}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef3ff,#f7f9ff 420px,#fff);width:1280px;min-height:820px;padding:24px 40px}
+.tag{display:inline-block;font:700 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#fff;background:var(--ink);padding:5px 10px;border-radius:6px;margin-bottom:18px}
+.bar{display:flex;align-items:center;height:66px;padding:0 14px 0 26px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 30px -18px rgba(0,26,173,.35)}
+.bar img{height:24px}
+.nav{display:flex;gap:4px;margin:0 auto}
+.nav a{font-size:15px;font-weight:500;padding:9px 14px;border-radius:999px;color:#2b3246;display:flex;align-items:center;gap:6px}
+.nav a.on{background:#eef1f8;color:var(--ink)}
+.nav a i{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.6}
+.nav a.on i{transform:rotate(-135deg) translate(-1px,-1px)}
+.rt{display:flex;align-items:center;gap:10px}
+.lang{font:600 12px 'IBM Plex Mono',monospace;color:var(--mute);padding:0 6px}
+.lang b{color:var(--blue)}
+.btn{height:44px;padding:0 20px;border-radius:999px;display:flex;align-items:center;font-size:14.5px;font-weight:600}
+.btn.o{border:1px solid #d5dcea;background:#fff}
+.btn.p{background:linear-gradient(135deg,#001AAD,#0a2bd0);color:#fff;box-shadow:0 8px 18px -8px rgba(0,26,173,.6)}
+.mm{margin:12px 0 0 230px;width:900px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -30px rgba(0,26,173,.35);display:grid;grid-template-columns:1.25fr .85fr 1fr;overflow:hidden}
+.col{padding:24px 22px}
+.col+.col{border-left:1px solid var(--line)}
+.h{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#8a92a6;margin-bottom:12px}
+.it{display:flex;gap:12px;padding:10px;border-radius:12px;margin:0 -10px}
+.it.on{background:#f3f6ff}
+.ic{width:38px;height:38px;border-radius:10px;flex:none;display:grid;place-items:center}
+.ic svg{width:20px;height:20px}
+.it b{display:block;font-size:15px;font-weight:650}
+.it span{display:block;font-size:12.5px;color:var(--mute);line-height:1.45;margin-top:2px}
+.st{display:inline-block;font:700 9.5px 'IBM Plex Mono',monospace;color:var(--blue);background:#e7edff;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:2px}
+.ln{font-size:14px;color:#2b3246;padding:7px 0;display:flex;align-items:center;gap:10px}
+.ln:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan)}
+.fc{background:linear-gradient(160deg,#001AAD,#0a2bd0 70%,#1e6bff);color:#fff;margin:14px;border-radius:16px;padding:22px;position:relative;overflow:hidden}
+.fc svg.b{position:absolute;right:-20px;bottom:-40px;height:190px;opacity:.35}
+.fc .h{color:#8feaff}
+.fc h4{font-size:20px;line-height:1.25;margin:6px 0 10px;letter-spacing:-.02em}
+.fc p{font-size:13px;color:#d8e4ff;line-height:1.5}
+.fc a{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:600;background:#fff;color:var(--blue);padding:9px 14px;border-radius:999px}
+.ft{grid-column:1/-1;border-top:1px solid var(--line);background:#f8faff;padding:13px 22px;display:flex;gap:22px;font-size:13px;color:var(--mute);align-items:center}
+.ft b{color:var(--ink);font-weight:600}
+.ft em{margin-left:auto;font-style:normal;color:var(--blue);font-weight:600}
+.ft span:before{content:"✓";color:#10a8e0;font-weight:800;margin-right:6px}
+</style></head><body>
+<span class="tag">ĐỀ XUẤT · THANH ĐIỀU HƯỚNG TOÀN SITE + MEGA-MENU "SẢN PHẨM"</span>
+<div class="bar">
+ <img src="../../img/logo.png" alt="innomation">
+ <nav class="nav"><a class="on">Sản phẩm<i></i></a><a>Giải pháp<i></i></a><a>Bảng giá</a><a>Khách hàng</a><a>Tài nguyên<i></i></a></nav>
+ <div class="rt"><span class="lang"><b>VI</b> / EN</span><span class="btn o">Đăng nhập</span><span class="btn p">Đặt lịch Demo / Tư vấn</span></div>
+</div>
+<div class="mm">
+ <div class="col"><div class="h">Nền tảng</div>
+  <div class="it on"><div class="ic" style="background:#e7edff"><svg viewBox="0 0 24 24" fill="none" stroke="#001AAD" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 7.5l4 8.5M17 7.5l-4 8.5M7.2 6h9.6"/></svg></div><div><b>AgentFlow<em class="st">CHỦ LỰC</em></b><span>Nền tảng AI workflow: điều phối con người, dữ liệu, hệ thống và AI agent</span></div></div>
+  <div class="it"><div class="ic" style="background:#e3f8ff"><svg viewBox="0 0 24 24" fill="none" stroke="#0796c9" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></div><div><b>Ragify</b><span>Kho tri thức &amp; trợ lý ảo AI, mọi câu trả lời kèm trích dẫn nguồn</span></div></div>
+  <div class="it"><div class="ic" style="background:#eaf7f1"><svg viewBox="0 0 24 24" fill="none" stroke="#087b60" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M10 12h4M12 10l2 2-2 2"/></svg></div><div><b>AutoMatching</b><span>Đối chiếu hóa đơn, PO, biên nhận và hợp đồng trước khi thanh toán</span></div></div>
+  <div class="it"><div class="ic" style="background:#fff3e3"><svg viewBox="0 0 24 24" fill="none" stroke="#b86e00" stroke-width="2" stroke-linecap="round"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15h5"/></svg></div><div><b>AutoFlow</b><span>RPA kết hợp AI, tự động hóa tác vụ lặp lại trên web, desktop, email, Excel</span></div></div>
+ </div>
+ <div class="col"><div class="h">Năng lực AgentFlow</div>
+  <div class="ln">Thiết kế quy trình no-code</div><div class="ln">AI Agents</div><div class="ln">Phê duyệt &amp; SLA</div><div class="ln">Tích hợp API, MCP, RPA, SSO</div><div class="ln">Báo cáo &amp; Audit</div><div class="ln">Mẫu quy trình tùy biến</div>
+ </div>
+ <div class="fc"><svg class="b" viewBox="0 0 100 200"><path d="M62 4 L14 112 H50 L34 196 L90 78 H54 L78 4 Z" fill="none" stroke="#10CBFF" stroke-width="1.5"/></svg>
+  <div class="h">Nổi bật</div><h4>AgentFlow – một nền tảng cho toàn bộ vận hành</h4><p>CRM, HRM, WMS, Marketing và quản lý công việc trên cùng một lõi dữ liệu.</p><a>Xem bảng giá AgentFlow →</a></div>
+ <div class="ft"><b>Triển khai linh hoạt</b><span>Cloud · On-premise · Hybrid</span><span>Dữ liệu lưu tại Việt Nam</span><span>Hỗ trợ AI chạy nội bộ</span><em>Triển khai &amp; bảo mật →</em></div>
+</div>
+</body></html>
