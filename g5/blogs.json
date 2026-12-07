@@ -1,0 +1,32 @@
+[
+ {
+  "category": "resources",
+  "excerptEn": "Human-in-the-loop (HITL) is an operating model in which a person is a mandatory step within an automated process: AI or a system processes and proposes an output, and a human reviews, confirms, edits, or rejects it before the process continues, especially at sensitive steps.",
+  "excerptVi": "Human-in-the-loop (HITL, con người trong vòng lặp) là mô hình vận hành trong đó con người là một bước bắt buộc của quy trình tự động: AI hoặc hệ thống xử lý và đề xuất, con người xem xét, xác nhận, chỉnh sửa hoặc từ chối trước khi quy trình đi tiếp, nhất là ở những bước nhạy cảm.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/5f8bc8c6d7af51b6c1c449a11e8754da71887fa3-1440x810.png",
+  "publishedAt": null,
+  "slug": "what-is-human-in-the-loop-ai-automation-with-people-still-in-control",
+  "titleEn": "What Is Human-in-the-Loop? AI Automation With People Still in Control",
+  "titleVi": "Human-in-the-loop là gì? AI tự động hóa, con người vẫn kiểm soát"
+ },
+ {
+  "category": "resources",
+  "excerptEn": "RAG (Retrieval-Augmented Generation) is a technique that helps an AI model answer based on a business's own documents: the system finds content relevant to a question within a knowledge base, then feeds it to the model to generate an answer, optionally with source citations.",
+  "excerptVi": "RAG (Retrieval-Augmented Generation, tạo sinh tăng cường truy xuất) là kỹ thuật giúp mô hình AI trả lời dựa trên tài liệu của doanh nghiệp: hệ thống tìm các đoạn nội dung liên quan đến câu hỏi trong kho tri thức, rồi đưa chúng cho mô hình để tạo câu trả lời, có thể kèm trích dẫn nguồn.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/6bddf2f64226c1ffdcd0ff01de6b146c0828e268-1440x810.png",
+  "publishedAt": null,
+  "slug": "what-is-rag-how-ai-answers-using-your-company-s-documents",
+  "titleEn": "What Is RAG? How AI Answers Using Your Company's Documents",
+  "titleVi": "RAG là gì? Cách AI trả lời dựa trên tài liệu doanh nghiệp"
+ },
+ {
+  "category": "resources",
+  "excerptEn": "RPA (Robotic Process Automation) is a technology that uses software bots to mimic human actions on a computer—such as clicking, typing, and copying data between applications—so businesses can automatically carry out repetitive tasks according to clear, predefined rules without manual effort.",
+  "excerptVi": "RPA (Robotic Process Automation, tự động hóa quy trình bằng robot phần mềm) là công nghệ dùng bot phần mềm mô phỏng thao tác của con người trên máy tính, như nhấp chuột, nhập liệu, sao chép dữ liệu giữa các ứng dụng, để tự động thực hiện các tác vụ lặp lại theo quy tắc rõ ràng.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/ddfc1117ab1601d331d547cd7efed2b82ea2ed23-1440x810.png",
+  "publishedAt": null,
+  "slug": "what-is-rpa-how-is-it-different-from-workflow-automation",
+  "titleEn": "What Is RPA? How Is It Different From Workflow Automation?",
+  "titleVi": "RPA là gì? Khác gì Workflow Automation"
+ }
+]

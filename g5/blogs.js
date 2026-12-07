@@ -1,0 +1,12 @@
+/* Blog: 3 bài Insight mới nhất (snapshot từ Sanity trong blogs.json, cập nhật bằng tools/update_blogs.py) */
+(function(){const host=document.getElementById('blogGrid');if(!host)return;
+  const base=new URL('.',document.currentScript.src);
+  const LAB={news:'Tin tức',resources:'Kiến thức',story:'Câu chuyện khách hàng'};
+  const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  fetch(new URL('blogs.json',base)).then(r=>r.json()).then(list=>{
+    host.innerHTML=list.map(p=>{const href='https://innomation.vn/insight/'+encodeURIComponent(p.slug);
+      const img=p.img?p.img+'?w=720&h=405&fit=crop&auto=format':'';
+      return '<a class="blgc" href="'+href+'" target="_blank" rel="noopener"><div class="blgi">'+(img?'<img src="'+img+'" alt="" loading="lazy">':'')+'</div>'+
+        '<div class="blgb"><small>'+esc(LAB[p.category]||'Insight')+'</small><h3>'+esc(p.titleVi||p.titleEn)+'</h3><p>'+esc(p.excerptVi||p.excerptEn)+'</p><span class="blgl">Đọc bài viết →</span></div></a>'}).join('')
+  }).catch(()=>{host.closest('section').hidden=true});
+})();

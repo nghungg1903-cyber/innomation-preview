@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CTA – phương án</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#001AAD;--cyan:#10CBFF;--ink:#171C2B;--mute:#5b6478;--line:#e3e8f4;--bg:#F7F9FF}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:#fff;color:var(--ink)}
+.v{padding:64px;width:1280px;margin:0 auto}
+.tag{display:inline-block;font:700 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#fff;background:var(--ink);padding:5px 10px;border-radius:6px;margin-bottom:28px}
+.mono{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:10px;font-size:15px;font-weight:600;border:1.5px solid transparent}
+.btn.w{background:#fff;color:var(--blue)}.btn.o{border-color:rgba(255,255,255,.5);color:#fff}
+.btn.bb{background:var(--blue);color:#fff}.btn.ob{border-color:#c9d3ee;color:var(--blue);background:#fff}
+/* A */
+.a{position:relative;overflow:hidden;border-radius:28px;padding:88px 72px;background:linear-gradient(120deg,#001AAD 0%,#0a2bd0 55%,#10a8ff 120%);color:#fff;text-align:center}
+.a .bolt{position:absolute;height:520px;opacity:.55}
+.a .b1{right:-40px;top:-90px;transform:rotate(8deg)}.a .b2{left:-60px;bottom:-230px;height:420px;opacity:.07}
+.a .bo{position:absolute;right:120px;bottom:-120px;height:300px;opacity:.9}
+.a .mono{color:#8feaff}
+.a h2{font-size:56px;letter-spacing:-.04em;line-height:1.05;margin:14px auto 16px;max-width:760px}
+.a p{font-size:18px;color:#d8e4ff;max-width:560px;margin:0 auto 32px}
+.a .row{display:flex;gap:12px;justify-content:center}
+.a .chips{display:flex;gap:10px;justify-content:center;margin-top:34px;font-size:13px;color:#d8e4ff}
+.a .chips span{padding:7px 12px;border:1px solid rgba(255,255,255,.22);border-radius:99px}
+/* B */
+.b{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border-radius:28px;overflow:hidden;border:1px solid #e3e8f4;box-shadow:0 30px 60px -40px rgba(0,26,173,.35)}
+.b .l{padding:56px 52px;background:linear-gradient(160deg,#001AAD,#0a2bd0);color:#fff;position:relative;overflow:hidden}
+.b .l .bolt{position:absolute;right:-50px;bottom:-90px;height:380px;opacity:.5}
+.b .l .mono{color:#8feaff}
+.b h2{font-size:42px;letter-spacing:-.035em;line-height:1.1;margin:12px 0 14px}
+.b .l p{color:#d8e4ff;font-size:16px;line-height:1.6;max-width:420px}
+.b ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.b li{display:flex;gap:12px;align-items:center;font-size:15px}
+.b li i{width:22px;height:22px;border-radius:6px;background:var(--cyan);color:#00163D;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.b .ct{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);display:flex;gap:28px;font-size:14px;color:#d8e4ff}
+.b .ct b{display:block;color:#fff;font-size:16px;margin-top:3px}
+.b .r{padding:48px 44px;background:#fff}
+.b .r h3{font-size:22px;font-weight:700;margin:6px 0 22px}
+.b .r .mono{color:var(--blue)}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f label{display:block;font-size:13px;font-weight:600;color:#2b3246}
+.f .in{margin-top:6px;height:46px;border:1px solid #d5deef;border-radius:10px;background:#fbfcff;padding:0 14px;display:flex;align-items:center;font-size:14px;color:#9aa3b8}
+.f .full{grid-column:1/-1}
+.f .sel{justify-content:space-between}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pills span{font-size:13px;padding:7px 12px;border:1px solid #d5deef;border-radius:99px;color:#2b3246}.pills span.on{border-color:var(--blue);background:#eef2ff;color:var(--blue);font-weight:600}
+.b .r .btn{width:100%;justify-content:center;margin-top:22px}
+.b .r small{display:block;text-align:center;margin-top:12px;font-size:12px;color:#8a92a6}
+/* C */
+.c{position:relative;border-radius:28px;padding:80px 72px 64px;background:radial-gradient(900px 380px at 50% 0%,#E6EEFF,#F7F9FF 60%,#fff);border:1px solid #e3e8f4;text-align:center;overflow:hidden}
+.c .bolt{position:absolute;left:50%;top:-60px;height:170px;transform:translateX(-50%);opacity:.1}
+.c .mono{color:var(--blue)}
+.c h2{font-size:52px;letter-spacing:-.04em;line-height:1.06;margin:14px 0 14px}
+.c h2 em{font-style:normal;color:var(--blue)}
+.c p{font-size:17px;color:var(--mute);margin-bottom:32px}
+.ask{max-width:760px;margin:0 auto;background:#fff;border:1.5px solid #cdd7f2;border-radius:18px;padding:10px 10px 10px 22px;display:flex;align-items:center;gap:14px;box-shadow:0 24px 50px -30px rgba(0,26,173,.4)}
+.ask .sp{width:30px;height:30px;border-radius:50%;background:#eaf8ff;color:var(--cyan);display:grid;place-items:center;font-size:16px;flex:none}
+.ask>span:nth-child(2){flex:1;text-align:left;font-size:16px;color:#2b3246}
+.ask u{text-decoration:none;border-right:2px solid var(--blue);padding-right:2px}
+.c .ex{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.c .ex span{font-size:13.5px;padding:8px 14px;border-radius:99px;background:#fff;border:1px solid #dfe5f5;color:#2b3246}
+.c .ft{display:flex;justify-content:center;gap:28px;margin-top:40px;font-size:14px;color:var(--mute)}
+.c .ft b{color:var(--ink)}
+</style></head><body>
+
+<section class="v" id="A"><span class="tag">PHƯƠNG ÁN A · DẢI GRADIENT, HỌA TIẾT TIA SÉT</span>
+<div class="a">
+<svg class="bolt b1" viewBox="0 0 100 200" aria-hidden="true"><path d="M62 4 L14 112 H50 L34 196 L90 78 H54 L78 4 Z" fill="none" stroke="#10CBFF" stroke-width="1.2"/></svg><svg class="bolt b2" viewBox="0 0 100 200" aria-hidden="true"><path d="M62 4 L14 112 H50 L34 196 L90 78 H54 L78 4 Z" fill="#fff"/></svg>
+<div class="mono">Let's build your connected enterprise</div>
+<h2>Sẵn sàng đưa AgentFlow vào vận hành?</h2>
+<p>Trao đổi với Innomation về quy trình ưu tiên. Chúng tôi đề xuất phạm vi và lộ trình phù hợp.</p>
+<div class="row"><span class="btn w">Đặt lịch Demo / Tư vấn →</span><span class="btn o">Xem quy trình mẫu</span></div>
+<div class="chips"><span>Cloud · On-premise · Hybrid</span><span>Dữ liệu lưu tại Việt Nam</span><span>Hỗ trợ AI chạy nội bộ</span></div>
+</div></section>
+
+<section class="v" id="B"><span class="tag">PHƯƠNG ÁN B · CHIA ĐÔI, KÈM FORM ĐẶT LỊCH</span>
+<div class="b">
+<div class="l"><svg class="bolt " viewBox="0 0 100 200" aria-hidden="true"><path d="M62 4 L14 112 H50 L34 196 L90 78 H54 L78 4 Z" fill="none" stroke="#10CBFF" stroke-width="1.2"/></svg>
+<div class="mono">Let's build your connected enterprise</div>
+<h2>Sẵn sàng thử AgentFlow?</h2>
+<p>Chia sẻ quy trình doanh nghiệp đang muốn cải thiện. Đội ngũ Innomation sẽ liên hệ để demo theo đúng nghiệp vụ.</p>
+<ul><li><i>✓</i>Demo trên quy trình thực tế của doanh nghiệp</li><li><i>✓</i>Triển khai Cloud, On-premise hoặc Hybrid</li><li><i>✓</i>Dữ liệu lưu tại Việt Nam, hỗ trợ AI chạy nội bộ</li></ul>
+<div class="ct"><div>Điện thoại<b>028 7309 9009</b></div><div>Email<b>sales@innomation.vn</b></div></div>
+</div>
+<div class="r"><div class="mono">Đặt lịch Demo / Tư vấn</div><h3>Thông tin liên hệ</h3>
+<div class="f">
+<label>Họ và tên<div class="in">Nguyễn Văn A</div></label>
+<label>Công ty<div class="in">Tên doanh nghiệp</div></label>
+<label>Email công việc<div class="in">ten@congty.vn</div></label>
+<label>Số điện thoại<div class="in">09xx xxx xxx</div></label>
+<label class="full">Quan tâm đến<div class="pills"><span class="on">AgentFlow</span><span>Ragify</span><span>AutoMatching</span><span>AutoFlow</span></div></label>
+</div>
+<span class="btn bb">Đặt lịch Demo / Tư vấn →</span>
+<small>Chúng tôi phản hồi trong giờ làm việc.</small>
+</div>
+</div></section>
+
+<section class="v" id="C"><span class="tag">PHƯƠNG ÁN C · NỀN SÁNG, Ô HỎI AI</span>
+<div class="c"><svg class="bolt " viewBox="0 0 100 200" aria-hidden="true"><path d="M62 4 L14 112 H50 L34 196 L90 78 H54 L78 4 Z" fill="#10CBFF"/></svg>
+<div class="mono">Let's build your connected enterprise</div>
+<h2>Quy trình nào bạn muốn <em>tự động hóa?</em></h2>
+<p>Mô tả nhu cầu, chúng tôi chuẩn bị bản demo trên đúng nghiệp vụ của doanh nghiệp.</p>
+<div class="ask"><span class="sp">✦</span><span><u>Duyệt đề nghị mua hàng qua 3 cấp, đối chiếu với PO</u></span><span class="btn bb" style="flex:none">Đặt lịch Demo / Tư vấn →</span></div>
+<div class="ex"><span>Duyệt mua hàng</span><span>Đối chiếu hóa đơn</span><span>Onboarding nhân sự</span><span>Hỏi đáp tài liệu nội bộ</span></div>
+<div class="ft"><span>Điện thoại <b>028 7309 9009</b></span><span>Email <b>sales@innomation.vn</b></span></div>
+</div></section>
+
+<script>if(location.hash){document.querySelectorAll('section.v').forEach(x=>{if('#'+x.id!==location.hash)x.remove()})}</script>
+</body></html>
