@@ -882,3 +882,35 @@ body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;-webk
 @media(prefers-reduced-motion:reduce){.wy svg .orb,.wy:hover svg .typ{animation:none}}
 .wy svg .ovl{opacity:0;transition:opacity .15s}
 .wy:hover svg .ovl{opacity:1;transition:opacity .2s .45s}
+
+/* Implementation journey · PA C: bậc thang + đường đi */
+#implementation .journey-heading h2 em{font-style:normal;color:#001AAD}
+.ijstage{position:relative;margin-top:40px;background:linear-gradient(180deg,#fff,#F7F9FF);border:1px solid #e6ebf8;border-radius:24px;padding:56px 40px 32px}
+.ijtrack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.ijtrack path{fill:none;stroke:#10CBFF;stroke-width:1.6;stroke-dasharray:5 5;stroke-dashoffset:0}
+.ijtrack circle{fill:#fff;stroke:#10CBFF;stroke-width:2}.ijtrack circle.f{fill:#10CBFF}
+.ijstage.in .ijtrack path{animation:ijdash 1.2s linear infinite}
+@keyframes ijdash{to{stroke-dashoffset:-20}}
+.ijsteps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.ijarea{height:280px;display:flex;align-items:flex-end}
+.ijcard{width:100%;border:1px solid #dfe5f5;background:#fff;border-radius:16px;padding:18px 20px}
+.ijcard.s1{height:120px}.ijcard.s2{height:168px}.ijcard.s3{height:222px}.ijcard.s4{height:280px}
+.ijm{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8a92a6}
+.ijcard h3{font-size:19px;font-weight:600;line-height:1.3;margin:6px 0 0;color:#171C2B}
+.ijcard small{display:block;margin-top:6px;font-size:13px;color:#5b6478}
+.ijcard.hot{border-color:rgba(16,203,255,.7);background:linear-gradient(180deg,rgba(16,203,255,.16),rgba(0,26,173,.05) 70%,#fff);box-shadow:0 24px 40px -26px rgba(0,26,173,.45)}
+.ijcard.top{background:linear-gradient(180deg,rgba(0,26,173,.94),rgba(16,203,255,.88));border-color:transparent}
+.ijcard.top h3{color:#fff}.ijcard.top .ijm{color:rgba(255,255,255,.75)}.ijcard.top small{color:rgba(255,255,255,.85)}
+.ijrole{margin:18px 0 0;font-size:15.5px;line-height:1.6;color:#2b3246}.ijrole span{color:#5b6478}
+.ijbr{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}
+.ijbr i{display:block;height:12px;border:1.5px solid #c9d3ee;border-top:0;border-radius:0 0 8px 8px}
+.ijbr span{display:block;margin-top:10px;text-align:center;font-size:14px;color:#5b6478}
+.ijbr .hb i{border-color:#10CBFF}.ijbr .hb span{color:#171C2B;font-weight:600}
+@media(max-width:900px){
+  .ijstage{padding:24px 18px}.ijtrack{display:none}
+  .ijsteps{grid-template-columns:1fr;gap:18px}
+  .ijarea{height:auto}.ijcard.s1,.ijcard.s2,.ijcard.s3,.ijcard.s4{height:auto}
+  .ijrole{margin-top:10px}
+  .ijbr{grid-template-columns:1fr;gap:10px}.ijbr i{display:none}.ijbr span{text-align:left;margin:0}
+}
+@media(prefers-reduced-motion:reduce){.ijstage.in .ijtrack path{animation:none}}
