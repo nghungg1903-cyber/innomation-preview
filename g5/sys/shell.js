@@ -7,7 +7,7 @@ function shell(o){
   document.body.prepend(h);
   const f=document.createElement('footer');f.className='ftr';
   f.innerHTML=`<div class="wrap"><div class="g"><div><a href="${R}"><img src="${R}img/logo.png" style="height:24px" alt="innomation"></a><p style="margin-top:12px">The trusted partner in Automation Solution</p></div>
-  <div><h6>Sản phẩm</h6><a href="${R}khach-hang/">Hệ Khách hàng</a><a href="${R}cung-ung/">Hệ Cung ứng</a><a href="${R}#ecosystem">Hệ Tài chính</a><a href="${R}#ecosystem">Hệ Vận hành</a><a href="${R}#ecosystem">Hệ Tri thức</a></div>
+  <div><h6>Sản phẩm</h6><a href="${R}khach-hang/">Hệ Khách hàng</a><a href="${R}cung-ung/">Hệ Cung ứng</a><a href="${R}tai-chinh/">Hệ Tài chính</a><a href="${R}#ecosystem">Hệ Vận hành</a><a href="${R}#ecosystem">Hệ Tri thức</a></div>
   <div><h6>Giải pháp</h6><a href="${R}#platform">Nền tảng AgentFlow</a><a href="${R}#ai">AI Agent</a><a href="${R}#deployment">Triển khai & bảo mật</a></div>
   <div><h6>Tài nguyên</h6><a href="${R}#stories">Câu chuyện khách hàng</a><a href="${R}#blogs">Blog</a></div>
   <div><h6>Liên hệ</h6><a href="tel:02873099009">028 7309 9009</a><a href="mailto:sales@innomation.vn">sales@innomation.vn</a><span style="display:block;padding:3px 0">36 Mạc Đĩnh Chi, Phường Tân Định, TP. Hồ Chí Minh</span></div></div>
