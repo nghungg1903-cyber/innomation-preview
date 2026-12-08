@@ -1,5 +1,6 @@
 /* Thanh điều hướng toàn site: mega-menu Sản phẩm (5 hệ vận hành), dropdown Giải pháp / Tài nguyên, menu mobile */
-(function(){
+window.navInit=function(R){
+  R=R||'';const u=h=>/^(mailto:|tel:|https?:)/.test(h)?h:R+h;
   const G=[
     ['Khách hàng','#1f5bff','Bán hàng & CSKH',[['CRM','Khách hàng','Hành trình & cơ hội'],['SAL','Bán hàng','Báo giá, đơn bán'],['SVD','Service Desk','Yêu cầu & SLA']],'khach-hang/'],
     ['Cung ứng','#0e9f8a','Mua hàng, kho & sản xuất',[['PUR','Mua hàng','Đề nghị & đơn mua'],['INV','Kho hàng','Tồn kho, nhập xuất'],['LOG','Vận chuyển','Điều phối giao nhận'],['MFG','Sản xuất','Lệnh sản xuất, QC']],'cung-ung/'],
@@ -19,13 +20,14 @@
     ['#faq','Câu hỏi thường gặp','Giải đáp nhanh về AgentFlow','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/>'],
     ['mailto:sales@innomation.vn','Liên hệ','sales@innomation.vn · 028 7309 9009','<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>']];
   const ic=c=>`<svg viewBox="0 0 96 96" aria-hidden="true">${(typeof LOGOB!=='undefined'&&LOGOB[c])||''}</svg>`;
-  const item=([h,t,d,p])=>`<a class="dd-it" href="${h}"><i>${SVG(p)}</i><span><b>${t}</b><small>${d}</small></span></a>`;
+  const item=([h,t,d,p])=>`<a class="dd-it" href="${u(h)}"><i>${SVG(p)}</i><span><b>${t}</b><small>${d}</small></span></a>`;
 
   const mega=document.getElementById('mm-sp');
-  if(mega){
-    mega.innerHTML=`<div class="mega-in"><div class="mg-cols">${G.map(g=>`<div class="mg-col">${g[4]?`<a class="mg-t mg-tl" href="${g[4]}" style="color:${g[1]}">${g[0]} <span aria-hidden="true">→</span></a>`:`<div class="mg-t" style="color:${g[1]}">${g[0]}</div>`}<p class="mg-s">${g[2]}</p>${g[3].map(a=>`<a class="mg-it" href="${g[4]||'#ecosystem'}">${ic(a[0])}<span><b>${a[1]}</b><small>${a[2]}</small></span></a>`).join('')}</div>`).join('')}</div>
-    <div class="mg-cards"><a class="mg-card hl" href="#platform"><i class="mc-ic">${SVG('<path d="M14.7 6.3a4 4 0 0 0 5 5L12 19l-4 1 1-4 7.7-7.7z"/><path d="M4 4l5 5"/>')}</i><span><b>Tùy biến ứng dụng theo nhu cầu</b><small>Thiết kế thêm ứng dụng, biểu mẫu và quy trình riêng cho doanh nghiệp</small></span><em>Tìm hiểu →</em></a>
-    <a class="mg-card" href="#ecosystem"><i class="mc-ic">${SVG('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')}</i><span><b>Tất cả ứng dụng AgentFlow</b><small>17 ứng dụng, chung một lõi dữ liệu</small></span><em>Xem →</em></a></div></div>`;
+  if(!mega||mega.dataset.ok)return;mega.dataset.ok=1;
+  {
+    mega.innerHTML=`<div class="mega-in"><div class="mg-cols">${G.map(g=>`<div class="mg-col">${g[4]?`<a class="mg-t mg-tl" href="${u(g[4])}" style="color:${g[1]}">${g[0]} <span aria-hidden="true">→</span></a>`:`<div class="mg-t" style="color:${g[1]}">${g[0]}</div>`}<p class="mg-s">${g[2]}</p>${g[3].map(a=>`<a class="mg-it" href="${u(g[4]||'#ecosystem')}">${ic(a[0])}<span><b>${a[1]}</b><small>${a[2]}</small></span></a>`).join('')}</div>`).join('')}</div>
+    <div class="mg-cards"><a class="mg-card hl" href="${u('#platform')}"><i class="mc-ic">${SVG('<path d="M14.7 6.3a4 4 0 0 0 5 5L12 19l-4 1 1-4 7.7-7.7z"/><path d="M4 4l5 5"/>')}</i><span><b>Tùy biến ứng dụng theo nhu cầu</b><small>Thiết kế thêm ứng dụng, biểu mẫu và quy trình riêng cho doanh nghiệp</small></span><em>Tìm hiểu →</em></a>
+    <a class="mg-card" href="${u('#ecosystem')}"><i class="mc-ic">${SVG('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')}</i><span><b>Tất cả ứng dụng AgentFlow</b><small>17 ứng dụng, chung một lõi dữ liệu</small></span><em>Xem →</em></a></div></div>`;
   }
   const gp=document.getElementById('mm-gp');if(gp)gp.innerHTML=SOL.map(item).join('');
   const tn=document.getElementById('mm-tn');if(tn)tn.innerHTML=RES.map(item).join('');
@@ -54,13 +56,14 @@
 
   /* Menu mobile: dùng chung dialog */
   window.navMobileHTML=function(){
-    const lk=([h,t])=>`<a href="${h}" data-close-link>${t}</a>`;
+    const lk=([h,t])=>`<a href="${u(h)}" data-close-link>${t}</a>`;
     return `<div class="mnav">
       <div class="mn-h">Sản phẩm · 5 hệ vận hành</div>
-      ${G.map(g=>`<div class="mn-g">${g[4]?`<a class="mn-gt" href="${g[4]}" data-close-link style="color:${g[1]}">${g[0]} →<small>${g[2]}</small></a>`:`<div class="mn-gt" style="color:${g[1]}">${g[0]}<small>${g[2]}</small></div>`}<div class="mn-apps">${g[3].map(a=>`<a href="${g[4]||'#ecosystem'}" data-close-link>${ic(a[0])}${a[1]}</a>`).join('')}</div></div>`).join('')}
-      <a class="mn-card" href="#platform" data-close-link><b>Tùy biến ứng dụng theo nhu cầu</b> →</a>
+      ${G.map(g=>`<div class="mn-g">${g[4]?`<a class="mn-gt" href="${u(g[4])}" data-close-link style="color:${g[1]}">${g[0]} →<small>${g[2]}</small></a>`:`<div class="mn-gt" style="color:${g[1]}">${g[0]}<small>${g[2]}</small></div>`}<div class="mn-apps">${g[3].map(a=>`<a href="${u(g[4]||'#ecosystem')}" data-close-link>${ic(a[0])}${a[1]}</a>`).join('')}</div></div>`).join('')}
+      <a class="mn-card" href="${u('#platform')}" data-close-link><b>Tùy biến ứng dụng theo nhu cầu</b> →</a>
       <div class="mn-h">Giải pháp</div><div class="mn-links">${SOL.map(lk).join('')}</div>
       <div class="mn-h">Khám phá</div><div class="mn-links">${lk(['#cta','Bảng giá'])}${lk(['#stories','Khách hàng'])}${RES.map(lk).join('')}</div>
-      <button class="button" data-dialog="demo" style="width:100%;margin-top:18px">Đặt lịch Demo / Tư vấn</button>
+      ${R?`<a class="button" href="${R}demo/" style="width:100%;margin-top:18px">Đặt lịch Demo / Tư vấn</a>`:`<button class="button" data-dialog="demo" style="width:100%;margin-top:18px">Đặt lịch Demo / Tư vấn</button>`}
     </div>`};
-})();
+};
+if(document.getElementById('mm-sp'))navInit('');
