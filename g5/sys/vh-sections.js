@@ -68,15 +68,16 @@ const css=`
 .fdy-t.ok em{background:#e7f8ef;color:#087b60}
 /* ---- C · SLIP ---- */
 .slp-run{margin-top:34px;position:relative}
-.slp-run.pinned{height:calc(var(--k)*150px + 760px)}
-.slp-run.pinned .slp{position:sticky;top:96px}
 .slp-ct{display:flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--muted);white-space:nowrap}
 .slp-ct b{font:700 13px 'IBM Plex Mono',monospace;color:#c0304a;transition:color .4s}
 .slp-ct .bar{width:84px;height:6px;border-radius:99px;background:#eef1f7;overflow:hidden}
 .slp-ct .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#10CBFF,#001AAD);transition:width .45s cubic-bezier(.5,0,.3,1)}
 .vp-af .slp-ct b{color:var(--brand)}
-.slp-hint{margin-top:14px;text-align:center;font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;transition:opacity .4s}
-.vp-af .slp-hint{opacity:0}
+.slp-re{all:unset;display:block;width:max-content;margin:14px auto 0;padding:6px 14px;border-radius:99px;cursor:pointer;font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--brand);text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .4s}
+.slp-re:hover{background:#eef3ff}
+.vp-af .slp-re{opacity:1;pointer-events:auto}
+.pinm .slp-re{display:none}
+.slp-run.pinm{margin-top:24px}.pinm .slp .vp-card{padding:24px 30px}.pinm .slp-s{padding:10px 14px}.pinm .vp-top{margin-bottom:12px}
 .slp .vp-card{position:relative;display:grid;grid-template-columns:1fr 430px;gap:60px;padding:30px 34px}
 .slp-src{display:grid;gap:10px;align-content:center}
 .slp-s{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fafbfe;transition:all .5s cubic-bezier(.5,0,.3,1)}
@@ -145,12 +146,20 @@ window.FDAY={
    ts.length*420+5200,4400,shot)}
 };
 
+/* Ghim cả section (tiêu đề + khung) ở giữa màn hình; cuộn một đoạn ngắn để đi hết N bước.
+   Màn hình nhỏ hoặc thấp: không ghim, tự chạy khi khung hiện ra. */
+function CPIN(r,N,go,play){const sec=r.closest('section'),wrap=r.closest('.wrap'),card=r.querySelector('.vp-card,.tq-card'),sp=document.createElement('div'),RUN=N*95+160;sec.append(sp);let pinned=false;
+ const lay=()=>{wrap.style.position='';wrap.style.top='';r.classList.add('pinm');const h=wrap.offsetHeight,v=innerHeight;pinned=innerWidth>1080&&h+100<=v;r.classList.toggle('pinm',pinned);if(pinned){wrap.style.position='sticky';wrap.style.top=Math.max(84,(v-h)/2)+'px'}sp.style.height=pinned?RUN+'px':'0'};
+ const tick=()=>{if(!pinned)return;const T=parseFloat(wrap.style.top),pt=parseFloat(getComputedStyle(sec).paddingTop),p=Math.max(0,Math.min(1,(T-(sec.getBoundingClientRect().top+pt))/RUN));go(Math.min(N,Math.floor(p*(N+1.4))))};
+ addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{lay();tick()});lay();tick();
+ const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!pinned){io.disconnect();setTimeout(play,350)}},{rootMargin:'0px 0px -30% 0px',threshold:.2});io.observe(card)}
+
 /* ===== C · SLIP: cuộn xuống để nối từng nguồn vào phiếu lương (không có nút chuyển) ===== */
 window.SLIP={
  html(c){this.c=c;const N=c.src.length;return `<div class="slp-run" id="slp" style="--k:${N}"><div class="slp"><div class="vp-top"><span class="vp-cap">${c.capB}</span><div class="slp-ct"><span class="bar"><i></i></span><b>0/${N}</b><span>${c.ctLb}</span></div></div>
  <div class="vp-card"><svg class="slp-w"></svg><div class="slp-src">${c.src.map(s=>`<div class="slp-s">${IC(s[0])}<div><b>${s[1]}</b><small>${s[2]}</small></div><em data-b="${s[3]}" data-a="${s[4]}">${s[3]}</em></div>`).join('')}</div>
  <div class="slp-p"><div class="hd"><small>${c.k}</small><b>${c.who}</b></div>${c.lines.map(l=>`<div class="slp-l"><span>${l[0]}</span><b><i class="v">${l[1]}</i><i class="q${l[2]==='?'?'':' ok'}">${l[2]}</i></b></div>`).join('')}<div class="slp-tt"><span>Thực lĩnh</span><b>${c.totB}</b></div></div>
- <div class="slp-ft">${IC('HRM')}<span>${c.ftB}</span></div></div><div class="slp-hint">${c.hint}</div></div></div>`},
+ <div class="slp-ft">${IC('HRM')}<span>${c.ftB}</span></div></div><button class="slp-re" type="button">↻ Xem lại</button></div></div>`},
  init(shot){const r=document.getElementById('slp');if(!r)return;const c=this.c,N=c.src.length,pin=r.querySelector('.slp'),card=r.querySelector('.vp-card'),sv=r.querySelector('.slp-w'),ss=[...r.querySelectorAll('.slp-s')],ls=[...r.querySelectorAll('.slp-l')],tt=r.querySelector('.slp-tt b'),ft=r.querySelector('.slp-ft span'),cap=r.querySelector('.vp-cap'),ctb=r.querySelector('.slp-ct b'),bar=r.querySelector('.slp-ct .bar i');let cur=-1,wt;
   const wire=()=>{const B=card.getBoundingClientRect();if(!B.width)return;sv.setAttribute('viewBox',`0 0 ${B.width} ${B.height}`);sv.innerHTML=c.src.map((s,i)=>{const a=ss[i].getBoundingClientRect(),b=ls[s[5]].getBoundingClientRect();const x1=a.right-B.left,y1=a.top+a.height/2-B.top,x2=b.left-B.left,y2=b.top+b.height/2-B.top,m=(x1+x2)/2;return `<path class="${i<cur?'on':''}" d="M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}"/>`}).join('')};
   const set=k=>{if(k===cur)return;cur=k;
@@ -159,14 +168,10 @@ window.SLIP={
    const all=k>=N;r.classList.toggle('vp-af',all);tt.textContent=all?c.totA:c.totB;ft.textContent=all?c.ftA:c.ftB;cap.textContent=all?c.capA:c.capB;
    ctb.textContent=k+'/'+N;bar.style.width=k/N*100+'%';
    wire();clearTimeout(wt);wt=setTimeout(wire,560)};
-  addEventListener('resize',()=>{wire();tick()});
+  addEventListener('resize',wire);
   if(shot!=null){set(Math.min(+shot,N));return}
-  /* Desktop đủ cao: ghim khung, cuộn qua một đoạn để nối lần lượt. Màn nhỏ: nối theo vị trí khung khi lướt qua. */
-  const mode=()=>{const big=innerWidth>1080&&innerHeight>=pin.offsetHeight+130;r.classList.toggle('pinned',big);return big};
-  const tick=()=>{const big=mode(),R=r.getBoundingClientRect();let p;
-   if(big){const run=R.height-pin.offsetHeight-parseFloat(getComputedStyle(pin).top);p=run>0?(-R.top+parseFloat(getComputedStyle(pin).top))/run:0}
-   else{const C=card.getBoundingClientRect(),v=innerHeight,s0=v*.75,s1=Math.min(v*.3,v*.95-C.height);p=(s0-C.top)/Math.max(1,s0-s1)}
-   p=Math.max(0,Math.min(1,p));set(Math.min(N,Math.floor(p*(N+1.4))))};
-  addEventListener('scroll',tick,{passive:true});tick()}
+  /* Chạy tự động khi khung hiện ra trên màn hình, nối lần lượt từng nguồn */
+  let tm;const play=()=>{let k=0;cur=-1;set(0);clearInterval(tm);tm=setInterval(()=>{set(++k);if(k>=N)clearInterval(tm)},650)};
+  r.querySelector('.slp-re').onclick=play;set(0);CPIN(r,N,set,play)}
 };
 })();
