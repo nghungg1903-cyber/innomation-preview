@@ -39,13 +39,29 @@ const css=`
 .ev .side .evs div{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--muted)}
 .ev .side .evs b{color:var(--ink)}
 .ev .side .evs i{width:30px;height:30px;border-radius:9px;background:var(--lav);color:var(--brand);display:grid;place-items:center;font-style:normal;font-weight:700;flex:none;font-size:13px}
+
+.ev .row{cursor:pointer}.ev .row:hover{background:rgba(255,255,255,.04)}
+.sa{position:relative;display:grid;margin-top:26px}
+.sa:before{content:"";position:absolute;left:23px;top:30px;bottom:30px;width:2px;background:#dfe5f3}
+.sa .s{position:relative;display:grid;grid-template-columns:48px 1fr;gap:16px;padding:12px 0}
+.sa .s i{width:48px;height:48px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--brand);z-index:1;box-shadow:0 12px 24px -18px rgba(0,26,173,.6);transition:all .35s}
+.sa .s i svg{width:22px;height:22px}
+.sa .s small{font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;transition:color .35s}
+.sa .s b{display:block;font-size:16px;color:var(--ink);margin-top:2px}
+.sa .s span{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.sa .s em{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-style:normal;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.sa .s em svg{width:18px;height:18px}
+.sa .s .tx{transition:opacity .18s,transform .18s}.sa .s .tx.sw0{opacity:0;transform:translateY(4px)}
+.sa .s.dn i{border-color:var(--cyan);color:#0b86c4}
+.sa .s.on i{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 0 0 6px rgba(16,203,255,.16)}
+.sa .s.on small{color:var(--brand)}
 @media(max-width:1080px){
  .sw .hd{display:none}.sw .ln{display:block;min-height:0}.sw .who{border:0;padding:16px 18px 6px}
  .sw .cell:empty{display:none}.sw .cell{justify-content:flex-start;padding:6px 18px}.sw .sch{flex-direction:row;justify-content:flex-start;min-height:0;text-align:left;gap:12px}.sw .sch>div{align-items:flex-start}
  .sw svg.wire{display:none}.sw .ln:last-of-type{padding-bottom:12px}.sw .ft{flex-direction:column;align-items:flex-start}
  .ev{grid-template-columns:1fr;gap:28px}.ev .row{grid-template-columns:1fr;gap:6px}.ev .ar{transform:rotate(90deg);width:20px;text-align:left}.ev .row.cur .ar{animation:none}
 }`;
-const st=document.createElement('style');st.textContent=css;document.head.append(st);
+;const st=document.createElement('style');st.textContent=css;document.head.append(st);
 const once=(el,fn,th)=>{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){fn();io.disconnect()}},{threshold:th||.35});io.observe(el)};
 /* d: [app, tên, số hiệu, mô tả, 'ai'|'hu', nhãn, ghi chú] */
 window.LANES={
@@ -64,13 +80,22 @@ window.LANES={
   once(r,go)}
 };
 /* e: [app, sự kiện, hệ nguồn, app đích, việc tự tạo, hệ đích] ; HC: {mã:[tên, màu chữ trên nền tối]} */
+const APN={SAL:'Bán hàng',MFG:'Sản xuất',INV:'Kho hàng',PUR:'Mua hàng',CTR:'Hợp đồng',ACC:'Kế toán',LOG:'Vận chuyển',KMS:'Tri thức',CRM:'Khách hàng',SVD:'Service Desk',BI:'Báo cáo'};
+const SI={bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',flow:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/>'};
+const SV=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+/* e: [app, sự kiện, hệ nguồn, app đích, việc tự tạo, hệ đích, người nhận việc, app người nhận] ; HC: {mã:[tên, màu chữ trên nền tối]} */
 window.FEED={
- html(id,E,HC,side){const T=['09:12','09:30','10:05','10:41','11:20','13:02','14:15','15:40'];
-  return `<div class="ev pre" id="${id}"><div class="side"><h3>${side.h}</h3><div class="evs">${side.st.map((x,i)=>`<div><i>${i+1}</i><span>${x}</span></div>`).join('')}</div></div>
-  <div class="pnl"><div class="top"><span>AGENTFLOW · SỰ KIỆN XUYÊN HỆ</span><em>Đang chạy</em></div>${E.map((e,i)=>`<div class="row"><span class="tm">${T[i]}</span><div class="e">${IC(e[0])}<div><b>${e[1]}</b><small style="color:${HC[e[2]][1]}">HỆ ${HC[e[2]][0].toUpperCase()}</small></div></div><span class="ar">→</span><div class="e">${IC(e[3])}<div><b>${e[4]}</b><small style="color:${HC[e[5]][1]}">HỆ ${HC[e[5]][0].toUpperCase()}</small></div></div></div>`).join('')}</div></div>`},
- init(id,shot){const r=document.getElementById(id);if(!r)return;const rows=[...r.querySelectorAll('.row')];let k=-1;
-  const step=()=>{rows.forEach(x=>x.classList.remove('cur'));k=(k+1)%rows.length;rows[k].classList.add('cur');setTimeout(step,1900)};
-  if(shot!=null){r.classList.remove('pre');rows[shot]&&rows[shot].classList.add('cur');return}
-  once(r,()=>{rows.forEach((x,i)=>x.style.transitionDelay=i*.18+'s');r.classList.remove('pre');setTimeout(()=>{rows.forEach(x=>x.style.transitionDelay='');step()},rows.length*180+500)})}
+ steps(e,HC){return [['bolt','Sự kiện',e[1],`Xảy ra trong hệ ${HC[e[2]][0]}`,e[0]],['flow','Quy tắc',e[4],'Theo quy tắc doanh nghiệp đặt ra',e[3]],['user','Người nhận việc',e[6],'Đủ chứng từ đi kèm, không nhập lại',e[7]]]},
+ html(id,E,HC,side){const T=['09:12','09:30','10:05','10:41','11:20','13:02','14:15','15:40'];this.E=E;this.HC=HC;
+  return `<div class="ev pre" id="${id}"><div class="side"><h3>${side.h}</h3><div class="sa">${this.steps(E[0],HC).map((s,i)=>`<div class="s"><i>${SV(SI[s[0]])}</i><div class="tx"><small>0${i+1} · ${s[1]}</small><b>${s[2]}</b><span>${s[3]}</span><em>${IC(s[4])}${APN[s[4]]||''}</em></div></div>`).join('')}</div></div>
+  <div class="pnl"><div class="top"><span>AGENTFLOW · SỰ KIỆN XUYÊN HỆ</span><em>Đang chạy</em></div>${E.map((e,i)=>`<div class="row" data-k="${i}"><span class="tm">${T[i]}</span><div class="e">${IC(e[0])}<div><b>${e[1]}</b><small style="color:${HC[e[2]][1]}">HỆ ${HC[e[2]][0].toUpperCase()}</small></div></div><span class="ar">→</span><div class="e">${IC(e[3])}<div><b>${e[4]}</b><small style="color:${HC[e[5]][1]}">HỆ ${HC[e[5]][0].toUpperCase()}</small></div></div></div>`).join('')}</div></div>`},
+ init(id,shot){const r=document.getElementById(id);if(!r)return;const rows=[...r.querySelectorAll('.row')],ss=[...r.querySelectorAll('.sa .s')],E=this.E,HC=this.HC,F=this;let k=-1,t=[],lp,auto=true;
+  const fill=n=>{const st=F.steps(E[n],HC);ss.forEach((el,i)=>{const s=st[i],tx=el.querySelector('.tx');tx.classList.add('sw0');setTimeout(()=>{tx.querySelector('b').textContent=s[2];tx.querySelector('span').textContent=s[3];tx.querySelector('em').innerHTML=IC(s[4])+(APN[s[4]]||'');tx.classList.remove('sw0')},180)})};
+  const light=(n,instant)=>{t.forEach(clearTimeout);t=[];ss.forEach(x=>x.classList.remove('on','dn'));ss.forEach((x,i)=>{const f=()=>{ss.forEach((y,j)=>{y.classList.toggle('on',j===i);y.classList.toggle('dn',j<i)})};instant?(i===ss.length-1&&f()):t.push(setTimeout(f,350+i*800))})};
+  const show=(n,instant)=>{k=n;rows.forEach((x,i)=>x.classList.toggle('cur',i===n));fill(n);light(n,instant)};
+  const step=()=>{if(!auto)return;show((k+1)%rows.length);lp=setTimeout(step,3400)};
+  rows.forEach((x,i)=>x.onclick=()=>{auto=false;clearTimeout(lp);r.classList.add('paused');show(i)});
+  if(shot!=null){r.classList.remove('pre');show(shot,true);return}
+  once(r,()=>{rows.forEach((x,i)=>x.style.transitionDelay=i*.18+'s');r.classList.remove('pre');setTimeout(()=>{rows.forEach(x=>x.style.transitionDelay='');step()},rows.length*180+400)})}
 };
 })();
