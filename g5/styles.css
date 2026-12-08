@@ -1101,3 +1101,7 @@ dialog.dlg-demo .dialog-body{padding:0}
 .mega{padding-top:12px}
 @media(max-width:900px){.header{padding-top:10px}.header .nav,.header.scrolled .nav{width:calc(100% - 24px);min-height:56px;padding:0 8px 0 18px}.header .brand img{height:21px}}
 .mega-in{width:min(1240px,calc(100% - 48px));border-radius:20px}
+.footer h6{color:#0B1020}
+
+.mg-tl{display:inline-flex;gap:6px;align-items:center;text-decoration:none}.mg-tl span{transition:transform .2s}.mg-tl:hover span{transform:translateX(3px)}.mg-tl:hover{text-decoration:underline}
+a.mn-gt{text-decoration:none}
