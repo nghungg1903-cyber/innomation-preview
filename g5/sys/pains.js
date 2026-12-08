@@ -54,6 +54,7 @@ const st=document.createElement('style');st.textContent=css;document.head.append
 const sheet=(t,rows,bad=[])=>`<div class="h"><em style="background:#1d7a45">X</em>${t}</div><table>${rows.map((r,i)=>`<tr>${r.map((c,j)=>`<td class="${bad.some(b=>b[0]===i&&b[1]===j)?'x':''}">${c}</td>`).join('')}</tr>`).join('')}</table>`;
 const chat=(t,ms)=>`<div class="h"><em style="background:#1f5bff">✉</em>${t}</div><div class="m">${ms.map(m=>`<div class="bb ${m[2]?'me':''}"><small>${m[0]}</small>${m[1]}</div>`).join('')}</div>`;
 const mail=(t,ls)=>`<div class="h"><em style="background:#d98a00">@</em>${t}</div>${ls.map(l=>`<div class="ml"><b>${l[0]}</b><span>${l[1]}</span></div>`).join('')}`;
+window.PAINS_H={sheet,chat,mail};
 /* mỗi câu hỏi: vai trò, câu hỏi, mảnh rời rạc, mockup, ứng dụng, câu trả lời */
 const D=[
  {i:'GĐ',r:'Giám đốc kinh doanh',q:'Tháng này còn bao nhiêu báo giá đang chờ tôi duyệt?',mock:'quote',app:'SAL',a:'Danh sách chờ duyệt kèm mức chiết khấu, duyệt ngay trên điện thoại.',
@@ -65,16 +66,16 @@ const D=[
  {i:'TN',r:'Trưởng nhóm kinh doanh',q:'Lead nào chưa ai nhận, cơ hội nào đứng yên quá lâu?',mock:'leads',app:'CRM',a:'AI phân loại lead, cảnh báo cơ hội không có hoạt động sau 7 ngày.',
   fr:[[5,16,-2,330,sheet('Lead_website_T12.xlsx',[['Liên hệ','Công ty','Phụ trách'],['Võ Thanh Tâm','Gia Phú',''],['Bùi Quốc Huy','Hòa Bình',''],['Hồ Ngọc Anh','Trường Sơn','?']],[[1,2],[2,2],[3,2]])],[54,10,4,280,mail('Form website · 14 mới',[['Yêu cầu tư vấn CRM','Chưa ai mở'],['Đăng ký demo','Chưa ai mở'],['Hỏi báo giá kho','3 ngày']])],[28,66,-3,0,'Hòa Phát Đạt – gọi lại chưa??<br>Gỗ An Cường – ai theo?']],qm:[[47,14],[92,60]]}];
 window.PAINS={
- html(){return `<div class="pi" id="pi"><div class="pi-q">${D.map((d,k)=>`<button data-k="${k}"><span class="who"><i>${d.i}</i>${d.r} hỏi</span><q>${d.q}</q><span class="bar"></span></button>`).join('')}</div>
- <div class="pi-st"><div class="pi-tg"><span class="kn"></span><button data-m="0">✕ Trước đây</button><button data-m="1">✓ Với hệ Khách hàng</button></div><span class="pi-cap">Bấm câu hỏi hoặc chuyển chế độ</span>
- <div class="pi-box">${D.map((d,k)=>`<div class="pi-v pi-bf off" data-k="${k}" data-m="0"><span class="lb">Thông tin nằm ở 3 nơi khác nhau</span>${d.fr.map(f=>`<div class="fr ${typeof f[4]==='string'&&!f[4].startsWith('<')?'nt':''}" style="left:${f[0]}%;top:${f[1]}%;width:${f[3]?f[3]+'px':'auto'};transform:rotate(${f[2]}deg)">${f[4]}</div>`).join('')}${d.qm.map(m=>`<span class="qm" style="left:${m[0]}%;top:${m[1]}%">?</span>`).join('')}</div>
-  <div class="pi-v pi-af off" data-k="${k}" data-m="1">${M169[d.mock]()}<div class="ans">${IC(d.app)}<div><small>Hệ Khách hàng trả lời</small><span>${d.a}</span></div></div></div>`).join('')}</div></div></div>`},
+ html(cfg){cfg=cfg||{};const DD=cfg.D||D,SY=cfg.sys||'Hệ Khách hàng';this.N=DD.length;return `<div class="pi" id="pi"><div class="pi-q">${DD.map((d,k)=>`<button data-k="${k}"><span class="who"><i>${d.i}</i>${d.r} hỏi</span><q>${d.q}</q><span class="bar"></span></button>`).join('')}</div>
+ <div class="pi-st"><div class="pi-tg"><span class="kn"></span><button data-m="0">✕ Trước đây</button><button data-m="1">✓ Với ${SY.replace('Hệ','hệ')}</button></div><span class="pi-cap">Bấm câu hỏi hoặc chuyển chế độ</span>
+ <div class="pi-box">${DD.map((d,k)=>`<div class="pi-v pi-bf off" data-k="${k}" data-m="0"><span class="lb">${d.lb||'Thông tin nằm ở 3 nơi khác nhau'}</span>${d.fr.map(f=>`<div class="fr ${typeof f[4]==='string'&&!f[4].startsWith('<')?'nt':''}" style="left:${f[0]}%;top:${f[1]}%;width:${f[3]?f[3]+'px':'auto'};transform:rotate(${f[2]}deg)">${f[4]}</div>`).join('')}${d.qm.map(m=>`<span class="qm" style="left:${m[0]}%;top:${m[1]}%">?</span>`).join('')}</div>
+  <div class="pi-v pi-af off" data-k="${k}" data-m="1">${M169[d.mock]()}<div class="ans">${IC(d.app)}<div><small>${SY} trả lời</small><span>${d.a}</span></div></div></div>`).join('')}</div></div></div>`},
  init(shotState){const r=document.getElementById('pi');if(!r)return;const qs=[...r.querySelectorAll('.pi-q button')],vs=[...r.querySelectorAll('.pi-v')],tg=r.querySelector('.pi-tg'),tb=[...tg.querySelectorAll('button')],kn=tg.querySelector('.kn');let k=0,m=0,t=null,auto=true;
   const BF=3200,AF=5800;r.style.setProperty('--dur',(BF+AF)+'ms');
   function show(nk,nm){const ch=nk!==k;k=nk;m=nm;qs.forEach((b,i)=>{b.classList.toggle('on',i===k);if(ch&&i===k){const bar=b.querySelector('.bar');bar.style.animation='none';bar.offsetWidth;bar.style.animation=''}});
    vs.forEach(v=>v.classList.toggle('off',!(+v.dataset.k===k&&+v.dataset.m===m)));tb.forEach((b,i)=>b.classList.toggle('on',i===m));tg.classList.toggle('af',m===1);
    const b=tb[m];kn.style.left=b.offsetLeft+'px';kn.style.width=b.offsetWidth+'px';M169.fit()}
-  function loop(){clearTimeout(t);if(!auto)return;t=setTimeout(()=>{if(m===0)show(k,1);else show((k+1)%D.length,0);loop()},m===0?BF:AF)}
+  function loop(){clearTimeout(t);if(!auto)return;t=setTimeout(()=>{if(m===0)show(k,1);else show((k+1)%(PAINS.N||D.length),0);loop()},m===0?BF:AF)}
   qs.forEach((b,i)=>b.onclick=()=>{auto=false;r.classList.add('paused');show(i,0);clearTimeout(t);setTimeout(()=>{if(k===i&&m===0)show(i,1)},1400)});
   tb.forEach((b,i)=>b.onclick=()=>{auto=false;r.classList.add('paused');clearTimeout(t);show(k,i)});
   if(shotState!=null){r.classList.add('paused');show(shotState>>1,shotState&1);return}
