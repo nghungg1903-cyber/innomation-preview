@@ -80,7 +80,7 @@ window.LANES={
   once(r,go)}
 };
 /* e: [app, sự kiện, hệ nguồn, app đích, việc tự tạo, hệ đích] ; HC: {mã:[tên, màu chữ trên nền tối]} */
-const APN={SAL:'Bán hàng',MFG:'Sản xuất',INV:'Kho hàng',PUR:'Mua hàng',CTR:'Hợp đồng',ACC:'Kế toán',LOG:'Vận chuyển',KMS:'Tri thức',CRM:'Khách hàng',SVD:'Service Desk',BI:'Báo cáo',BUD:'Ngân sách',AST:'Tài sản',HRM:'Nhân sự',PRJ:'Dự án',OFS:'Văn phòng số'};
+const APN={SAL:'Bán hàng',MFG:'Sản xuất',INV:'Kho hàng',PUR:'Mua hàng',CTR:'Hợp đồng',ACC:'Kế toán',LOG:'Vận chuyển',KMS:'Tri thức',CRM:'Khách hàng',SVD:'Service Desk',BI:'Báo cáo',BUD:'Ngân sách',AST:'Tài sản',HRM:'Nhân sự',PRJ:'Dự án',OFS:'Văn phòng số',PTL:'Cổng thông tin'};
 const SI={bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',flow:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/>'};
 const SV=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 /* e: [app, sự kiện, hệ nguồn, app đích, việc tự tạo, hệ đích, người nhận việc, app người nhận] ; HC: {mã:[tên, màu chữ trên nền tối]} */
