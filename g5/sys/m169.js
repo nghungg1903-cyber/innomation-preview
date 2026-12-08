@@ -67,6 +67,7 @@ const css=`
 .mi .stp>div:not(:last-child):before{content:"";position:absolute;left:10px;top:22px;bottom:0;width:2px;background:#e3e8f2}
 .mi .stp .o{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff}
 .mi .stp b{font-size:12px;display:block}.mi .stp small{font-size:11px;color:#8a94aa}
+.mi .tg.b{height:auto;border:0;display:inline-block;padding:3px 7px;font:600 10px/1.45 'IBM Plex Mono',monospace;border-radius:6px;gap:0}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.append(st);
 const SV=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -373,5 +374,5 @@ Object.assign(window.M169,{
 });
 
 function fit(){document.querySelectorAll('.m169').forEach(m=>{const s=m.clientWidth/W;m.firstElementChild.style.transform=`scale(${s})`})}
-window.M169.fit=fit;addEventListener('resize',fit);
+window.M169.fit=fit;window.M169._={shell,KP,AV,C,SV,I,icon,PNH,STP,BAR,ROW,NAV};addEventListener('resize',fit);
 })();
