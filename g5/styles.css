@@ -475,7 +475,9 @@ body .fbot{border-top-color:#e3e9f4;color:#8a97ae}
 .e2g .cc small{font-weight:500;color:#5b6478;font-size:11px;margin-top:-6px}
 .e2g .cc .o.sp,.e2p .pi.sp{background:linear-gradient(135deg,#6D4BE0,#001AAD);color:#fff;font-weight:800;font-size:17px}
 .e2g .cc[data-c=CORE] .o.sp,.e2p .pi.core{background:linear-gradient(135deg,#2A47B8,#001AAD);font-size:13px}
-.e2p{max-width:620px;margin:26px auto 0;background:#fff;border:1px solid #e3e8f4;border-radius:16px;padding:14px 18px;display:flex;gap:14px;align-items:center;text-align:left;box-shadow:0 18px 30px -22px rgba(0,26,173,.4)}
+.e2p{max-width:700px;margin:26px auto 0;background:#fff;border:1px solid #e3e8f4;border-radius:16px;padding:14px 18px;display:flex;gap:14px;align-items:center;text-align:left;box-shadow:0 18px 30px -22px rgba(0,26,173,.4)}
+.e2p>div{flex:1;min-width:0}.e2p .e2lk{flex:none;height:38px;padding:0 16px;border-radius:99px;background:#eef3ff;color:#001AAD;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;transition:background .2s}.e2p .e2lk:hover{background:#dfe8ff}
+@media(max-width:720px){.e2p{flex-wrap:wrap}.e2p .e2lk{margin-left:62px}}
 .e2p .mark{width:48px;height:48px;background:none;flex:none}.e2p .pi{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none}.e2p b{display:block;color:var(--ink)}.e2p span:not(.mark):not(.pi){font-size:13px;color:#5b6478}
 @media(max-width:900px){.a2stg{display:none}.a2list{display:grid;gap:10px;margin-top:10px}.a2li{border-left:3px solid var(--c);background:#fff;border:1px solid #e3e8f4;border-left:3px solid var(--c);border-radius:10px;padding:12px 14px}.a2li b{display:block;color:var(--c)}.a2li span{font-size:13px;color:#5b6478}.e2g .cc{width:96px}.e2g .cc .o{width:72px;height:72px}}
 /* ===== Customer stories (thẻ gradient xanh Innomation) ===== */
