@@ -4,7 +4,7 @@
     ['Khách hàng','#1f5bff','Bán hàng & CSKH',[['CRM','Khách hàng','Hành trình & cơ hội'],['SAL','Bán hàng','Báo giá, đơn bán'],['SVD','Service Desk','Yêu cầu & SLA']],'khach-hang/'],
     ['Cung ứng','#0e9f8a','Mua hàng, kho & sản xuất',[['PUR','Mua hàng','Đề nghị & đơn mua'],['INV','Kho hàng','Tồn kho, nhập xuất'],['LOG','Vận chuyển','Điều phối giao nhận'],['MFG','Sản xuất','Lệnh sản xuất, QC']],'cung-ung/'],
     ['Tài chính','#7a4ff0','Kế toán & kiểm soát chi',[['ACC','Kế toán','Sổ cái, công nợ'],['BUD','Ngân sách','Lập & kiểm soát chi'],['AST','Tài sản','Cấp phát, bảo trì'],['CTR','Hợp đồng','Soạn thảo, ký, theo dõi']]],'tai-chinh/'],
-    ['Vận hành','#e2557a','Nhân sự & công việc',[['HRM','Nhân sự','Hồ sơ, chấm công, lương'],['PRJ','Dự án','Công việc & nguồn lực'],['OFF','Văn phòng số','Tờ trình, phê duyệt']]],
+    ['Vận hành','#e2557a','Nhân sự & công việc',[['HRM','Nhân sự','Hồ sơ, chấm công, lương'],['PRJ','Dự án','Công việc & nguồn lực'],['OFF','Văn phòng số','Tờ trình, phê duyệt']],'van-hanh/'],
     ['Tri thức','#0b86c4','Tài liệu & báo cáo',[['KMS','Tri thức','Quy trình, tài liệu'],['BI','Báo cáo','Dashboard điều hành'],['PTL','Cổng thông tin','Tự phục vụ']]]];
   const SVG=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const SOL=[
