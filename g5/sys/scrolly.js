@@ -2,7 +2,7 @@
 (function(){
 const css=`
 .jr-track{position:relative}
-.jr-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:flex-start;padding-top:100px}
+.jr-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding-top:var(--navh,73px)}
 .jr-grid{display:grid;grid-template-columns:360px 1fr;gap:48px;align-items:center}
 .jr-grid>div{min-width:0}
 .jr-steps{position:relative;display:grid;gap:4px}

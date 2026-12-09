@@ -191,7 +191,7 @@ const TOP=(cap,n,lb)=>`<div class="tq-top"><span class="tq-cap">${cap}</span><di
 /* Ghim cả section (tiêu đề + khung) ở giữa màn hình; cuộn một đoạn ngắn để đi hết N bước.
    Màn hình nhỏ hoặc thấp: không ghim, tự chạy khi khung hiện ra. */
 function CPIN(r,N,go,play){const sec=r.closest('section'),wrap=r.closest('.wrap'),card=r.querySelector('.vp-card,.tq-card'),sp=document.createElement('div'),RUN=N*95+160;sec.append(sp);let pinned=false;
- const lay=()=>{wrap.style.position='';wrap.style.top='';r.classList.add('pinm');const h=wrap.offsetHeight,v=innerHeight;pinned=innerWidth>1080&&h+100<=v;r.classList.toggle('pinm',pinned);if(pinned){wrap.style.position='sticky';wrap.style.top=Math.max(84,(v-h)/2)+'px'}sp.style.height=pinned?RUN+'px':'0'};
+ const lay=()=>{wrap.style.position='';wrap.style.top='';r.classList.add('pinm');const h=wrap.offsetHeight,v=innerHeight,hd=document.querySelector('.header'),nh=hd?Math.max(0,hd.getBoundingClientRect().bottom):73;pinned=innerWidth>1080&&h+32<=v-nh;r.classList.toggle('pinm',pinned);if(pinned){wrap.style.position='sticky';wrap.style.top=(nh+(v-nh-h)/2)+'px'}sp.style.height=pinned?RUN+'px':'0'};
  const tick=()=>{if(!pinned)return;const T=parseFloat(wrap.style.top),pt=parseFloat(getComputedStyle(sec).paddingTop),p=Math.max(0,Math.min(1,(T-(sec.getBoundingClientRect().top+pt))/RUN));go(Math.min(N,Math.floor(p*(N+1.4))))};
  addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{lay();tick()});lay();tick();
  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!pinned){io.disconnect();setTimeout(play,350)}},{rootMargin:'0px 0px -30% 0px',threshold:.2});io.observe(card)}
