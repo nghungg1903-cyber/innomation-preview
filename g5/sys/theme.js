@@ -18,6 +18,7 @@
     var all=document.body.getElementsByTagName('*');
     for(var i=0;i<all.length;i++){var el=all[i];if(el.classList.contains('lt-is')||el.closest('.lt-is,.header,.nav-dlg'))continue;
       var lim=0,cs=getComputedStyle(el),m=cs.backgroundColor.match(/[\d.]+/g);
+      if(cs.webkitBackgroundClip==='text'||cs.backgroundClip==='text'||cs.display==='inline')continue;
       if(m&&m.length>3&&+m[3]<.6&&cs.backgroundImage.indexOf('gradient(')>-1){var g=cs.backgroundImage.match(/rgba?\(([^)]*)\)/);if(g&&!/radial/.test(cs.backgroundImage.slice(0,8))){m=g[1].split(/,\s*/);lim=195}}
       if(!m)continue;
       var a=m.length>3?+m[3]:1;var t=lim||232;if(a>.6&&el.offsetWidth<d.clientWidth-8&&+m[0]>t&&+m[1]>t&&+m[2]>t)el.classList.add('lt-is')}}

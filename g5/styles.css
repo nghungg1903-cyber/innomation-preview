@@ -1107,3 +1107,6 @@ dialog.dlg-demo .dialog-body{padding:0}
 
 .mg-tl{display:inline-flex;gap:6px;align-items:center;text-decoration:none}.mg-tl span{transition:transform .2s}.mg-tl:hover span{transform:translateX(3px)}.mg-tl:hover{text-decoration:underline}
 a.mn-gt{text-decoration:none}
+
+/* thanh thông báo 2 dòng trên mobile không bị hero đè */
+.abar{position:relative;z-index:3}

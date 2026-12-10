@@ -46,7 +46,7 @@ const css=`
 .ap-ftp{display:flex;gap:6px;padding:6px;border-radius:16px;background:#fff;border:1px solid var(--line);scrollbar-width:none;overflow-x:auto}
 .ap-ftp::-webkit-scrollbar{display:none}
 .ap-ftp button{flex:1 1 auto;padding:10px 12px;border-radius:11px;position:relative;overflow:hidden;border:0;background:none;text-align:left;cursor:pointer;font:inherit}
-.ap-ftp small{display:block;font:600 10.5px 'IBM Plex Mono',monospace;color:#9aa5bb}.ap-ftp b{display:block;font-size:13.5px;color:#5e6c84;margin-top:2px;white-space:nowrap}
+.ap-ftp small{display:block;font:600 10.5px 'IBM Plex Mono',monospace;color:#9aa5bb}.ap-ftp b{display:block;font-size:13.5px;line-height:1.3;color:#5e6c84;margin-top:2px;text-wrap:balance}
 .ap-ftp button:hover b{color:var(--ink)}
 .ap-ftp .on{background:var(--brand)}.ap-ftp .on small{color:#8feaff}.ap-ftp .on b,.ap-ftp .on:hover b{color:#fff}.ap-ftp .done b{color:var(--ink)}
 .ap-ftp button:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:#10CBFF;transition:width .3s}.ap-ftp .done:after{width:100%}.ap-ftp .on:after{width:var(--p,100%)}

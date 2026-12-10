@@ -108,3 +108,15 @@ html.i18n-wait body{visibility:hidden}
 .lng button:focus-visible{outline:2px solid #10CBFF;outline-offset:1px}
 [data-theme=dark] .lng{border-color:#33427A}[data-theme=dark] .lng button{color:#C9D3EA}[data-theme=dark] .lng button[aria-pressed=true]{background:#2442E0;color:#fff}
 @media(max-width:720px){.lng button{min-width:30px;padding:0 6px;font-size:11px}}
+
+/* EN: câu tiếng Anh dài hơn, cho tiêu đề được xuống dòng thay vì tràn ngang */
+html[lang=en] .ap-sec h2,html[lang=en] .ap-ft h2,html[lang=en] .mh h2,html[lang=en] .hh h1,html[lang=en] .hh2 h1{white-space:normal;text-wrap:balance}
+
+/* Dark: chữ xanh đậm / xám đậm nằm trực tiếp trên nền tối (không thuộc ô nền trắng) */
+html[data-theme=dark] .ap-day b:not(.lt-is *),
+html[data-theme=dark] .ap-bn .card .m span:not(.lt-is *),
+html[data-theme=dark] .road .po:not(.lt-is *),
+html[data-theme=dark] .jrN:not(.lt-is *),
+html[data-theme=dark] .jr-steps .app:not(.lt-is *){color:#8FA6FF}
+html[data-theme=dark] .ap-day span:not(.lt-is *){color:var(--text)}
+html[data-theme=dark] .tp-af .tp-cap:not(.lt-is *){color:#8FA6FF}

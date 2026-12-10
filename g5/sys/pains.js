@@ -46,6 +46,7 @@ const css=`
 @keyframes qp{50%{box-shadow:0 0 0 12px rgba(192,48,74,0)}}
 .pi-af .ans{position:absolute;right:-18px;bottom:-22px;max-width:330px;display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #d6e0ff;box-shadow:0 24px 50px -24px rgba(0,26,173,.6);transition:all .6s .25s}
 .pi-v.off .ans{opacity:0;transform:translateY(12px)}
+@media(max-width:600px){.pi-af .ans{right:-4px}}
 .pi-af .ans svg{width:30px;height:30px;flex:none}
 .pi-af .ans small{display:block;font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--brand);text-transform:uppercase}
 .pi-af .ans span{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin-top:3px;line-height:1.4}
