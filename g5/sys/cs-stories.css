@@ -1,0 +1,45 @@
+/* Customer stories (thẻ gradient + tab logo) — tách từ g5/styles.css để dùng trên trang con. Dữ liệu: g5/stories.js */
+.cs-head{margin-bottom:26px}.cs-head h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.035em;color:var(--ink)}.cs-head h2 em{font-style:normal;color:#001AAD}
+.csroot{position:relative;border-radius:28px;overflow:hidden;color:#fff;background:linear-gradient(180deg,#00106f 0%,#001AAD 58%,#2347e0 100%);padding:46px 52px 0}
+.csroot .st{position:absolute;width:5px;height:5px;background:rgba(16,203,255,.45)}
+.csm{display:grid;grid-template-columns:1fr 1.05fr;gap:54px;align-items:center;min-height:330px}
+.cslg{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:10px 16px;margin-bottom:24px;height:54px}.cslg img{height:30px;width:auto;max-width:150px;object-fit:contain;display:block}
+.csroot blockquote{margin:0 0 26px;font-size:clamp(21px,2.3vw,28px);line-height:1.32;font-weight:500;letter-spacing:-.015em;color:#fff;max-width:520px}
+.csw b{display:block;font-size:15px;color:#fff}.csw span{color:rgba(255,255,255,.75);font-size:14px}
+.csr{display:inline-block;margin-top:20px;font-weight:600;font-size:15px;color:#10CBFF}
+.csd{background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,10,80,.65);overflow:hidden}
+.csd .tb{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid #e3e8f4;font:600 11px 'IBM Plex Mono',monospace;color:#5b6478;letter-spacing:.04em;text-transform:uppercase}.csd .tb s{width:9px;height:9px;border-radius:50%;background:#dfe5f3;text-decoration:none}.csd .tb span{margin-left:8px}
+.csf{padding:16px 20px;border-bottom:1px solid #eef1f9;animation:csin .5s both}.csf:last-child{border:0}.csf b{display:block;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#001AAD;margin-bottom:4px}.csf span{font-size:14px;color:#171C2B}.csf span.pend{color:#9aa5bb;font-style:italic}
+@keyframes csin{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.cst{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:36px;padding-bottom:84px;position:relative;z-index:2}
+.cst button{position:relative;border:0;background:none;border-top:2px solid rgba(255,255,255,.22);padding:18px 0 4px;display:flex;justify-content:center;opacity:.55;transition:.3s;cursor:pointer}
+.cst button img{height:26px;max-width:100%;object-fit:contain;filter:brightness(0) invert(1)}
+.cst button.on,.cst button:hover{opacity:1}
+.cst button.on:before{content:"";position:absolute;left:0;top:-2px;height:2px;background:#10CBFF;width:100%}
+.csroot.run:not(.hold) .cst button.on:before{width:0;animation:cspg 7s linear forwards}
+@keyframes cspg{to{width:100%}}
+.cswv{position:absolute;left:0;right:0;bottom:0;height:70px;width:100%;pointer-events:none}
+@media(max-width:900px){.csroot{padding:30px 22px 0}.csm{grid-template-columns:1fr;gap:26px}.cst{grid-template-columns:repeat(5,1fr);gap:8px}.cst button img{height:20px}}
+/* Customer stories: cấu trúc case study mới + nền đáy không bị tối */
+.csroot{background:linear-gradient(180deg,#00128a 0%,#001AAD 45%,#2347e0 100%)}
+.cstag{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#10CBFF;margin-bottom:12px}
+.csh{font-size:clamp(24px,2.6vw,34px);line-height:1.2;letter-spacing:-.025em;color:#fff;margin:0 0 18px;max-width:540px;font-weight:600}
+.csroot blockquote{font-size:16px;line-height:1.55;font-weight:400;color:rgba(255,255,255,.88);border-left:2px solid #10CBFF;padding-left:16px;margin:0 0 22px}
+.csroot blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:13.5px;color:rgba(255,255,255,.7)}
+.csroot .pend{color:rgba(255,255,255,.6);font-style:italic}
+.csd{color:#171C2B}.csd.in{animation:csin .45s both}
+.css{padding:14px 20px;border-bottom:1px solid #eef1f9}.css:last-child{border:0}
+.css h5{margin:0 0 10px;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#001AAD}
+.csg{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}.csg small{display:block;font-size:11.5px;color:#7a879c}.csg b{font-size:14px;font-weight:600}
+.css ul{margin:0;padding-left:18px;font-size:14px;color:#2b3550;display:grid;gap:4px}
+.csks{display:grid;grid-template-columns:1fr 1fr;gap:10px}.csk{background:#f5f8ff;border-radius:12px;padding:10px 14px}.csk b{display:block;font-size:26px;letter-spacing:-.02em;color:#001AAD;line-height:1.1}.csk span{font-size:12.5px;color:#5b6478}
+.csd .pend{color:#9aa5bb;font-style:italic;font-weight:400}
+.cswm{font:700 18px Inter,sans-serif;letter-spacing:.02em;color:#171C2B;white-space:nowrap}.cst .cswm{color:#fff;font-size:15px}
+.cst{grid-template-columns:repeat(6,1fr)}
+
+/* Customer stories: khung ảnh cố định thay cho thẻ thông tin */
+.csd.csimg{aspect-ratio:4/3;padding:0;overflow:hidden;background:#0b1a6e;border-radius:18px}
+.csd.csimg img{display:block;width:100%;height:100%;object-fit:cover}
+.csph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(140deg,#eef3ff,#dbe5ff)}
+.csph img{height:48px!important;width:auto!important;object-fit:contain}.csph .cswm{font-size:28px}.csph small{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#7a879c}
+.csroot .st{display:block;padding:0;gap:0;transition:none}

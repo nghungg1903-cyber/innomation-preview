@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#001AAD"><link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../g5/sys/base.css"><link rel="stylesheet" href="../g5/sys/nav.css">
+<link rel="stylesheet" href="../g5/sys/base.css"><link rel="stylesheet" href="../g5/sys/nav.css"><link rel="stylesheet" href="../g5/sys/cs-stories.css">
 <style>
 @media(min-width:1081px){.hh2{grid-template-columns:auto minmax(0,1fr)}}
 .ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
@@ -35,10 +35,10 @@
 .appr div{padding:26px 26px 0 0;position:relative}
 .appr div:before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--cyan)}
 .appr b{display:block;font-size:17px;color:var(--ink);margin:8px 0 6px}.appr p{font-size:14px;color:var(--muted)}
-.tb{display:grid;grid-template-columns:1fr 1.1fr;gap:0;overflow:hidden;margin-top:30px}
-.tb .im{background:url(../img/cases/jw-marriott.jpg) center/cover;min-height:300px}
-.tb .tx{padding:40px}
-.tb h3{font-size:26px;letter-spacing:-.03em;line-height:1.25;margin:10px 0 12px}
+
+
+
+
 .flag{display:block;margin-top:12px;font:500 10.5px 'IBM Plex Mono',monospace;color:#b7791f;letter-spacing:.04em}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;align-items:center;margin-top:80px}
 .chk{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:16px}
@@ -62,7 +62,7 @@
 .faq details[open] summary:after{transform:rotate(45deg)}
 .faq details p{padding:0 18px 16px;font-size:14.5px;color:var(--muted)}
 .hdr a.cta,.hdr nav a{cursor:pointer}.btn{cursor:pointer}.ctabox .ct a{color:inherit}
-.tb .btn{cursor:pointer}
+
 @media(max-width:1080px){
  .hdr nav{display:none}.hdr .bar{justify-content:space-between}
  .hh2{grid-template-columns:1fr;gap:20px}.hh2 h1{white-space:normal}.hh2 .hr{justify-self:start}
@@ -71,7 +71,7 @@
  .jr-sticky{padding-top:84px!important}
  .split{grid-template-columns:1fr;gap:36px}
  .nums,.inds{grid-template-columns:1fr 1fr}.appr{grid-template-columns:1fr 1fr;row-gap:30px}
- .tb{grid-template-columns:1fr}
+ 
  .ftr .g{grid-template-columns:1fr 1fr}
 }
 @media(max-width:720px){
@@ -81,7 +81,7 @@
  .hdr .cta{padding:0 12px;font-size:12px;height:36px;white-space:nowrap}.hdr .bar{padding-left:16px;gap:8px;width:calc(100% - 24px)}.hdr img{height:20px}
  .split{margin-top:56px}.crkp{gap:6px;padding:14px}.crkp div{padding:8px}.rows,.win .hd{padding-left:14px;padding-right:14px}.prog{margin:8px 14px 4px}.pm{padding:0 14px}
  .nums b{font-size:32px}.inds,.appr{grid-template-columns:1fr}.appr{border-top:0}.appr div{padding:0 0 0 26px;border-left:1.5px solid var(--line)}.appr div:before{left:-8px;top:2px}
- .tb .tx{padding:26px}.tb .im{min-height:200px}
+ 
  .ctabox{padding:56px 20px 40px}.ctabox h2{font-size:32px}.ctabox .ct{flex-direction:column;gap:6px}
  .ftr .g{grid-template-columns:1fr}.ftr .b{flex-direction:column;gap:8px}
  .jr-sticky>.wrap>div:first-child>span.mono{display:none}
@@ -100,7 +100,6 @@ const CS=[
  {tag:'Vận tải · Mua hàng',t:'Số hóa quy trình mua hàng nhiều cấp',d:'Đề nghị mua, so sánh báo giá, phê duyệt theo ngân sách, hợp đồng và thanh toán trên một luồng.',apps:['PUR','CTR','ACC'],mock:'purchase',app:'PUR',appName:'Mua hàng',st:'Vận tải · Mua hàng nhiều cấp'},
  {tag:'Bán lẻ · Back office',t:'Tự động hóa tác vụ lặp lại trên nhiều hệ thống',d:'Nhập đơn từ email, đối soát doanh thu cửa hàng, đồng bộ tồn kho và báo cáo — có người xử lý ngoại lệ.',apps:['OFF','INV','BI'],mock:'bot',app:'OFF',appName:'Tự động hóa',st:'Bán lẻ · Back office'},
  {tag:'Tri thức doanh nghiệp',t:'Trợ lý tri thức nội bộ có trích dẫn nguồn',d:'Tập trung quy trình, chính sách, tài liệu kỹ thuật; nhân viên hỏi đáp và luôn thấy nguồn trả lời.',apps:['KMS','PTL'],mock:'kb',app:'KMS',appName:'Tri thức',st:'Tri thức · Hỏi đáp nội bộ'}];
-const terabox=()=>`<div class="card tb"><div class="im" role="img" aria-label="Khách sạn JW Marriott Saigon"></div><div class="tx"><span class="mono">Hệ sinh thái TeraBox · Hạ tầng CNTT</span><h3>JW Marriott Saigon phủ sóng Wi-Fi 6 toàn khách sạn</h3><p style="color:var(--muted);font-size:15px">Dự án hạ tầng do TeraBox, công ty mẹ của Innomation, triển khai.</p><div style="margin-top:20px"><a class="btn ghost" href="https://www.terabox.vn/insight/customer-success/a-five-star-network-upgrade-for-jw-marriott" target="_blank" rel="noopener">Xem dự án của TeraBox →</a></div></div></div>`;
 const IND=[['Năng lượng','Vật tư, mua sắm, chứng từ kho','<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',['INV','PUR']],['Bán lẻ & FMCG','Dữ liệu đa cửa hàng, back office','<path d="M4 8h16l-1 12H5zM8 8a4 4 0 0 1 8 0"/>',['OFF','SAL']],['Vận tải & Logistics','Mua sắm, đội xe, giao nhận','<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',['PUR','LOG']],['Cơ quan Nhà nước','Hồ sơ, phê duyệt, dữ liệu tại Việt Nam','<path d="M4 20h16M6 20V10M18 20V10M10 20v-6M14 20v-6M3 10l9-6 9 6z"/>',['OFF','KMS']],['Viễn thông','Quy trình hỗ trợ, báo cáo','<path d="M12 20v-8M8 8a6 6 0 0 1 8 0M5 5a10 10 0 0 1 14 0"/><circle cx="12" cy="11" r="1.5"/>',['SVD','BI']],['Tài chính & Ngân hàng','Back office, kiểm soát quy trình','<path d="M3 10l9-6 9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18"/>',['ACC','CTR']],['Sản xuất','Kho, sản xuất, tài liệu kỹ thuật','<path d="M3 20V10l6 4V10l6 4V6h6v14z"/>',['MFG','INV']],['Dịch vụ & Công nghệ','Khách hàng, dự án, tri thức','<rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',['CRM','PRJ']]];
 const inds=()=>`<div class="inds">${IND.map(i=>`<div class="card ind"><i>${S(i[2])}</i><b>${i[0]}</b><span>${i[1]}</span><div class="ic">${i[3].map(IC).join('')}</div></div>`).join('')}</div>`;
 const appr=()=>`<div class="appr">${[['Khảo sát nghiệp vụ','Hiểu quy trình hiện tại, điểm nghẽn và vai trò liên quan.'],['Thiết kế giải pháp','Chọn ứng dụng, quy tắc, luồng phê duyệt và tích hợp.'],['Triển khai & kiểm thử','Kết nối hệ thống, kiểm thử dữ liệu cùng người dùng.'],['Vận hành & mở rộng','Theo dõi ngoại lệ, đo kết quả, mở rộng phạm vi.']].map((s,i)=>`<div><span class="mono">0${i+1}</span><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}</div>`;
@@ -113,11 +112,12 @@ const html=HERO({h1:'Câu chuyện <b>khách hàng</b>',p:'Doanh nghiệp và c�
  <section class="sec" style="padding-top:30px"><div class="wrap">${nums()}</div></section>`+
  SCROLLY.html('jr','<div class="eyebrow">Customer stories</div><h2>Bốn bài toán, <em>bốn cách vận hành mới</em></h2>',steps,shot)+`
  <section class="sec soft"><div class="wrap"><div class="eyebrow">Industries</div><h2>Phù hợp với <em>nhiều ngành</em></h2><p class="lede">Dành cho doanh nghiệp có quy trình, dữ liệu và hệ thống vận hành phức tạp.</p>${inds()}</div></section>
- <section class="sec"><div class="wrap"><div class="eyebrow">Our approach</div><h2>Mỗi dự án bắt đầu từ <em>một quy trình</em></h2>${appr()}${care()}<div class="eyebrow" style="margin-top:64px">Hệ sinh thái</div><h2 style="font-size:32px">Năng lực từ <em>công ty mẹ TeraBox</em></h2>${terabox()}</div></section>
+ <section class="sec"><div class="wrap"><div class="eyebrow">Our approach</div><h2>Mỗi dự án bắt đầu từ <em>một quy trình</em></h2>${appr()}${care()}<div class="cs-head" style="margin-top:80px"><div class="eyebrow">Customer Success</div><h2>Khách hàng <em>của Innomation</em></h2></div><div class="csroot" id="csRoot"></div></div></section>
  ${faq()}${cta('Doanh nghiệp có <em>bài toán tương tự?</em>','Chúng tôi phân tích quy trình, hệ thống hiện tại và đề xuất lộ trình phù hợp.')}`;
 document.getElementById('root').innerHTML=html;
 SCROLLY.init('jr',steps,shot?step:null);
 shell({active:'Khách hàng'});
 M169.fit();
 </script>
+<script>window.$=window.$||(id=>document.getElementById(id));</script><script src="../g5/stories.js"></script>
 </body></html>
