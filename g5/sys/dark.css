@@ -1,0 +1,110 @@
+/* Giao diện tối — bật khi <html data-theme="dark"> (g5/sys/theme.js).
+   Mockup sản phẩm (.m169, .win, .mk…) giữ nền sáng như ảnh chụp giao diện. */
+
+/* Nút chuyển Sáng / Tối */
+.thm{all:unset;box-sizing:border-box;cursor:pointer;width:40px;height:40px;border-radius:999px;display:inline-grid;place-items:center;color:#374151;flex:none;transition:background .2s}
+.thm:hover{background:rgba(17,24,39,.07)}.thm:focus-visible{outline:2px solid #10CBFF;outline-offset:2px}
+.thm svg{width:19px;height:19px;display:block}.thm .i-moon{display:block}.thm .i-sun{display:none}
+[data-theme=dark] .thm .i-moon{display:none}[data-theme=dark] .thm .i-sun{display:block}
+[data-theme=dark] .thm{color:#dbe4ff}[data-theme=dark] .thm:hover{background:rgba(255,255,255,.08)}
+
+[data-theme=dark]{color-scheme:dark;
+  --ink:#F1F4FF;--text:#C9D3EA;--muted:#93A1BE;--faint:#6F7D9B;
+  --line:#1E2A4D;--line2:#24315A;--soft:#0A1130;--soft2:#0A1130;--lav:#17224D;--white:#0E1638;
+  --accent:#6E8BFF;--dk-bg:#060A1E;--dk-card:#0E1638;--dk-card2:#121B42}
+[data-theme=dark] body{background:var(--dk-bg);color:var(--text)}
+[data-theme=dark] h1,[data-theme=dark] h2,[data-theme=dark] h3,[data-theme=dark] h4{color:var(--ink)}
+[data-theme=dark] h2 em,[data-theme=dark] h1 em{color:#7C96FF}
+[data-theme=dark] .eyebrow{color:#10CBFF}
+[data-theme=dark] .link{color:#8FA6FF}
+[data-theme=dark] .card,[data-theme=dark] .pill{background:var(--dk-card);border-color:var(--line);color:var(--text)}
+[data-theme=dark] .pill.on{background:#2442E0;border-color:#2442E0;color:#fff}
+[data-theme=dark] .chip{background:var(--lav);color:#AFC0FF}
+[data-theme=dark] .sec.soft,[data-theme=dark] .soft{background:var(--soft)}
+[data-theme=dark] .btn{background:#2442E0;border-color:#2442E0}
+[data-theme=dark] .btn.ghost{background:transparent;color:#C9D6FF;border-color:#33427A}
+[data-theme=dark] .btn.white{background:#fff;color:#001AAD;border-color:#fff}
+[data-theme=dark] .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+
+/* Hero: gradient tan vào nền tối thay vì trắng */
+[data-theme=dark] .hero{background:radial-gradient(60% 34% at 50% 80%,rgba(60,100,255,.55),rgba(60,100,255,0) 70%),radial-gradient(80% 50% at 12% 8%,rgba(0,40,200,.5),rgba(0,40,200,0) 70%),linear-gradient(#00104F 0%,#001A9C 40%,#1238C8 66%,#0B1A5E 86%,var(--dk-bg) 100%)}
+[data-theme=dark] .hero-l{background:radial-gradient(900px 380px at 50% 0%,#14205A,#0A1130 60%,var(--dk-bg))}
+
+/* Dải logo khách hàng: logo trắng mờ, rê chuột hiện rõ */
+[data-theme=dark] .lstrip .lab{color:var(--muted)}
+[data-theme=dark] .lt img{filter:brightness(0) invert(1);opacity:.55}
+[data-theme=dark] .lt img:hover{filter:brightness(0) invert(1);opacity:.95}
+
+/* CTA + footer */
+[data-theme=dark] .ctabox{background:radial-gradient(900px 380px at 50% 0%,#18246A,#0C1438 60%,#0A1130);border-color:var(--line)}
+[data-theme=dark] .ctabox .ct{color:var(--muted)}
+[data-theme=dark] .ftr{background:#050817;color:#8a97b4;border-top:1px solid var(--line)}
+[data-theme=dark] .ftr h6{color:var(--ink)}
+[data-theme=dark] .ftr img[src$="logo.png"]{content:url(../../img/logo-white.png)}
+
+/* Header dạng viên thuốc */
+[data-theme=dark] .header .nav,[data-theme=dark] .header.scrolled .nav{background:rgba(12,18,46,.82);border-color:rgba(120,140,220,.22);box-shadow:0 12px 32px -16px rgba(0,0,0,.7)}
+[data-theme=dark] .header .navlinks>a,[data-theme=dark] .header .nvb,[data-theme=dark] .header:not(.scrolled) .navlinks>a,[data-theme=dark] .header:not(.scrolled) .nvb{color:#D5DDF3}
+[data-theme=dark] .header .navlinks>a:hover,[data-theme=dark] .header .nvb:hover,[data-theme=dark] .header .nvb[aria-expanded=true],[data-theme=dark] .header:not(.scrolled) .navlinks>a:hover,[data-theme=dark] .header:not(.scrolled) .nvb:hover{background:rgba(255,255,255,.08);color:#fff}
+[data-theme=dark] .header .brand .lg-c{display:none!important}[data-theme=dark] .header .brand .lg-w{display:block!important}
+[data-theme=dark] .header .navright .button.secondary,[data-theme=dark] .header:not(.scrolled) .navright .button.secondary{background:transparent;color:#E4EAFF;border-color:#33427A}
+[data-theme=dark] .header{background:transparent}
+/* Menu thả xuống, mega menu, ngăn kéo mobile */
+[data-theme=dark] .dd,[data-theme=dark] .mega-in,[data-theme=dark] .nav-dlg .nd-p{background:#0E1638;border-color:#24315A;color:#E4EAFF;box-shadow:0 24px 48px -24px rgba(0,0,0,.8)}
+[data-theme=dark] .dd-it,[data-theme=dark] .mg-it,[data-theme=dark] .mg-card,[data-theme=dark] .mn-apps a,[data-theme=dark] .mn-links a,[data-theme=dark] .nav-dlg .nd-h{color:#E4EAFF}
+[data-theme=dark] .dd-it:hover,[data-theme=dark] .mg-it:hover{background:rgba(255,255,255,.05)}
+[data-theme=dark] .dd-it small,[data-theme=dark] .mg-it small,[data-theme=dark] .mg-card small,[data-theme=dark] .mg-s,[data-theme=dark] .mn-gt small{color:#8E9BB8}
+[data-theme=dark] .mg-card{border-color:#24315A}[data-theme=dark] .mg-card.hl{background:#141F4D;border-color:#2B3A75}
+[data-theme=dark] .mn-links a{border-color:#1E2A4D}
+
+/* Trang Khách hàng: khối Customer Success, banner, thẻ câu chuyện */
+[data-theme=dark] .csroot{background:linear-gradient(var(--dk-card),var(--dk-card)) padding-box,linear-gradient(120deg,#10CBFF,#2563EB 50%,#24315A 80%) border-box}
+[data-theme=dark] .cs-head h2 em{color:#7C96FF}
+[data-theme=dark] .csh{color:var(--ink)}[data-theme=dark] .cstag{color:#10CBFF}
+[data-theme=dark] .csroot blockquote{color:#C9D3EA}[data-theme=dark] .csroot blockquote cite{color:#8E9BB8}
+[data-theme=dark] .csr{color:#8FA6FF}
+[data-theme=dark] .cst button{border-top-color:rgba(255,255,255,.12)}
+[data-theme=dark] .cst button img{filter:brightness(0) invert(1);opacity:.75}
+[data-theme=dark] .cst .cswm{color:#fff}
+[data-theme=dark] .cst button.on:before{background:#10CBFF}
+[data-theme=dark] .cslg{border-color:transparent}
+[data-theme=dark] .ban{background:linear-gradient(var(--dk-card),var(--dk-card)) padding-box,linear-gradient(120deg,#10CBFF,#2563EB 50%,#24315A 80%) border-box;color:#fff}
+[data-theme=dark] .sc .th{background:linear-gradient(150deg,#16214F,#0F1840)}
+[data-theme=dark] .tabs button{color:var(--muted)}[data-theme=dark] .tabs button[aria-selected=true]{color:#fff;border-color:#10CBFF}
+[data-theme=dark] .sc .tg{color:#10CBFF}
+[data-theme=dark] .hero:after{background:linear-gradient(rgba(6,10,30,0),var(--dk-bg) 92%)}
+/* Khối giữ sáng (gắn tự động bởi theme.js) */
+[data-theme=dark] .lt-is{--ink:#0B1020;--text:#15223d;--muted:#5e6c84;--faint:#9aa5bb;--line:#e3e8f4;--line2:#dfe5ef;--soft:#f4f7fb;--soft2:#f6f8fd;--lav:#eef2ff;--white:#fff;--accent:#2347E0;color:var(--text);color-scheme:light}
+[data-theme=dark] .lt-is .card,[data-theme=dark] .lt-is .pill{background:#fff;border-color:var(--line);color:var(--text)}
+[data-theme=dark] .lt-is .eyebrow{color:#001AAD}[data-theme=dark] .lt-is h2 em,[data-theme=dark] .lt-is h1 em{color:#2347E0}
+[data-theme=dark] .lt-is .link{color:#001AAD}
+
+/* ===== Trang Home (g5/styles.css) ===== */
+[data-theme=dark] main>section,[data-theme=dark] section.section,[data-theme=dark] .lstrip{background-color:transparent}
+[data-theme=dark] #ecosystem{background:linear-gradient(var(--dk-bg),#0A1338)}
+[data-theme=dark] #platform{background:radial-gradient(rgba(110,139,255,.16) 1px,transparent 1.6px) 0 0/22px 22px,var(--dk-bg)}
+[data-theme=dark] #ai{background:var(--soft)}
+[data-theme=dark] main h2,[data-theme=dark] main h3{color:var(--ink)}
+[data-theme=dark] .lt-is h2,[data-theme=dark] .lt-is h3,[data-theme=dark] .lt-is h4{color:#0B1020}
+[data-theme=dark] #whyTitle,[data-theme=dark] #depTitle{color:var(--ink)}
+[data-theme=dark] .wy p,[data-theme=dark] .ai2h p,[data-theme=dark] .dh p,[data-theme=dark] li .t small,[data-theme=dark] #depTxt,[data-theme=dark] .dthen small,[data-theme=dark] .ijrole span,[data-theme=dark] .ijbr span,[data-theme=dark] .cta3 p,[data-theme=dark] .cta3ft a,[data-theme=dark] .a2li span{color:var(--muted)}
+[data-theme=dark] li .t b,[data-theme=dark] .ijrole,[data-theme=dark] .ijbr .hb span,[data-theme=dark] .cta3ft a b{color:var(--ink)}
+[data-theme=dark] li.on .t b,[data-theme=dark] #depKw,[data-theme=dark] #depThen span,[data-theme=dark] .a2li b,[data-theme=dark] .a2lk,[data-theme=dark] .blgall,[data-theme=dark] .journey-heading h2 em{color:#8FA6FF}
+[data-theme=dark] #depThen span.on{color:#10CBFF}
+[data-theme=dark] .e2g .cc{color:#C9D3EA}
+[data-theme=dark] .cta3{background:radial-gradient(900px 380px at 50% 0%,#18246A,#0C1438 60%,#0A1130);border-color:var(--line)}
+[data-theme=dark] .journey-heading h2 em{color:#8FA6FF!important;-webkit-text-fill-color:#8FA6FF}
+/* Trang Đặt lịch Demo */
+[data-theme=dark] body.dpg{background:radial-gradient(1100px 520px at 15% 0%,#14205A,transparent 60%),var(--dk-bg)}
+[data-theme=dark] .dpback,[data-theme=dark] .dpback .dpl{color:#8FA6FF}
+[data-theme=dark] .dml p{color:var(--muted)}[data-theme=dark] .dml li,[data-theme=dark] .dmh b{color:var(--text)}
+[data-theme=dark] .dptop img{content:url(../../img/logo-white.png)}
+
+/* Nút chuyển ngôn ngữ VI / EN */
+html.i18n-wait body{visibility:hidden}
+.lng{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid #dfe3ea;flex:none}
+.lng button{all:unset;box-sizing:border-box;cursor:pointer;height:30px;min-width:34px;padding:0 8px;border-radius:999px;font:600 12px Inter,sans-serif;color:#5b6478;text-align:center;line-height:30px}
+.lng button[aria-pressed=true]{background:#001AAD;color:#fff}
+.lng button:focus-visible{outline:2px solid #10CBFF;outline-offset:1px}
+[data-theme=dark] .lng{border-color:#33427A}[data-theme=dark] .lng button{color:#C9D3EA}[data-theme=dark] .lng button[aria-pressed=true]{background:#2442E0;color:#fff}
+@media(max-width:720px){.lng button{min-width:30px;padding:0 6px;font-size:11px}}
