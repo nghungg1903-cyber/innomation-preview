@@ -43,3 +43,29 @@
 .csph{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(140deg,#eef3ff,#dbe5ff)}
 .csph img{height:48px!important;width:auto!important;object-fit:contain}.csph .cswm{font-size:28px}.csph small{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#7a879c}
 .csroot .st{display:block;padding:0;gap:0;transition:none}
+
+/* Theme sáng: gradient lavender thay nền xanh đậm */
+.csroot{color:var(--ink);background:radial-gradient(700px 320px at 88% 0%,rgba(16,203,255,.16),rgba(16,203,255,0) 70%),linear-gradient(160deg,#F7F9FF 0%,#EAF0FF 55%,#DCE6FF 100%);border:1px solid #dfe6f7}
+.csroot .st{background:rgba(0,26,173,.18)}
+.cslg{border:1px solid #e3e8f4;box-shadow:0 8px 20px -12px rgba(0,26,173,.3)}
+.cstag{color:#2347E0}
+.csh{color:#171C2B}
+.csroot blockquote{color:#3c4860;border-left-color:#10CBFF}
+.csroot blockquote cite{color:#6b7a90}
+.csroot .pend{color:#9aa5bb}
+.csr{color:#001AAD}
+.csd.csimg{box-shadow:0 30px 60px -28px rgba(0,26,173,.45)}
+.cst button{border-top-color:rgba(0,26,173,.14);opacity:.6}
+.cst button img{filter:grayscale(1)}
+.cst button.on img,.cst button:hover img{filter:none}
+.cst button.on:before{background:#001AAD}
+.cst .cswm{color:#171C2B}
+.cswv path:first-child{fill:#2563EB;opacity:.08}.cswv path:last-child{fill:#fff;opacity:.6}
+/* Nền trắng loang xanh biển */
+.csroot{background:radial-gradient(520px 340px at 100% 0%,rgba(16,203,255,.22),rgba(16,203,255,0) 70%),radial-gradient(560px 380px at 0% 100%,rgba(37,99,235,.16),rgba(37,99,235,0) 70%),radial-gradient(420px 260px at 55% 55%,rgba(16,203,255,.08),rgba(16,203,255,0) 70%),#fff;border-color:#e3e8f4}
+.cswv path:first-child{fill:#10CBFF;opacity:.1}.cswv path:last-child{fill:#2563EB;opacity:.05}
+/* Phương án D: nền trắng, viền gradient cyan→xanh, quầng sáng sau ảnh */
+.csroot{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#10CBFF,#2563EB 50%,#e3e8f4 80%) border-box}
+.csd.csimg{position:relative;overflow:visible;box-shadow:0 0 0 1px rgba(16,203,255,.25),0 40px 90px -20px rgba(16,203,255,.55),0 20px 60px -30px rgba(37,99,235,.6)}
+.csd.csimg img{border-radius:18px}
+.cswv{display:none}.cst{padding-bottom:56px}
