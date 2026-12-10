@@ -16,7 +16,7 @@ window.navInit=function(R){
     ['#implementation','Lộ trình triển khai','Bắt đầu nhỏ, mở rộng dần','<path d="M4 19h4v-5h4v-4h4V6h4"/>']];
   const RES=[
     ['#blogs','Blog & Insight','Góc nhìn về vận hành & AI','<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/>'],
-    ['#stories','Câu chuyện khách hàng','Doanh nghiệp đang dùng AgentFlow','<path d="M4 5h16v11H9l-5 4z"/>'],
+    ['cau-chuyen-khach-hang/','Câu chuyện khách hàng','Doanh nghiệp đang dùng AgentFlow','<path d="M4 5h16v11H9l-5 4z"/>'],
     ['#faq','Câu hỏi thường gặp','Giải đáp nhanh về AgentFlow','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/>'],
     ['mailto:sales@innomation.vn','Liên hệ','sales@innomation.vn · 028 7309 9009','<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>']];
   const AU={CRM:'ung-dung/crm/',SAL:'ung-dung/ban-hang/',SVD:'ung-dung/service-desk/',PUR:'ung-dung/mua-hang/',INV:'ung-dung/kho-hang/',LOG:'ung-dung/van-chuyen/',MFG:'ung-dung/san-xuat/',ACC:'ung-dung/ke-toan/',BUD:'ung-dung/ngan-sach/',AST:'ung-dung/tai-san/',CTR:'ung-dung/hop-dong/',HRM:'ung-dung/nhan-su/',PRJ:'ung-dung/du-an/',OFF:'ung-dung/van-phong-so/',KMS:'ung-dung/tri-thuc/',BI:'ung-dung/bao-cao/',PTL:'ung-dung/cong-thong-tin/'};
@@ -63,7 +63,7 @@ window.navInit=function(R){
       ${G.map(g=>`<div class="mn-g">${g[4]?`<a class="mn-gt" href="${u(g[4])}" data-close-link style="color:${g[1]}">${g[0]} →<small>${g[2]}</small></a>`:`<div class="mn-gt" style="color:${g[1]}">${g[0]}<small>${g[2]}</small></div>`}<div class="mn-apps">${g[3].map(a=>`<a href="${u(AU[a[0]]||g[4]||'#ecosystem')}" data-close-link>${ic(a[0])}${a[1]}</a>`).join('')}</div></div>`).join('')}
       <a class="mn-card" href="${u('#platform')}" data-close-link><b>Tùy biến ứng dụng theo nhu cầu</b> →</a>
       <div class="mn-h">Giải pháp</div><div class="mn-links">${SOL.map(lk).join('')}</div>
-      <div class="mn-h">Khám phá</div><div class="mn-links">${lk(['#cta','Bảng giá'])}${lk(['#stories','Khách hàng'])}${RES.map(lk).join('')}</div>
+      <div class="mn-h">Khám phá</div><div class="mn-links">${lk(['#cta','Bảng giá'])}${lk(['cau-chuyen-khach-hang/','Khách hàng'])}${RES.map(lk).join('')}</div>
       ${R?`<a class="button" href="${R}demo/" style="width:100%;margin-top:18px">Đặt lịch Demo / Tư vấn</a>`:`<button class="button" data-dialog="demo" style="width:100%;margin-top:18px">Đặt lịch Demo / Tư vấn</button>`}
     </div>`};
 };
