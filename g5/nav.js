@@ -68,7 +68,7 @@ window.navInit=function(R){
       <a class="mn-card" href="${u('#platform')}" data-close-link><b>Tùy biến ứng dụng theo nhu cầu</b> →</a>
       <div class="mn-h">Giải pháp</div><div class="mn-links">${SOL.map(lk).join('')}</div>
       <div class="mn-h">Tài nguyên</div><div class="mn-links">${RES.map(lk).join('')}</div>
-      <div class="mn-h">Khám phá</div><div class="mn-links">${lk(['#cta','Bảng giá'])}${lk(['cau-chuyen-khach-hang/','Khách hàng'])}${lk(['mailto:sales@innomation.vn','Liên hệ'])}</div>
+      <div class="mn-h">Khám phá</div><div class="mn-links">${lk(['#cta','Bảng giá'])}${lk(['cau-chuyen-khach-hang/','Khách hàng'])}${lk(['ve-innomation/','Về Innomation'])}${lk(['https://innomation.vn/career','Tuyển dụng'])}${lk(['mailto:sales@innomation.vn','Liên hệ'])}</div>
       ${R?`<a class="button" href="${R}demo/" style="width:100%;margin-top:18px">Đặt lịch Demo / Tư vấn</a>`:`<button class="button" data-dialog="demo" style="width:100%;margin-top:18px">Đặt lịch Demo / Tư vấn</button>`}
     </div>`};
 };
@@ -90,6 +90,7 @@ window.siteFooter=function(R,o){
     ${col('Sản phẩm',[['khach-hang/','Hệ Khách hàng'],['cung-ung/','Hệ Cung ứng'],['tai-chinh/','Hệ Tài chính'],['van-hanh/','Hệ Vận hành'],['tri-thuc/','Hệ Tri thức'],['#ecosystem','Tất cả ứng dụng']])}
     ${col('Giải pháp',[['giai-phap/#nganh','Theo ngành'],['giai-phap/#bai-toan','Theo bài toán'],['giai-phap/#trien-khai','Triển khai & bảo mật'],['giai-phap/#lo-trinh','Lộ trình triển khai'],['#cta','Bảng giá']])}
     ${col('Tài nguyên',[['blog/','Blog & Insight'],['cau-chuyen-khach-hang/','Câu chuyện khách hàng'],['tai-nguyen/#tai-lieu','Tài liệu tải về'],['tai-nguyen/#thuat-ngu','Thuật ngữ'],['#faq','Câu hỏi thường gặp']])}
+    ${col('Công ty',[['ve-innomation/','Về Innomation'],['https://innomation.vn/career','Tuyển dụng'],['ve-innomation/#thong-tin','Thông tin doanh nghiệp'],['demo/','Liên hệ tư vấn']])}
     <div class="ct"><h6>Liên hệ</h6><a href="tel:02873099009">${I('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}028 7309 9009</a><a href="mailto:sales@innomation.vn">${I('<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>')}sales@innomation.vn</a><a href="mailto:info@innomation.vn">${I('<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>')}info@innomation.vn</a><span>${I('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}36 Mạc Đĩnh Chi, Phường Tân Định, TP. Hồ Chí Minh</span></div>
    </div></div>
   <div class="sft-trust"><span>${I('<path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/>')}Cloud · On-premise · Hybrid</span><span>${I('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}Dữ liệu lưu trữ tại Việt Nam</span><span>${I('<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>')}Hỗ trợ model AI chạy nội bộ</span><a class="go" href="${R}demo/">Đặt lịch Demo / Tư vấn →</a></div>

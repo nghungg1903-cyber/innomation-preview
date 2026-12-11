@@ -37,23 +37,31 @@
 .appr .st em{margin-left:auto;font-style:normal;font:600 10px 'IBM Plex Mono',monospace;color:#9aa5bb;white-space:nowrap}
 .appr .mono{color:#9aa5bb;margin-bottom:4px;display:block}
 /* Dải ngành: cột đang chọn mở rộng */
-.inds{display:flex;gap:12px;margin-top:36px;min-height:430px}
-.ind{flex:1 1 0;min-width:0;border-radius:22px;padding:22px;display:flex;flex-direction:column;color:#fff;position:relative;overflow:hidden;cursor:pointer;transition:flex-grow .45s cubic-bezier(.2,.7,.2,1);scroll-margin-top:120px;outline:none}
-.ind.on{flex-grow:2.9;cursor:default}
+.inds{display:flex;gap:12px;margin-top:36px;min-height:460px}
+.ind{flex:1 1 0;min-width:0;border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;position:relative;overflow:hidden;cursor:pointer;background:linear-gradient(180deg,#fbfcff 0%,#e4eaff 100%);border:1px solid #cdd6ef;transition:flex-grow .45s cubic-bezier(.2,.7,.2,1),background .3s;scroll-margin-top:120px;outline:none}
+.ind:not(.on):hover{background:linear-gradient(180deg,#f4f7ff 0%,#d4deff 100%);border-color:#aebcf0}
+[data-theme=dark] .ind:not(.on){border-color:#2e3a63;background:linear-gradient(180deg,#121a33,#1a2550)}
 .ind:focus-visible{box-shadow:0 0 0 3px #10CBFF}
-.ind .n{font:600 12px 'IBM Plex Mono',monospace;opacity:.7}
-.ind .ic{background:rgba(255,255,255,.16);color:#fff;margin-top:14px}
-.ind h3{color:#fff;font-size:18px;line-height:1.22;margin-top:auto;letter-spacing:-.02em}
-.ind ul{list-style:none;padding:0;margin:12px 0 0;font-size:13px;display:grid;gap:6px;opacity:.92}
-.ind .pain{font-size:14px;line-height:1.55;opacity:.92;margin-top:16px;max-width:460px}
+.ind .top{display:flex;align-items:center;justify-content:space-between}
+.ind .n{font:600 12px 'IBM Plex Mono',monospace;color:var(--faint);position:relative}
+.ind h3{font-size:17px;line-height:1.28;margin-top:auto;letter-spacing:-.015em;color:var(--ink)}
 .ind .x{display:none}
-.ind.on .x{display:block}.ind.on ul .x{display:list-item}
-.ind.on h3{font-size:24px;margin-top:auto}
-.ind .aps{margin-top:16px}.ind .ap{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}
-.ind .lk{margin-top:16px;font-size:13.5px;font-weight:700;color:#fff}
+.ind.on{flex-grow:4.2;cursor:default;background:linear-gradient(160deg,#2347E0,#001AAD);border-color:transparent;color:#fff}
+.ind.on .x{display:block}
+.ind.on .ic{background:rgba(255,255,255,.14);color:#fff}
+.ind.on .n{color:rgba(255,255,255,.6)}
+.ind.on h3{color:#fff;font-size:26px;letter-spacing:-.025em}
+.ind .pain{font-size:15px;line-height:1.55;color:rgba(255,255,255,.82);margin-top:10px;max-width:460px}
+.ind ul{list-style:none;padding:18px 0 0;margin:18px 0 0;border-top:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;font-size:14px;line-height:1.4}
+.ind.on ul.x{display:grid}
+.ind li{display:flex;gap:8px}.ind li:before{content:"✓";color:#10CBFF;font-weight:700;flex:none}
+.ind .ft{display:none;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;flex-wrap:wrap}
+.ind.on .ft{display:flex}
+.ind .aps{display:flex;gap:6px}.ind .aps svg{width:30px;height:30px;border-radius:8px;background:#fff}
+.ind .lk{font-size:14px;font-weight:700;color:#fff;white-space:nowrap}
 .ind .lk:hover{text-decoration:underline}
-.ind .bolt-o{position:absolute;right:-30px;top:-40px;width:170px;fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.4;pointer-events:none}
-.ind:not(.on):hover{filter:brightness(1.08)}
+.ind .bolt-o{display:none;position:absolute;right:28px;top:-60px;width:120px;fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.3;pointer-events:none}
+.ind.on .bolt-o{display:block}
 .hint{font-size:13px;color:var(--faint);margin-top:14px}
 /* Enterprise */
 .ent{background:#0B1020;color:#fff;padding:96px 0;margin-top:96px;position:relative;overflow:hidden}
@@ -89,7 +97,8 @@
 [data-theme=dark] .steps b{color:#9db0ff}
 @media(max-width:1080px){
  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
- .inds{flex-direction:column;min-height:0}.ind,.ind.on{flex:none;cursor:default}.ind .x{display:block}.ind ul .x{display:list-item}.ind h3,.ind.on h3{margin-top:18px;font-size:21px}.ind .n{position:absolute;right:22px;top:22px}.ind h3{order:1}.ind .pain{order:2;margin-top:8px}.ind ul{order:3}.ind .aps{order:4}.ind .lk{order:5}
+ .inds{flex-direction:column;min-height:0;gap:10px}.ind,.ind.on{flex:none}.ind{padding:18px 20px}.ind .top{display:none}.ind h3{margin-top:0;font-size:17px}.ind:not(.on) h3{display:flex;justify-content:space-between;align-items:center;gap:12px}.ind:not(.on) h3:after{content:"+";color:var(--brand);font-weight:500;font-size:22px;line-height:1}
+ .ind.on .top{display:flex}.ind.on{padding:22px}.ind.on h3{margin-top:22px;font-size:22px}.ind ul{grid-template-columns:1fr}
  .hint{display:none}
  .dg{grid-template-columns:1fr}
  .road{grid-template-columns:1fr;gap:32px}
@@ -129,6 +138,7 @@ const IND=[
  ['vien-thong','tel','Viễn thông & dịch vụ CNTT','Yêu cầu khách hàng đến từ nhiều kênh, SLA và hợp đồng dịch vụ khó theo dõi tập trung.',['Yêu cầu có SLA','Hợp đồng dịch vụ','Triển khai dự án','Gia hạn & tái ký'],['SVD','CTR','PRJ','CRM'],'linear-gradient(170deg,#7a4ff0,#4b23b8)'],
  ['logistics','log','Phân phối & logistics','Đơn bán, tồn kho và điều phối xe nằm trên các file khác nhau, đối chiếu công nợ mất nhiều ngày.',['Đơn bán đến giao hàng','Điều phối xe','Nhập xuất kho','Đối chiếu công nợ'],['SAL','LOG','INV','ACC'],'linear-gradient(170deg,#e2557a,#a92a51)'],
  ['tap-doan','grp','Tập đoàn đa ngành','Mỗi công ty con một cách làm, ngân sách và phê duyệt chi khó kiểm soát tập trung.',['Ngân sách liên công ty','Phê duyệt chi nhiều cấp','Hợp đồng tập trung','Báo cáo hợp nhất'],['BUD','ACC','CTR','BI'],'linear-gradient(170deg,#0b86c4,#075a85)']];
+const LI=c=>`<svg viewBox="0 0 96 96" aria-hidden="true">${(window.LOGOB&&LOGOB[c])||''}</svg>`;
 /* [id, bài toán, mô tả ngắn, ứng dụng] */
 const UC=[
  ['phe-duyet','Phê duyệt nhiều cấp','Duyệt theo hạn mức, nhắc hạn tự động, ký ngay trên điện thoại.','OFF'],
@@ -162,11 +172,11 @@ const bx=(u,i)=>{
  return `<a class="bx${i===1?' wide':''}" id="${u[0]}" href="../ung-dung/${AU[u[3]]}/">${ap(u[3])}<h3>${u[1]}</h3>${ba}${go}</a>`};
 const bento=`<section class="sec" id="bai-toan" style="padding-bottom:0"><div class="wrap"><div class="sh"><div><div class="eyebrow">Theo bài toán</div><h2>8 bài toán <em>doanh nghiệp hay bắt đầu</em></h2></div><a class="link" href="../demo/">Bài toán khác? Trao đổi với chúng tôi →</a></div><div class="bento">${UC.map(bx).join('')}</div></div></section>`;
 
-const ind=(d,i)=>`<article class="ind${i===0?' on':''}" id="${d[0]}" style="background:${d[6]}" tabindex="0" aria-expanded="${i===0}">${BOLTO}<span class="n">0${i+1}</span><div class="ic">${SV(I[d[1]])}</div>
- <p class="pain x">${d[3]}</p><h3>${d[2]}</h3>
- <ul>${d[4].map((x,k)=>`<li${k>1?' class="x"':''}>· ${x}</li>`).join('')}</ul>
- <div class="aps x">${d[5].map(ap).join('')}</div><a class="lk x" href="../demo/">Đặt lịch Demo cho ngành này →</a></article>`;
-const inds=`<section class="sec" id="nganh" style="padding-bottom:0"><div class="wrap"><div class="eyebrow">Theo ngành</div><h2>Bắt đầu đúng chỗ <em>trong từng ngành</em></h2><p class="lede">Quy trình nên tự động hóa trước và các ứng dụng AgentFlow thường dùng cho mỗi nhóm ngành.</p><div class="inds">${IND.map(ind).join('')}</div><p class="hint">Chọn một ngành để xem chi tiết. Gợi ý tham khảo, phạm vi thật được thống nhất sau khảo sát.</p></div></section>`;
+const ind=(d,i)=>`<article class="ind${i===0?' on':''}" id="${d[0]}" tabindex="0" aria-expanded="${i===0}">${BOLTO}<div class="top"><span class="ic">${SV(I[d[1]])}</span><span class="n">0${i+1}</span></div>
+ <h3>${d[2]}</h3><p class="pain x">${d[3]}</p>
+ <ul class="x">${d[4].map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="ft"><span class="aps" title="${d[5].map(c=>AN[c]).join(', ')}">${d[5].map(LI).join('')}</span><a class="lk" href="../demo/">Đặt lịch Demo cho ngành này →</a></div></article>`;
+const inds=`<section class="sec" id="nganh" style="padding-bottom:0"><div class="wrap"><div class="eyebrow">Theo ngành</div><h2>Bắt đầu đúng chỗ <em>trong từng ngành</em></h2><p class="lede">Quy trình nên tự động hóa trước và các ứng dụng AgentFlow thường dùng cho mỗi nhóm ngành.</p><div class="inds">${IND.map(ind).join('')}</div><p class="hint">Bấm vào một ngành để xem chi tiết. Gợi ý tham khảo, phạm vi thật được thống nhất sau khảo sát.</p></div></section>`;
 
 const ent=`<section class="ent" id="trien-khai">${BOLTO}<div class="wrap"><div class="eyebrow">Enterprise &amp; Public sector</div><h2>Dữ liệu của bạn, <em>trên hạ tầng bạn chọn</em></h2><p class="lede">Phù hợp yêu cầu bảo mật của doanh nghiệp lớn và cơ quan Nhà nước.</p>
  <div class="dg">
