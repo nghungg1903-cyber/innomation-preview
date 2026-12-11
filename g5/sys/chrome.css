@@ -1,0 +1,55 @@
+/* Khung chung toàn site: dropdown Giải pháp 2 cột + footer. Trang chủ nạp trong <head>, trang con do shell.js nạp. */
+.dd.dd2[hidden]{display:none}
+.dd.dd2{width:560px;display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;padding:14px}
+.dd2 .d2c{display:flex;flex-direction:column;padding:4px}
+.dd2 .d2c a{padding:7px 10px;border-radius:8px;font-size:13.5px;color:#374151;line-height:1.35}
+.dd2 .d2c a:hover{background:#f5f7fb;color:#001AAD}
+.dd2 .d2c a.d2h{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#001AAD;padding:6px 10px 8px}
+.dd2 .d2f{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;padding:12px 10px 4px;border-top:1px solid #eceef2}
+.dd2 .d2f a{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:#111827}
+.dd2 .d2f a b{color:#001AAD;font-weight:700}
+.dd2 .d2f i{width:30px;height:30px;border-radius:8px;background:#f1f4fb;color:#001AAD;display:grid;place-items:center}
+.dd2 .d2f i svg{width:16px;height:16px}
+[data-theme=dark] .dd2 .d2c a{color:#C9D3EA}
+[data-theme=dark] .dd2 .d2c a:hover{background:rgba(255,255,255,.06);color:#fff}
+[data-theme=dark] .dd2 .d2c a.d2h,[data-theme=dark] .dd2 .d2f a b{color:#9db0ff}
+[data-theme=dark] .dd2 .d2f{border-color:#1E2A4D}[data-theme=dark] .dd2 .d2f a{color:#F1F4FF}
+[data-theme=dark] .dd2 .d2f i{background:#17224D;color:#9db0ff}
+
+/* Footer */
+.sft{position:relative;overflow:hidden;margin-top:96px;background:radial-gradient(900px 420px at 85% 0%,rgba(35,71,224,.35),transparent 70%),linear-gradient(180deg,#00104F,#000A30);color:#aab6d3;font-size:14px;line-height:1.6}
+.sft a{color:inherit;text-decoration:none;transition:color .2s}
+.sft a:hover{color:#fff}
+.sft .wrap{position:relative;z-index:1;width:min(1200px,calc(100% - 64px));margin:0 auto}
+.sft-bolt{position:absolute;right:-60px;top:-90px;width:420px;height:auto;fill:none;stroke:#10CBFF;stroke-width:.7;opacity:.22;pointer-events:none}
+.sft-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,2.65fr);gap:64px;padding:72px 0 56px}
+.sft-brand img{height:28px;width:auto;display:block}
+.sft-brand .sl{margin:16px 0 0;font-size:15px;font-weight:600;color:#fff}
+.sft-brand .ds{margin:10px 0 0;max-width:340px;font-size:14px;color:#8d9abb}
+.sft-soc{display:flex;gap:10px;margin-top:24px}
+.sft-soc a{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:#dbe4ff;transition:background .2s,border-color .2s,color .2s}
+.sft-soc a:hover{background:#10CBFF;border-color:#10CBFF;color:#00104F}
+.sft-soc svg{width:18px;height:18px}
+.sft-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.sft h6{margin:0 0 16px;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#10CBFF}
+.sft-cols a,.sft-cols span{display:block;padding:5px 0;font-size:14px}
+.sft-cols .ct a,.sft-cols .ct span{display:flex;gap:10px;align-items:flex-start}
+.sft-cols .ct svg{width:16px;height:16px;flex:none;margin-top:4px;color:#10CBFF}
+.sft-trust{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:22px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
+.sft-trust span{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#dbe4ff}
+.sft-trust svg{width:18px;height:18px;color:#10CBFF;flex:none}
+.sft-trust .go{margin-left:auto;display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:8px;background:#fff;color:#001AAD;font-weight:700;font-size:14px;white-space:nowrap}
+.sft-trust .go:hover{background:#10CBFF;color:#00104F}
+.sft-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0 28px;font-size:12.5px;color:#7a88ab}
+.sft-bot .nt{color:#5f6d92}
+.sft :focus-visible{outline:2px solid #10CBFF;outline-offset:2px;border-radius:4px}
+[data-theme=dark] .sft{background:radial-gradient(900px 420px at 85% 0%,rgba(35,71,224,.22),transparent 70%),linear-gradient(180deg,#070C26,#03061A);border-top:1px solid #1E2A4D}
+@media(max-width:1080px){.sft-top{grid-template-columns:1fr;gap:40px}.sft-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.dd.dd2{width:auto}}
+@media(max-width:720px){
+ .sft{margin-top:64px}.sft .wrap{width:calc(100% - 32px)}
+ .sft-top{padding:52px 0 40px}.sft-bolt{width:240px;right:-70px;top:-40px}
+ .sft-cols{gap:28px 20px}
+ .sft-trust{flex-direction:column;align-items:flex-start}.sft-trust .go{margin-left:0;width:100%;justify-content:center}
+ .sft-bot{flex-direction:column;gap:6px}
+}

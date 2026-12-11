@@ -9,16 +9,20 @@ window.navInit=function(R){
     ['Tri thức','#0b86c4','Tài liệu & báo cáo',[['KMS','Tri thức','Quy trình, tài liệu'],['BI','Báo cáo','Dashboard điều hành'],['PTL','Cổng thông tin','Tự phục vụ']],'tri-thuc/']];
   const SVG=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const SOL=[
-    ['#platform','Nền tảng AgentFlow','Một lõi cho dữ liệu, quy trình, AI','<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'],
-    ['#ai','AI Agent','Phân loại, tóm tắt, đề xuất','<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'],
-    ['#workflows','Quy trình mẫu','Phê duyệt, mua hàng, onboarding','<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/>'],
-    ['#deployment','Triển khai & bảo mật','Cloud · On-premise · Hybrid','<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>'],
-    ['#implementation','Lộ trình triển khai','Bắt đầu nhỏ, mở rộng dần','<path d="M4 19h4v-5h4v-4h4V6h4"/>']];
+    ['giai-phap/','Tổng quan giải pháp','AgentFlow theo ngành và theo bài toán','<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'],
+    ['giai-phap/#nganh','Theo ngành','Bán lẻ, năng lượng, Nhà nước…','<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/>'],
+    ['giai-phap/#bai-toan','Theo bài toán','Phê duyệt, mua hàng, hợp đồng…','<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/>'],
+    ['giai-phap/#trien-khai','Triển khai & bảo mật','Cloud · On-premise · Hybrid','<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>'],
+    ['giai-phap/#lo-trinh','Lộ trình triển khai','Bắt đầu nhỏ, mở rộng dần','<path d="M4 19h4v-5h4v-4h4V6h4"/>']];
+  /* Dropdown Giải pháp trên desktop: 2 cột Theo ngành / Theo bài toán */
+  const SIND=[['ban-le','Bán lẻ & chuỗi cửa hàng'],['nang-luong','Năng lượng & sản xuất'],['nha-nuoc','Cơ quan Nhà nước'],['vien-thong','Viễn thông & dịch vụ CNTT'],['logistics','Phân phối & logistics'],['tap-doan','Tập đoàn đa ngành']];
+  const SUC=[['phe-duyet','Phê duyệt nhiều cấp'],['mua-hang','Mua hàng đến thanh toán'],['doi-chieu','Đối chiếu hóa đơn'],['onboarding','Onboarding nhân sự'],['sla','Tiếp nhận yêu cầu có SLA'],['hop-dong','Hợp đồng'],['tri-thuc','Hỏi đáp tài liệu nội bộ'],['bao-cao','Báo cáo điều hành']];
   const RES=[
-    ['#blogs','Blog & Insight','Góc nhìn về vận hành & AI','<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/>'],
+    ['tai-nguyen/','Trung tâm tài nguyên','Bài viết, tài liệu, thuật ngữ','<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/>'],
+    ['blog/','Blog & Insight','Góc nhìn về vận hành & AI','<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/>'],
     ['cau-chuyen-khach-hang/','Câu chuyện khách hàng','Doanh nghiệp đang dùng AgentFlow','<path d="M4 5h16v11H9l-5 4z"/>'],
-    ['#faq','Câu hỏi thường gặp','Giải đáp nhanh về AgentFlow','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/>'],
-    ['mailto:sales@innomation.vn','Liên hệ','sales@innomation.vn · 028 7309 9009','<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>']];
+    ['tai-nguyen/#tai-lieu','Tài liệu tải về','Brochure, whitepaper, hồ sơ năng lực','<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/>'],
+    ['#faq','Câu hỏi thường gặp','Giải đáp nhanh về AgentFlow','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/>']];
   const AU={CRM:'ung-dung/crm/',SAL:'ung-dung/ban-hang/',SVD:'ung-dung/service-desk/',PUR:'ung-dung/mua-hang/',INV:'ung-dung/kho-hang/',LOG:'ung-dung/van-chuyen/',MFG:'ung-dung/san-xuat/',ACC:'ung-dung/ke-toan/',BUD:'ung-dung/ngan-sach/',AST:'ung-dung/tai-san/',CTR:'ung-dung/hop-dong/',HRM:'ung-dung/nhan-su/',PRJ:'ung-dung/du-an/',OFF:'ung-dung/van-phong-so/',KMS:'ung-dung/tri-thuc/',BI:'ung-dung/bao-cao/',PTL:'ung-dung/cong-thong-tin/'};
   const ic=c=>`<svg viewBox="0 0 96 96" aria-hidden="true">${(typeof LOGOB!=='undefined'&&LOGOB[c])||''}</svg>`;
   const item=([h,t,d,p])=>`<a class="dd-it" href="${u(h)}"><i>${SVG(p)}</i><span><b>${t}</b><small>${d}</small></span></a>`;
@@ -30,7 +34,7 @@ window.navInit=function(R){
     <div class="mg-cards"><a class="mg-card hl" href="${u('#platform')}"><i class="mc-ic">${SVG('<path d="M14.7 6.3a4 4 0 0 0 5 5L12 19l-4 1 1-4 7.7-7.7z"/><path d="M4 4l5 5"/>')}</i><span><b>Tùy biến ứng dụng theo nhu cầu</b><small>Thiết kế thêm ứng dụng, biểu mẫu và quy trình riêng cho doanh nghiệp</small></span><em>Tìm hiểu →</em></a>
     <a class="mg-card" href="${u('#ecosystem')}"><i class="mc-ic">${SVG('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')}</i><span><b>Tất cả ứng dụng AgentFlow</b><small>17 ứng dụng, chung một lõi dữ liệu</small></span><em>Xem →</em></a></div></div>`;
   }
-  const gp=document.getElementById('mm-gp');if(gp)gp.innerHTML=SOL.map(item).join('');
+  const gp=document.getElementById('mm-gp');if(gp){gp.classList.add('dd2');gp.innerHTML=`<div class="d2c"><a class="d2h" href="${u('giai-phap/#nganh')}">Theo ngành →</a>${SIND.map(x=>`<a href="${u('giai-phap/#'+x[0])}">${x[1]}</a>`).join('')}</div><div class="d2c"><a class="d2h" href="${u('giai-phap/#bai-toan')}">Theo bài toán →</a>${SUC.map(x=>`<a href="${u('giai-phap/#'+x[0])}">${x[1]}</a>`).join('')}</div><div class="d2f"><a href="${u('giai-phap/#trien-khai')}"><i>${SVG(SOL[3][3])}</i>Triển khai &amp; bảo mật</a><a href="${u('giai-phap/')}"><b>Tổng quan giải pháp →</b></a></div>`}
   const tn=document.getElementById('mm-tn');if(tn)tn.innerHTML=RES.map(item).join('');
 
   /* Mở / đóng */
@@ -63,8 +67,31 @@ window.navInit=function(R){
       ${G.map(g=>`<div class="mn-g">${g[4]?`<a class="mn-gt" href="${u(g[4])}" data-close-link style="color:${g[1]}">${g[0]} →<small>${g[2]}</small></a>`:`<div class="mn-gt" style="color:${g[1]}">${g[0]}<small>${g[2]}</small></div>`}<div class="mn-apps">${g[3].map(a=>`<a href="${u(AU[a[0]]||g[4]||'#ecosystem')}" data-close-link>${ic(a[0])}${a[1]}</a>`).join('')}</div></div>`).join('')}
       <a class="mn-card" href="${u('#platform')}" data-close-link><b>Tùy biến ứng dụng theo nhu cầu</b> →</a>
       <div class="mn-h">Giải pháp</div><div class="mn-links">${SOL.map(lk).join('')}</div>
-      <div class="mn-h">Khám phá</div><div class="mn-links">${lk(['#cta','Bảng giá'])}${lk(['cau-chuyen-khach-hang/','Khách hàng'])}${RES.map(lk).join('')}</div>
+      <div class="mn-h">Tài nguyên</div><div class="mn-links">${RES.map(lk).join('')}</div>
+      <div class="mn-h">Khám phá</div><div class="mn-links">${lk(['#cta','Bảng giá'])}${lk(['cau-chuyen-khach-hang/','Khách hàng'])}${lk(['mailto:sales@innomation.vn','Liên hệ'])}</div>
       ${R?`<a class="button" href="${R}demo/" style="width:100%;margin-top:18px">Đặt lịch Demo / Tư vấn</a>`:`<button class="button" data-dialog="demo" style="width:100%;margin-top:18px">Đặt lịch Demo / Tư vấn</button>`}
     </div>`};
 };
 if(document.getElementById('mm-sp'))navInit('');
+
+/* Footer toàn site. R = đường dẫn về gốc ('' ở trang chủ, '../' ở trang con). o.note: dòng ghi chú bản dựng thử */
+window.siteFooter=function(R,o){
+  R=R||'';o=o||{};const u=h=>/^(mailto:|tel:|https?:)/.test(h)?h:R+h;
+  const I=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const F=p=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${p}</svg>`;
+  const col=(t,L)=>`<div><h6>${t}</h6>${L.map(([h,x])=>`<a href="${u(h)}"${/^https?:/.test(h)?' target="_blank" rel="noopener"':''}>${x}</a>`).join('')}</div>`;
+  const f=document.createElement('footer');f.className='sft';
+  f.innerHTML=`<svg class="sft-bolt" viewBox="0 0 100 200" aria-hidden="true"><path d="M62 4 L14 112 H50 L34 196 L90 78 H54 L78 4 Z"/></svg><div class="wrap">
+  <div class="sft-top"><div class="sft-brand"><a href="${R||'./'}" aria-label="Innomation – về trang chủ"><img src="${R}img/logo-white.png" alt="innomation"></a>
+   <p class="sl">The trusted partner in Automation Solution</p>
+   <p class="ds">AgentFlow giúp doanh nghiệp thiết kế, điều phối và tự động hóa quy trình nghiệp vụ, kết nối con người, dữ liệu, hệ thống và AI.</p>
+   <div class="sft-soc"><a href="https://www.linkedin.com/company/innomation-technology/" target="_blank" rel="noopener" aria-label="LinkedIn">${F('<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.6 4.78 6V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.72 0-1.98 1.33-1.98 2.7V21h-4z"/>')}</a><a href="https://www.facebook.com/profile.php?id=61578706206291" target="_blank" rel="noopener" aria-label="Facebook">${F('<path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.86.25-1.45 1.5-1.45h1.55V4.5c-.27-.04-1.2-.12-2.27-.12-2.25 0-3.78 1.37-3.78 3.9v2.22H8v3h2.5V21z"/>')}</a><a href="https://www.youtube.com/@InnomationTechnology" target="_blank" rel="noopener" aria-label="YouTube">${F('<path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.75 2 12 2 12s0 3.25.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.25 22 12 22 12s0-3.25-.4-4.8zM10 15V9l5.2 3z"/>')}</a></div></div>
+   <div class="sft-cols">
+    ${col('Sản phẩm',[['khach-hang/','Hệ Khách hàng'],['cung-ung/','Hệ Cung ứng'],['tai-chinh/','Hệ Tài chính'],['van-hanh/','Hệ Vận hành'],['tri-thuc/','Hệ Tri thức'],['#ecosystem','Tất cả ứng dụng']])}
+    ${col('Giải pháp',[['giai-phap/#nganh','Theo ngành'],['giai-phap/#bai-toan','Theo bài toán'],['giai-phap/#trien-khai','Triển khai & bảo mật'],['giai-phap/#lo-trinh','Lộ trình triển khai'],['#cta','Bảng giá']])}
+    ${col('Tài nguyên',[['blog/','Blog & Insight'],['cau-chuyen-khach-hang/','Câu chuyện khách hàng'],['tai-nguyen/#tai-lieu','Tài liệu tải về'],['tai-nguyen/#thuat-ngu','Thuật ngữ'],['#faq','Câu hỏi thường gặp']])}
+    <div class="ct"><h6>Liên hệ</h6><a href="tel:02873099009">${I('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}028 7309 9009</a><a href="mailto:sales@innomation.vn">${I('<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>')}sales@innomation.vn</a><a href="mailto:info@innomation.vn">${I('<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>')}info@innomation.vn</a><span>${I('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}36 Mạc Đĩnh Chi, Phường Tân Định, TP. Hồ Chí Minh</span></div>
+   </div></div>
+  <div class="sft-trust"><span>${I('<path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/>')}Cloud · On-premise · Hybrid</span><span>${I('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>')}Dữ liệu lưu trữ tại Việt Nam</span><span>${I('<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>')}Hỗ trợ model AI chạy nội bộ</span><a class="go" href="${R}demo/">Đặt lịch Demo / Tư vấn →</a></div>
+  <div class="sft-bot"><span>© 2026 Innomation Technology Corporation. Công ty Cổ phần Công nghệ Innomation.</span>${o.note?`<span class="nt">${o.note}</span>`:''}</div></div>`;
+  return f};

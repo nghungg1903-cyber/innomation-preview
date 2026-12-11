@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Giải pháp – AgentFlow theo ngành và theo bài toán | Innomation</title>
+<meta name="description" content="AgentFlow cho bán lẻ, năng lượng, cơ quan Nhà nước, viễn thông, logistics và tập đoàn đa ngành: phê duyệt nhiều cấp, mua hàng, đối chiếu hóa đơn, tiếp nhận yêu cầu có SLA. Triển khai Cloud, On-premise hoặc Hybrid, dữ liệu lưu trữ tại Việt Nam.">
+<meta name="theme-color" content="#001AAD"><link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../g5/sys/base.css"><link rel="stylesheet" href="../g5/sys/nav.css"><link rel="stylesheet" href="../g5/sys/dark.css"><link rel="stylesheet" href="../g5/sys/pages.css"><script src="../g5/sys/theme.js"></script><script src="../g5/sys/i18n.js"></script>
+<style>
+/* Hero: câu hỏi "Bạn đang cần…" */
+.need{margin-top:36px}
+.need .mono{margin-bottom:12px}
+.need .pills{display:flex;flex-wrap:wrap;gap:8px;max-width:940px}
+.need .pills a{border:1px solid var(--line2);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;background:var(--white,#fff);color:var(--text);transition:background .2s,color .2s,border-color .2s}
+.need .pills a:hover{background:var(--ink);border-color:var(--ink);color:var(--white,#fff)}
+/* Bento bài toán */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.bx{border-radius:22px;padding:22px;background:var(--soft2);border:1px solid transparent;display:flex;flex-direction:column;position:relative;overflow:hidden;color:inherit;scroll-margin-top:120px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.bx:hover{border-color:#c9d4ff;transform:translateY(-2px);box-shadow:var(--sh-card)}
+.bx:target{border-color:var(--accent);box-shadow:0 0 0 3px rgba(35,71,224,.18)}
+.bx h3{font-size:18px;line-height:1.25;letter-spacing:-.02em;margin-top:14px}
+.bx .bf{font-size:13px;color:var(--faint);line-height:1.45;margin-top:10px}
+.bx .bf b{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
+.bx .af{font-size:14px;color:var(--text);line-height:1.5;margin-top:6px}
+.bx .af b{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;margin-right:6px;color:#127a45}
+.bx .go{margin-top:auto;padding-top:16px;font-size:13.5px;font-weight:700;color:var(--brand)}
+.bx.big{grid-column:span 2;grid-row:span 2;background:linear-gradient(160deg,#eef3ff,#d7e1ff);padding:30px}
+.bx.big h3{font-size:28px;margin-top:10px}.bx.big .af{font-size:15.5px}
+.bx.big .mono{color:var(--brand)}
+.bx.wide{grid-column:span 2;background:#0B1020;color:#fff}
+.bx.wide h3{color:#fff}.bx.wide .bf{color:#8d99b5}.bx.wide .af{color:#dbe4ff}.bx.wide .af b{color:#10CBFF}.bx.wide .go{color:#10CBFF}
+.bx.wide .ap{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff}
+.bx .ap{align-self:flex-start}
+.appr{margin-top:24px;background:#fff;border-radius:14px;border:1px solid #dfe5ef;box-shadow:0 22px 44px -26px rgba(0,26,173,.5);padding:16px 18px;color:#15223d}
+.appr .st{display:flex;gap:10px;align-items:center;font-size:13px;padding:9px 0;border-top:1px solid #f0f2f7}
+.appr .st:first-of-type{border-top:0}
+.appr .st i{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-style:normal;font-weight:700}
+.appr .st i.d{background:#e6f6ee;color:#127a45}.appr .st i.n{background:#001AAD;color:#fff}.appr .st i.w{background:#f0f2f7;color:#9aa5bb}
+.appr .st em{margin-left:auto;font-style:normal;font:600 10px 'IBM Plex Mono',monospace;color:#9aa5bb;white-space:nowrap}
+.appr .mono{color:#9aa5bb;margin-bottom:4px;display:block}
+/* Dải ngành: cột đang chọn mở rộng */
+.inds{display:flex;gap:12px;margin-top:36px;min-height:430px}
+.ind{flex:1 1 0;min-width:0;border-radius:22px;padding:22px;display:flex;flex-direction:column;color:#fff;position:relative;overflow:hidden;cursor:pointer;transition:flex-grow .45s cubic-bezier(.2,.7,.2,1);scroll-margin-top:120px;outline:none}
+.ind.on{flex-grow:2.9;cursor:default}
+.ind:focus-visible{box-shadow:0 0 0 3px #10CBFF}
+.ind .n{font:600 12px 'IBM Plex Mono',monospace;opacity:.7}
+.ind .ic{background:rgba(255,255,255,.16);color:#fff;margin-top:14px}
+.ind h3{color:#fff;font-size:18px;line-height:1.22;margin-top:auto;letter-spacing:-.02em}
+.ind ul{list-style:none;padding:0;margin:12px 0 0;font-size:13px;display:grid;gap:6px;opacity:.92}
+.ind .pain{font-size:14px;line-height:1.55;opacity:.92;margin-top:16px;max-width:460px}
+.ind .x{display:none}
+.ind.on .x{display:block}.ind.on ul .x{display:list-item}
+.ind.on h3{font-size:24px;margin-top:auto}
+.ind .aps{margin-top:16px}.ind .ap{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}
+.ind .lk{margin-top:16px;font-size:13.5px;font-weight:700;color:#fff}
+.ind .lk:hover{text-decoration:underline}
+.ind .bolt-o{position:absolute;right:-30px;top:-40px;width:170px;fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.4;pointer-events:none}
+.ind:not(.on):hover{filter:brightness(1.08)}
+.hint{font-size:13px;color:var(--faint);margin-top:14px}
+/* Enterprise */
+.ent{background:#0B1020;color:#fff;padding:96px 0;margin-top:96px;position:relative;overflow:hidden}
+.ent h2{color:#fff}.ent h2 em{color:#10CBFF}.ent .eyebrow{color:#10CBFF}
+.ent .lede{color:#aab4cc}
+.ent .bolt-o{position:absolute;right:-90px;top:-60px;width:300px;fill:none;stroke:#10CBFF;stroke-width:.8;opacity:.22}
+.ent .wrap{position:relative;z-index:1}
+.dg>div{backdrop-filter:blur(2px)}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;position:relative}
+.dg>div{border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px;background:rgba(255,255,255,.03)}
+.dg b{display:block;font-size:19px;margin-bottom:6px}.dg small{color:#aab4cc;font-size:14px;line-height:1.55;display:block}
+.dg .vis{height:96px;margin-bottom:20px;border-radius:14px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;gap:12px;color:#10CBFF}
+.dg .vis span{width:48px;height:48px;border-radius:12px;border:1.5px solid rgba(16,203,255,.75);display:grid;place-items:center}
+.dg .vis span.f{background:rgba(16,203,255,.22)}
+.dg .vis svg{width:22px;height:22px}
+.dg .vis em{font-style:normal;font:600 10px 'IBM Plex Mono',monospace;color:#8d99b5;letter-spacing:.06em}
+.crow{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:34px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);font-size:14.5px;color:#dbe4ff;position:relative}
+.crow b{color:#10CBFF;margin-right:6px}
+/* Lộ trình */
+.road{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.road .bt{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.steps{display:grid;gap:10px;counter-reset:s}
+.steps div{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:14.5px;background:var(--white,#fff)}
+.steps b{font:600 12px 'IBM Plex Mono',monospace;color:var(--brand);flex:none;width:28px}
+.steps strong{color:var(--ink);font-weight:600}
+.steps span{margin-left:auto;color:var(--faint);font-size:13px;text-align:right}
+.steps .pl{background:var(--lav);border-color:#c9d4ff}
+.lstrip{padding:72px 0 8px}
+[data-theme=dark] .bx.big{background:linear-gradient(160deg,#17224D,#101a44)}
+[data-theme=dark] .bx.big .mono,[data-theme=dark] .bx .go{color:#9db0ff}
+[data-theme=dark] .bx.wide{background:#050817;border-color:var(--line)}
+[data-theme=dark] .steps .pl{border-color:var(--line2)}
+[data-theme=dark] .steps b{color:#9db0ff}
+@media(max-width:1080px){
+ .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .inds{flex-direction:column;min-height:0}.ind,.ind.on{flex:none;cursor:default}.ind .x{display:block}.ind ul .x{display:list-item}.ind h3,.ind.on h3{margin-top:18px;font-size:21px}.ind .n{position:absolute;right:22px;top:22px}.ind h3{order:1}.ind .pain{order:2;margin-top:8px}.ind ul{order:3}.ind .aps{order:4}.ind .lk{order:5}
+ .hint{display:none}
+ .dg{grid-template-columns:1fr}
+ .road{grid-template-columns:1fr;gap:32px}
+}
+@media(max-width:720px){
+ .bento{grid-template-columns:1fr}.bx.big,.bx.wide{grid-column:auto;grid-row:auto}.bx.big{padding:22px}.bx.big h3{font-size:24px}
+ .need .pills a{font-size:13px;padding:8px 13px}
+ .ent{padding:64px 0;margin-top:64px}
+ .steps div{flex-wrap:wrap;gap:4px 14px}.steps span{margin-left:44px;text-align:left;width:100%}
+ .road .bt{flex-direction:column}.road .bt .btn{justify-content:center}
+}
+</style></head><body>
+<script src="../g5/sys/logob.js"></script><script src="../g5/nav.js"></script><script src="../g5/sys/shell.js"></script>
+<main id="root"></main>
+<script>
+(function(){
+const SV=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const BOLTO='<svg class="bolt-o" viewBox="0 0 100 200" aria-hidden="true"><path d="M62 4 L14 112 H50 L34 196 L90 78 H54 L78 4 Z"/></svg>';
+const I={
+ retail:'<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/>',
+ energy:'<path d="M3 21V10l6 4V10l6 4V5h6v16z"/>',
+ gov:'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/>',
+ tel:'<path d="M12 12v9"/><circle cx="12" cy="10" r="2"/><path d="M7.8 5.8a6 6 0 0 0 0 8.4M16.2 5.8a6 6 0 0 1 0 8.4"/>',
+ log:'<path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+ grp:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',
+ cloud:'<path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/>',
+ srv:'<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'};
+const AN={CRM:'Khách hàng',SAL:'Bán hàng',SVD:'Service Desk',PUR:'Mua hàng',INV:'Kho hàng',LOG:'Vận chuyển',MFG:'Sản xuất',ACC:'Kế toán',BUD:'Ngân sách',AST:'Tài sản',CTR:'Hợp đồng',HRM:'Nhân sự',PRJ:'Dự án',OFF:'Văn phòng số',KMS:'Tri thức',BI:'Báo cáo',PTL:'Cổng thông tin'};
+const AU={CRM:'crm',SAL:'ban-hang',SVD:'service-desk',PUR:'mua-hang',INV:'kho-hang',LOG:'van-chuyen',MFG:'san-xuat',ACC:'ke-toan',BUD:'ngan-sach',AST:'tai-san',CTR:'hop-dong',HRM:'nhan-su',PRJ:'du-an',OFF:'van-phong-so',KMS:'tri-thuc',BI:'bao-cao',PTL:'cong-thong-tin'};
+const ap=c=>`<span class="ap"><svg viewBox="0 0 96 96" aria-hidden="true">${(window.LOGOB&&LOGOB[c])||''}</svg>${AN[c]}</span>`;
+/* [id, icon, tên, nỗi đau, quy trình nên bắt đầu, ứng dụng, nền] */
+const IND=[
+ ['ban-le','retail','Bán lẻ & chuỗi cửa hàng','Hàng trăm cửa hàng gửi yêu cầu qua tin nhắn và email rời rạc, khó biết việc nào đang chậm.',['Mở cửa hàng mới','Đề nghị bổ sung hàng','Sự cố tại cửa hàng','Onboarding nhân viên ca'],['SVD','PUR','INV','HRM'],'linear-gradient(170deg,#2347E0,#001AAD)'],
+ ['nang-luong','energy','Năng lượng & sản xuất','Lịch bảo trì, vật tư và hồ sơ kỹ thuật nằm ở nhiều nơi, khó truy vết khi kiểm tra.',['Bảo trì thiết bị định kỳ','Lệnh sản xuất & QC','Cấp phát vật tư','Hồ sơ kỹ thuật'],['AST','MFG','INV','KMS'],'linear-gradient(170deg,#0e9f8a,#06645a)'],
+ ['nha-nuoc','gov','Cơ quan Nhà nước','Tờ trình, hồ sơ và báo cáo định kỳ vẫn đi bằng giấy, dữ liệu cần giữ trong nội bộ.',['Tờ trình & phê duyệt văn bản','Tiếp nhận hồ sơ','Quản lý đề tài, dự án','Báo cáo định kỳ'],['OFF','PRJ','BI','PTL'],'linear-gradient(170deg,#1a2442,#0B1020)'],
+ ['vien-thong','tel','Viễn thông & dịch vụ CNTT','Yêu cầu khách hàng đến từ nhiều kênh, SLA và hợp đồng dịch vụ khó theo dõi tập trung.',['Yêu cầu có SLA','Hợp đồng dịch vụ','Triển khai dự án','Gia hạn & tái ký'],['SVD','CTR','PRJ','CRM'],'linear-gradient(170deg,#7a4ff0,#4b23b8)'],
+ ['logistics','log','Phân phối & logistics','Đơn bán, tồn kho và điều phối xe nằm trên các file khác nhau, đối chiếu công nợ mất nhiều ngày.',['Đơn bán đến giao hàng','Điều phối xe','Nhập xuất kho','Đối chiếu công nợ'],['SAL','LOG','INV','ACC'],'linear-gradient(170deg,#e2557a,#a92a51)'],
+ ['tap-doan','grp','Tập đoàn đa ngành','Mỗi công ty con một cách làm, ngân sách và phê duyệt chi khó kiểm soát tập trung.',['Ngân sách liên công ty','Phê duyệt chi nhiều cấp','Hợp đồng tập trung','Báo cáo hợp nhất'],['BUD','ACC','CTR','BI'],'linear-gradient(170deg,#0b86c4,#075a85)']];
+/* [id, bài toán, trước, sau, ứng dụng] */
+const UC=[
+ ['phe-duyet','Phê duyệt nhiều cấp','Trình ký giấy, không biết hồ sơ đang nằm ở ai.','Duyệt theo hạn mức, nhắc hạn tự động, ký ngay trên điện thoại.','OFF'],
+ ['mua-hang','Mua hàng đến thanh toán','Đề nghị, báo giá và PO nằm ở ba nơi khác nhau.','Một luồng từ đề nghị đến thanh toán, AI so sánh báo giá.','PUR'],
+ ['doi-chieu','Đối chiếu hóa đơn','Đối chiếu tay từng dòng giữa hóa đơn, PO và phiếu nhập.','AI bóc tách và đối chiếu, kế toán chỉ xử lý ngoại lệ.','ACC'],
+ ['onboarding','Onboarding nhân sự','Checklist Excel, người mới thiếu tài khoản ngày đầu.','Tự giao việc cho IT, hành chính, quản lý và theo dõi đến khi xong.','HRM'],
+ ['sla','Tiếp nhận yêu cầu có SLA','Yêu cầu lẫn trong hộp thư, trễ hạn mới biết.','AI phân loại, giao đúng người, cảnh báo trước khi trễ SLA.','SVD'],
+ ['hop-dong','Hợp đồng','Bản mới nhất nằm trong email của ai đó.','Soạn từ mẫu, duyệt, ký và nhắc gia hạn trên một nơi.','CTR'],
+ ['tri-thuc','Hỏi đáp tài liệu nội bộ','Phải hỏi người làm lâu năm mới biết quy định.','Hỏi đáp trên tài liệu nội bộ, câu trả lời kèm trích dẫn nguồn.','KMS'],
+ ['bao-cao','Báo cáo điều hành','Tổng hợp Excel thủ công vào cuối tháng.','Dashboard cập nhật theo dữ liệu từ chính các quy trình.','BI']];
+const JR=[['01','Khảo sát & xác định phạm vi','Chúng tôi khảo sát'],['02','Thiết kế & cấu hình','Doanh nghiệp duyệt thiết kế'],['03','Thử nghiệm & go-live','Người dùng chạy thử'],['04','Mở rộng & tối ưu','Đồng hành mở rộng']];
+const FAQ=[
+ ['AgentFlow có phù hợp với ngành của doanh nghiệp tôi không?','AgentFlow là một nền tảng chung với 17 ứng dụng nghiệp vụ trên cùng một lõi dữ liệu. Mỗi ngành chọn ứng dụng và quy trình phù hợp, sau đó cấu hình theo cách doanh nghiệp đang vận hành. Chúng tôi khảo sát trước để đề xuất điểm bắt đầu.'],
+ ['Nên bắt đầu tự động hóa từ quy trình nào?','Thường là quy trình có nhiều bước chuyển tay, nhiều cấp duyệt hoặc hay trễ hạn, vì hiệu quả thấy được sớm. Phạm vi cụ thể được thống nhất sau khảo sát.'],
+ ['AgentFlow có kết nối với ERP và hệ thống đang dùng không?','Có. AgentFlow tích hợp qua API, MCP, RPA, kết nối cơ sở dữ liệu và đăng nhập một lần (SSO), để quy trình mới chạy cùng hệ thống hiện có thay vì thay thế chúng.'],
+ ['Có triển khai trên hạ tầng nội bộ được không?','Có. Doanh nghiệp chọn Cloud, On-premise hoặc Hybrid. Dữ liệu lưu trữ tại Việt Nam và AgentFlow hỗ trợ model AI chạy nội bộ, nên dữ liệu không bị đưa ra ngoài.'],
+ ['Sau khi go-live, Innomation hỗ trợ thế nào?','Chúng tôi đồng hành 12 tháng sau triển khai, bắt đầu bằng giai đoạn hypercare ngay sau go-live, rồi cùng doanh nghiệp mở rộng sang quy trình tiếp theo.']];
+const LG=['circlek','guardian','avenue','dost-hcm','evn-genco3','mobifone','gimasys'];
+
+const hero=`<section class="pg-hero">${BOLTO}<div class="wrap"><div class="crumbs"><a href="../">Trang chủ</a><span>/</span><b>Giải pháp</b></div>
+ <h1>Một nền tảng. <em>Đúng bài toán</em> của từng doanh nghiệp.</h1>
+ <p class="lede">AgentFlow được cấu hình theo ngành và theo quy trình, để đội ngũ dùng được ngay từ tuần đầu thử nghiệm.</p>
+ <div class="bt"><a class="btn" href="../demo/">Đặt lịch Demo / Tư vấn →</a><a class="btn ghost" href="#nganh">Xem theo ngành</a></div>
+ <div class="need"><div class="mono">Bạn đang cần…</div><div class="pills">${UC.map(u=>`<a href="#${u[0]}">${u[1]}</a>`).join('')}</div></div></div></section>`;
+
+const bx=(u,i)=>{
+ const ba=`<p class="bf"><b>Trước</b>${u[2]}</p><p class="af"><b>Sau</b>${u[3]}</p>`;
+ const go=`<span class="go">Xem ứng dụng ${AN[u[4]]} →</span>`;
+ if(i===0)return `<a class="bx big" id="${u[0]}" href="../ung-dung/${AU[u[4]]}/"><span class="mono">Bài toán phổ biến nhất</span><h3>${u[1]}</h3>${ba}
+  <div class="appr" aria-hidden="true"><span class="mono">Tờ trình mua sắm · minh họa</span><div class="st"><i class="d">✓</i>Trưởng phòng đã duyệt<em>09:12</em></div><div class="st"><i class="d">✓</i>AI kiểm tra ngân sách: còn đủ hạn mức<em>09:12</em></div><div class="st"><i class="n">3</i><b>Giám đốc khối duyệt</b><em>Hạn 17:00</em></div><div class="st"><i class="w">4</i>Kế toán lập PO<em>—</em></div></div>${go}</a>`;
+ return `<a class="bx${i===1?' wide':''}" id="${u[0]}" href="../ung-dung/${AU[u[4]]}/">${ap(u[4])}<h3>${u[1]}</h3>${ba}${go}</a>`};
+const bento=`<section class="sec" id="bai-toan" style="padding-bottom:0"><div class="wrap"><div class="sh"><div><div class="eyebrow">Theo bài toán</div><h2>8 bài toán <em>doanh nghiệp hay bắt đầu</em></h2></div><a class="link" href="../demo/">Bài toán khác? Trao đổi với chúng tôi →</a></div><div class="bento">${UC.map(bx).join('')}</div></div></section>`;
+
+const ind=(d,i)=>`<article class="ind${i===0?' on':''}" id="${d[0]}" style="background:${d[6]}" tabindex="0" aria-expanded="${i===0}">${BOLTO}<span class="n">0${i+1}</span><div class="ic">${SV(I[d[1]])}</div>
+ <p class="pain x">${d[3]}</p><h3>${d[2]}</h3>
+ <ul>${d[4].map((x,k)=>`<li${k>1?' class="x"':''}>· ${x}</li>`).join('')}</ul>
+ <div class="aps x">${d[5].map(ap).join('')}</div><a class="lk x" href="../demo/">Đặt lịch Demo cho ngành này →</a></article>`;
+const inds=`<section class="sec" id="nganh" style="padding-bottom:0"><div class="wrap"><div class="eyebrow">Theo ngành</div><h2>Bắt đầu đúng chỗ <em>trong từng ngành</em></h2><p class="lede">Quy trình nên tự động hóa trước và các ứng dụng AgentFlow thường dùng cho mỗi nhóm ngành.</p><div class="inds">${IND.map(ind).join('')}</div><p class="hint">Chọn một ngành để xem chi tiết. Gợi ý tham khảo, phạm vi thật được thống nhất sau khảo sát.</p></div></section>`;
+
+const ent=`<section class="ent" id="trien-khai">${BOLTO}<div class="wrap"><div class="eyebrow">Enterprise &amp; Public sector</div><h2>Dữ liệu của bạn, <em>trên hạ tầng bạn chọn</em></h2><p class="lede">Phù hợp yêu cầu bảo mật của doanh nghiệp lớn và cơ quan Nhà nước.</p>
+ <div class="dg">
+  <div><div class="vis"><span class="f">${SV(I.cloud)}</span></div><b>Cloud</b><small>Bắt đầu nhanh, Innomation vận hành hạ tầng, dữ liệu lưu trữ tại Việt Nam.</small></div>
+  <div><div class="vis"><span>${SV(I.srv)}</span><span>${SV(I.lock)}</span></div><b>On-premise</b><small>Cài trên hạ tầng của tổ chức, model AI chạy nội bộ, dữ liệu không ra ngoài.</small></div>
+  <div><div class="vis"><span class="f">${SV(I.cloud)}</span><em>+</em><span>${SV(I.srv)}</span></div><b>Hybrid</b><small>Dữ liệu nhạy cảm giữ trong nội bộ, phần còn lại chạy trên cloud.</small></div>
+ </div>
+ <div class="crow"><span><b>✓</b>Phân quyền theo vai trò</span><span><b>✓</b>Nhật ký mọi thao tác</span><span><b>✓</b>Con người duyệt ở bước nhạy cảm</span><span><b>✓</b>12 tháng đồng hành sau go-live</span></div></div></section>`;
+
+const road=`<section class="sec" id="lo-trinh"><div class="wrap road"><div><div class="eyebrow">Implementation</div><h2>Từ một quy trình <em>đến cả doanh nghiệp</em></h2><p class="lede">Thời gian, nguồn lực và phạm vi từng giai đoạn được thống nhất sau khảo sát.</p><div class="bt"><a class="btn" href="../demo/">Đặt lịch Demo / Tư vấn →</a><a class="btn ghost" href="../cau-chuyen-khach-hang/">Câu chuyện khách hàng</a></div></div>
+ <div class="steps">${JR.map(j=>`<div><b>${j[0]}</b><strong>${j[1]}</strong><span>${j[2]}</span></div>`).join('')}<div class="pl"><b>+12</b><strong>tháng đồng hành sau go-live</strong><span>Hypercare</span></div></div></div></section>`;
+
+const L=LG.map(l=>`<img src="../img/logos/${l}.png" alt="">`).join('');
+const logos=`<section class="lstrip"><div class="wrap"><p class="lab">Khách hàng của Innomation</p></div><div class="lm"><div class="lt">${L+L+L+L}</div></div></section>`;
+const faq=`<section class="sec" id="faq" style="padding-bottom:0"><div class="wrap"><div class="center"><div class="eyebrow">FAQ</div><h2>Câu hỏi <em>thường gặp</em></h2></div><div class="faqs">${FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></div></section>`;
+const cta=`<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="ctabox"><svg class="bolt" viewBox="0 0 100 200" aria-hidden="true"><path d="M62 4 L14 112 H50 L34 196 L90 78 H54 L78 4 Z" fill="#10CBFF"/></svg><div class="eyebrow">Let's build your connected enterprise</div><h2>Quy trình nào <em>bạn muốn tự động hóa?</em></h2><p class="lede">Mô tả bài toán, chúng tôi chuẩn bị bản demo trên đúng nghiệp vụ của doanh nghiệp.</p><div class="row"><a class="btn" href="../demo/">Đặt lịch Demo / Tư vấn →</a></div><div class="ct"><span>Điện thoại <a href="tel:02873099009"><b>028 7309 9009</b></a></span><span>Email <a href="mailto:sales@innomation.vn"><b>sales@innomation.vn</b></a></span></div></div></div></section>`;
+
+document.getElementById('root').innerHTML=hero+bento+inds+ent+road+logos+faq+cta;
+
+/* Chọn ngành: bấm, Enter/Space, hoặc mở từ link #ban-le… */
+const cols=[...document.querySelectorAll('.ind')];
+const pick=el=>cols.forEach(c=>{const on=c===el;c.classList.toggle('on',on);c.setAttribute('aria-expanded',on)});
+cols.forEach(c=>{c.addEventListener('click',e=>{if(!e.target.closest('a'))pick(c)});c.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('a')){e.preventDefault();pick(c)}})});
+const fromHash=()=>{const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el&&el.classList.contains('ind'))pick(el)};
+addEventListener('hashchange',fromHash);fromHash();
+shell({active:'Giải pháp'});
+if(location.hash){const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)requestAnimationFrame(()=>el.scrollIntoView())}
+})();
+</script>
+</body></html>

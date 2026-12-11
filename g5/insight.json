@@ -1,0 +1,152 @@
+[
+ {
+  "category": "resources",
+  "excerptEn": "Human-in-the-loop (HITL) is an operating model in which a person is a mandatory step within an automated process: AI or a system processes and proposes an output, and a human reviews, confirms, edits, or rejects it before the process continues, especially at sensitive steps.",
+  "excerptVi": "Human-in-the-loop (HITL, con người trong vòng lặp) là mô hình vận hành trong đó con người là một bước bắt buộc của quy trình tự động: AI hoặc hệ thống xử lý và đề xuất, con người xem xét, xác nhận, chỉnh sửa hoặc từ chối trước khi quy trình đi tiếp, nhất là ở những bước nhạy cảm.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/5f8bc8c6d7af51b6c1c449a11e8754da71887fa3-1440x810.png",
+  "publishedAt": null,
+  "slug": "what-is-human-in-the-loop-ai-automation-with-people-still-in-control",
+  "titleEn": "What Is Human-in-the-Loop? AI Automation With People Still in Control",
+  "titleVi": "Human-in-the-loop là gì? AI tự động hóa, con người vẫn kiểm soát"
+ },
+ {
+  "category": "resources",
+  "excerptEn": "RAG (Retrieval-Augmented Generation) is a technique that helps an AI model answer based on a business's own documents: the system finds content relevant to a question within a knowledge base, then feeds it to the model to generate an answer, optionally with source citations.",
+  "excerptVi": "RAG (Retrieval-Augmented Generation, tạo sinh tăng cường truy xuất) là kỹ thuật giúp mô hình AI trả lời dựa trên tài liệu của doanh nghiệp: hệ thống tìm các đoạn nội dung liên quan đến câu hỏi trong kho tri thức, rồi đưa chúng cho mô hình để tạo câu trả lời, có thể kèm trích dẫn nguồn.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/6bddf2f64226c1ffdcd0ff01de6b146c0828e268-1440x810.png",
+  "publishedAt": null,
+  "slug": "what-is-rag-how-ai-answers-using-your-company-s-documents",
+  "titleEn": "What Is RAG? How AI Answers Using Your Company's Documents",
+  "titleVi": "RAG là gì? Cách AI trả lời dựa trên tài liệu doanh nghiệp"
+ },
+ {
+  "category": "resources",
+  "excerptEn": "RPA (Robotic Process Automation) is a technology that uses software bots to mimic human actions on a computer—such as clicking, typing, and copying data between applications—so businesses can automatically carry out repetitive tasks according to clear, predefined rules without manual effort.",
+  "excerptVi": "RPA (Robotic Process Automation, tự động hóa quy trình bằng robot phần mềm) là công nghệ dùng bot phần mềm mô phỏng thao tác của con người trên máy tính, như nhấp chuột, nhập liệu, sao chép dữ liệu giữa các ứng dụng, để tự động thực hiện các tác vụ lặp lại theo quy tắc rõ ràng.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/ddfc1117ab1601d331d547cd7efed2b82ea2ed23-1440x810.png",
+  "publishedAt": null,
+  "slug": "what-is-rpa-how-is-it-different-from-workflow-automation",
+  "titleEn": "What Is RPA? How Is It Different From Workflow Automation?",
+  "titleVi": "RPA là gì? Khác gì Workflow Automation"
+ },
+ {
+  "category": "resources",
+  "excerptEn": "An agentic workflow is a process in which one or more AI agents take part in doing the work: understanding a request, choosing the next step, and using tools such as document lookup or system calls to reach a goal, within a framework of rules and with people reviewing key points.",
+  "excerptVi": "Agentic workflow là quy trình trong đó một hoặc nhiều AI Agent cùng tham gia thực hiện công việc: hiểu yêu cầu, chọn bước tiếp theo và dùng công cụ như tra cứu tài liệu, gọi hệ thống để đạt mục tiêu, trong khung quy tắc và có con người duyệt ở điểm quan trọng.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/fc0e8e1dae1db8ad0fecf3941a62371eda97929c-1440x810.png",
+  "publishedAt": "2026-12-03T08:33:00.000Z",
+  "slug": "what-is-an-agentic-workflow-a-process-with-ai-agents-taking-part",
+  "titleEn": "What Is an Agentic Workflow? A Process With AI Agents Taking Part",
+  "titleVi": "Agentic Workflow là gì? Quy trình có AI Agent tham gia"
+ },
+ {
+  "category": "resources",
+  "excerptEn": "Process digitalization means using technology to change how a process runs: online forms, approval flows on a system, automatic notifications, and data kept in one place. Unlike digitizing documents, process digitalization changes the way work is done.",
+  "excerptVi": "Số hóa quy trình (process digitalization) là việc dùng công nghệ để thay đổi cách một quy trình vận hành: biểu mẫu trực tuyến, luồng duyệt trên hệ thống, thông báo tự động và dữ liệu tập trung một nơi. Khác với số hóa tài liệu, số hóa quy trình thay đổi cách làm việc.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/5a33527aa841e89bb394104bc1d324e4c7860b59-1440x810.png",
+  "publishedAt": "2026-12-03T08:32:00.000Z",
+  "slug": "what-is-process-digitalization-how-it-differs-from-digital-transformation",
+  "titleEn": "What Is Process Digitalization? How It Differs From Digital Transformation",
+  "titleVi": "Số hóa quy trình là gì? Khác gì chuyển đổi số"
+ },
+ {
+  "category": "resources",
+  "excerptEn": "3-way matching is a control step before payment: comparing the supplier invoice, the purchase order (PO), and the goods receipt. A payment is approved only when quantity, unit price, total amount, and supplier details agree, or fall within the allowed tolerance.",
+  "excerptVi": "3-way matching (đối chiếu ba chiều) là bước kiểm soát trước khi thanh toán: đối chiếu hóa đơn nhà cung cấp, đơn mua hàng (PO) và phiếu nhập kho. Khoản thanh toán chỉ được duyệt khi số lượng, đơn giá, tổng tiền và thông tin nhà cung cấp khớp nhau hoặc nằm trong dung sai cho phép.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/0408607f650f66f8a78372ec09e52140abb25492-1440x810.png",
+  "publishedAt": "2026-12-03T08:31:00.000Z",
+  "slug": "what-is-3-way-matching-checking-invoices-pos-and-goods-receipts",
+  "titleEn": "What Is 3-Way Matching? Checking Invoices, POs, and Goods Receipts",
+  "titleVi": "3-way matching là gì? Đối chiếu hóa đơn, PO và phiếu nhập kho"
+ },
+ {
+  "category": "resources",
+  "excerptEn": "BPM (Business Process Management) is a management approach that helps a business discover, model, analyze, measure, and improve its processes so that work across people, systems, and data runs smoothly. Technology is only a supporting tool.",
+  "excerptVi": "BPM (Business Process Management, quản lý quy trình nghiệp vụ) là phương pháp quản trị giúp doanh nghiệp khám phá, mô hình hóa, phân tích, đo lường và cải tiến quy trình, để công việc giữa người, hệ thống và dữ liệu vận hành thông suốt. Công nghệ chỉ là công cụ hỗ trợ.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/2dbc7103c1cd440a8dc6ba668704d0193bd13bdb-1440x810.png",
+  "publishedAt": "2026-12-03T08:30:00.000Z",
+  "slug": "what-is-bpm-business-process-management-in-the-enterprise",
+  "titleEn": "What Is BPM? Business Process Management in the Enterprise",
+  "titleVi": "BPM là gì? Quản lý quy trình nghiệp vụ trong doanh nghiệp"
+ },
+ {
+  "category": "resources",
+  "excerptEn": "An electronic approval process routes a request, such as a purchase request, payment, leave request, or contract, through its approval levels on a system instead of paper or email chains. The path, approvers, deadlines, and processing history are all recorded.",
+  "excerptVi": "Quy trình phê duyệt điện tử là cách đưa một đề xuất, như đề nghị mua hàng, thanh toán, nghỉ phép hay hợp đồng, đi qua các cấp duyệt ngay trên hệ thống thay cho giấy tờ hoặc chuỗi email. Đường đi, người duyệt, thời hạn và lịch sử xử lý đều được ghi lại.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/2a738db4be538c8cece17ef3c55a9146042f0beb-1440x810.png",
+  "publishedAt": "2026-12-03T08:00:00.000Z",
+  "slug": "what-is-an-electronic-approval-process-components-benefits-and-when-businesses-need-it",
+  "titleEn": "What Is an Electronic Approval Process? Components, Benefits and When Businesses Need It",
+  "titleVi": "Quy trình phê duyệt điện tử là gì? Thành phần, lợi ích và khi nào doanh nghiệp cần"
+ },
+ {
+  "category": "news",
+  "excerptEn": "Reports citing Gartner point to agentic AI spending overtaking chatbot and virtual assistant spending for the first time around 2027. This marks a shift in how businesses invest in AI — from tools that answer questions to tools that execute real work.",
+  "excerptVi": "Trong vài năm qua, phần lớn ngân sách AI của doanh nghiệp tập trung vào các công cụ chatbot và trợ lý ảo — những hệ thống giúp trả lời câu hỏi, tra cứu thông tin nhanh hơn, hoặc hỗ trợ chăm sóc khách hàng ở mức cơ bản.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/edc2f13e717b88ee7315a9dfe311749f61e5acbe-1440x810.png",
+  "publishedAt": "2026-11-17T08:00:00.000Z",
+  "slug": "ai-agent-spending-set-to-overtake-chatbots-from-ai-that-answers-to-ai-that-acts",
+  "titleEn": "AI Agent Spending Set to Overtake Chatbots: From \"AI That Answers\" to \"AI That Acts\"",
+  "titleVi": "Chi tiêu cho AI Agent sắp vượt chatbot: doanh nghiệp đang chuyển từ \"AI trả lời\" sang \"AI hành động\""
+ },
+ {
+  "category": "news",
+  "excerptEn": "Reports summarizing Gartner's outlook suggest a significant share of agentic AI projects currently underway risk being cancelled before the end of 2027, due to runaway costs, unclear business value, and insufficient risk controls. Here's how businesses can avoid the same mistakes.",
+  "excerptVi": "Theo các báo cáo tổng hợp từ Gartner, một tỷ lệ đáng kể các dự án agentic AI hiện đang được triển khai trong doanh nghiệp có nguy cơ bị hủy bỏ trước cuối năm 2027.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/10360bf070dc9de7019c6ab8daf0d7a6977fb4c9-1440x810.png",
+  "publishedAt": "2026-11-17T08:00:00.000Z",
+  "slug": "many-ai-agent-projects-risk-being-cancelled-by-2027-deployment-lessons-for-vietnamese-businesses",
+  "titleEn": "Many AI Agent Projects Risk Being Cancelled by 2027 — Deployment Lessons for Vietnamese Businesses",
+  "titleVi": "Nhiều dự án AI Agent có nguy cơ bị hủy vào 2027 — bài học triển khai cho doanh nghiệp Việt"
+ },
+ {
+  "category": "news",
+  "excerptEn": "McKinsey's \"State of AI in 2025\" survey finds most companies already use AI regularly somewhere in the business, and many are piloting AI Agents — but only a small fraction have scaled an agentic system across the whole organization. Here's why piloting is easy and scaling is hard.",
+  "excerptVi": "Theo khảo sát \"The state of AI in 2025: Agents, innovation, and transformation\" của McKinsey, phần lớn doanh nghiệp hiện nay đã đưa AI vào sử dụng thường xuyên ở ít nhất một bộ phận, và một tỷ lệ không nhỏ đang trong giai đoạn thử nghiệm AI Agent cho các tác vụ cụ thể.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/21423ce3334dea1b3a68f8f6ff31ee77617db512-1440x810.png",
+  "publishedAt": "2026-11-17T08:00:00.000Z",
+  "slug": "why-so-many-companies-pilot-ai-agents-but-few-scale-them-successfully",
+  "titleEn": "Why So Many Companies \"Pilot\" AI Agents but Few Scale Them Successfully",
+  "titleVi": "Vì sao nhiều doanh nghiệp \"thử\" AI Agent nhưng rất ít nơi \"nhân rộng\" thành công"
+ },
+ {
+  "category": "news",
+  "excerptEn": "Industry reports citing Gartner suggest roughly 40% of enterprise applications will feature AI Agent capabilities by 2026. But many of these \"agents\" are closer to upgraded chatbots than true autonomous workers — here's how to tell the difference before you invest.",
+  "excerptVi": "AI Agent đang trở thành từ khóa xuất hiện trong gần như mọi bản demo phần mềm doanh nghiệp. Theo các báo cáo tổng hợp từ Gartner, một tỷ lệ đáng kể ứng dụng doanh nghiệp (ước tính khoảng 40%) sẽ tích hợp tính năng AI Agent vào năm 2026, tăng mạnh so với mức rất thấp chỉ vài năm trước.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/308be6fe88bdd166d9a8f56364f31fd7bf4232da-1440x810.png",
+  "publishedAt": "2026-11-17T08:00:00.000Z",
+  "slug": "ai-agents-in-40-of-enterprise-apps-by-2026-real-capability-or-marketing-hype",
+  "titleEn": "AI Agents in 40% of Enterprise Apps by 2026: Real Capability or Marketing Hype?",
+  "titleVi": "AI Agent phủ 40% ứng dụng doanh nghiệp vào 2026: cơ hội thật hay quảng cáo đi trước năng lực?"
+ },
+ {
+  "category": "news",
+  "excerptEn": "Applying the same oversight rules to every AI Agent — regardless of risk level — is a common reason AI Agent projects stall or get cancelled. Industry analyses citing Gartner point to tiered, risk-based governance as the better approach, with human-in-the-loop as the mandatory starting point.",
+  "excerptVi": "Khi doanh nghiệp bắt đầu triển khai AI Agent, phản ứng tự nhiên của bộ phận IT và quản trị rủi ro thường là áp dụng ngay một bộ quy tắc kiểm soát chặt chẽ, giống nhau cho tất cả các agent — bất kể agent đó chỉ tra cứu thông tin nội bộ hay đang thực hiện một hành động có thể ảnh hưởng tới tiền bạc, hợp đồng hay dữ liệu khách hàng.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/1c88a0b9d14e8ac69aaf672bb924ab665f192547-1440x810.png",
+  "publishedAt": "2026-11-17T08:00:00.000Z",
+  "slug": "one-control-framework-for-every-ai-agent-a-common-mistake-in-ai-risk-governance",
+  "titleEn": "One Control Framework for Every AI Agent: A Common Mistake in AI Risk Governance",
+  "titleVi": "Một khung kiểm soát cho mọi AI Agent: sai lầm phổ biến khi quản trị rủi ro AI"
+ },
+ {
+  "category": "resources",
+  "excerptEn": "An AI agent is a software system that uses an AI model to understand input, reason toward an assigned goal, and carry out one or more processing steps—such as classifying, extracting, verifying data, or retrieving knowledge—through tools and systems it has been granted access to.",
+  "excerptVi": "AI Agent (tác tử AI) là một hệ thống phần mềm dùng mô hình AI để hiểu đầu vào, lập luận theo mục tiêu được giao và thực hiện một hoặc nhiều bước xử lý, như phân loại, trích xuất, kiểm tra dữ liệu hay tra cứu tri thức, thông qua các công cụ và hệ thống được cấp quyền.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/b4c422eb324c91abb82d5a1e9b33c35e2c0cf933-1440x810.png",
+  "publishedAt": "2026-11-17T04:03:00.000Z",
+  "slug": "what-is-an-ai-agent-applications-in-business-operations",
+  "titleEn": "What Is an AI Agent? Applications in Business Operations",
+  "titleVi": "AI Agent là gì? Ứng dụng AI Agent trong vận hành doanh nghiệp"
+ },
+ {
+  "category": "resources",
+  "excerptEn": "Workflow automation is the use of software to automatically move tasks, data, and documents between people and systems according to predefined rules—covering intake, review, approval, and notification—so businesses no longer rely on manual reminders and handoffs to keep work moving from one step to the next.",
+  "excerptVi": "Workflow automation (tự động hóa quy trình làm việc) là cách dùng phần mềm để tự động chuyển công việc, dữ liệu và tài liệu giữa con người và các hệ thống theo quy tắc định sẵn, từ bước tiếp nhận, kiểm tra, phê duyệt đến thông báo, thay cho việc nhắc việc và chuyển giao thủ công.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/180956b582b05262dc7e1989911210a4411ab253-981x553.png",
+  "publishedAt": "2026-11-02T09:01:00.000Z",
+  "slug": "what-is-workflow-automation-7-processes-to-automate-first",
+  "titleEn": "What Is Workflow Automation? 7 Processes to Automate First",
+  "titleVi": "Workflow Automation là gì? 7 quy trình doanh nghiệp nên tự động hóa trước"
+ }
+]
