@@ -1110,3 +1110,5 @@ a.mn-gt{text-decoration:none}
 
 /* thanh thông báo 2 dòng trên mobile không bị hero đè */
 .abar{position:relative;z-index:3}
+
+.dmpv{margin:8px auto 0;text-align:center;font-size:12.5px;line-height:1.5;color:#7a8499}.dmpv a{color:#001AAD;font-weight:600;text-decoration:underline;text-underline-offset:2px}[data-theme=dark] .dmpv{color:#93A1BE}[data-theme=dark] .dmpv a{color:#9db0ff}

@@ -20,16 +20,13 @@
 .bx:hover{border-color:#c9d4ff;transform:translateY(-2px);box-shadow:var(--sh-card)}
 .bx:target{border-color:var(--accent);box-shadow:0 0 0 3px rgba(35,71,224,.18)}
 .bx h3{font-size:18px;line-height:1.25;letter-spacing:-.02em;margin-top:14px}
-.bx .bf{font-size:13px;color:var(--faint);line-height:1.45;margin-top:10px}
-.bx .bf b{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
-.bx .af{font-size:14px;color:var(--text);line-height:1.5;margin-top:6px}
-.bx .af b{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;margin-right:6px;color:#127a45}
+.bx .ds{font-size:14.5px;color:var(--muted);line-height:1.5;margin-top:8px}
 .bx .go{margin-top:auto;padding-top:16px;font-size:13.5px;font-weight:700;color:var(--brand)}
 .bx.big{grid-column:span 2;grid-row:span 2;background:linear-gradient(160deg,#eef3ff,#d7e1ff);padding:30px}
-.bx.big h3{font-size:28px;margin-top:10px}.bx.big .af{font-size:15.5px}
+.bx.big h3{font-size:28px;margin-top:10px}.bx.big .ds{font-size:16px}
 .bx.big .mono{color:var(--brand)}
 .bx.wide{grid-column:span 2;background:#0B1020;color:#fff}
-.bx.wide h3{color:#fff}.bx.wide .bf{color:#8d99b5}.bx.wide .af{color:#dbe4ff}.bx.wide .af b{color:#10CBFF}.bx.wide .go{color:#10CBFF}
+.bx.wide h3{color:#fff}.bx.wide .ds{color:#c3cde6}.bx.wide .go{color:#10CBFF}
 .bx.wide .ap{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff}
 .bx .ap{align-self:flex-start}
 .appr{margin-top:24px;background:#fff;border-radius:14px;border:1px solid #dfe5ef;box-shadow:0 22px 44px -26px rgba(0,26,173,.5);padding:16px 18px;color:#15223d}
@@ -132,16 +129,16 @@ const IND=[
  ['vien-thong','tel','Viễn thông & dịch vụ CNTT','Yêu cầu khách hàng đến từ nhiều kênh, SLA và hợp đồng dịch vụ khó theo dõi tập trung.',['Yêu cầu có SLA','Hợp đồng dịch vụ','Triển khai dự án','Gia hạn & tái ký'],['SVD','CTR','PRJ','CRM'],'linear-gradient(170deg,#7a4ff0,#4b23b8)'],
  ['logistics','log','Phân phối & logistics','Đơn bán, tồn kho và điều phối xe nằm trên các file khác nhau, đối chiếu công nợ mất nhiều ngày.',['Đơn bán đến giao hàng','Điều phối xe','Nhập xuất kho','Đối chiếu công nợ'],['SAL','LOG','INV','ACC'],'linear-gradient(170deg,#e2557a,#a92a51)'],
  ['tap-doan','grp','Tập đoàn đa ngành','Mỗi công ty con một cách làm, ngân sách và phê duyệt chi khó kiểm soát tập trung.',['Ngân sách liên công ty','Phê duyệt chi nhiều cấp','Hợp đồng tập trung','Báo cáo hợp nhất'],['BUD','ACC','CTR','BI'],'linear-gradient(170deg,#0b86c4,#075a85)']];
-/* [id, bài toán, trước, sau, ứng dụng] */
+/* [id, bài toán, mô tả ngắn, ứng dụng] */
 const UC=[
- ['phe-duyet','Phê duyệt nhiều cấp','Trình ký giấy, không biết hồ sơ đang nằm ở ai.','Duyệt theo hạn mức, nhắc hạn tự động, ký ngay trên điện thoại.','OFF'],
- ['mua-hang','Mua hàng đến thanh toán','Đề nghị, báo giá và PO nằm ở ba nơi khác nhau.','Một luồng từ đề nghị đến thanh toán, AI so sánh báo giá.','PUR'],
- ['doi-chieu','Đối chiếu hóa đơn','Đối chiếu tay từng dòng giữa hóa đơn, PO và phiếu nhập.','AI bóc tách và đối chiếu, kế toán chỉ xử lý ngoại lệ.','ACC'],
- ['onboarding','Onboarding nhân sự','Checklist Excel, người mới thiếu tài khoản ngày đầu.','Tự giao việc cho IT, hành chính, quản lý và theo dõi đến khi xong.','HRM'],
- ['sla','Tiếp nhận yêu cầu có SLA','Yêu cầu lẫn trong hộp thư, trễ hạn mới biết.','AI phân loại, giao đúng người, cảnh báo trước khi trễ SLA.','SVD'],
- ['hop-dong','Hợp đồng','Bản mới nhất nằm trong email của ai đó.','Soạn từ mẫu, duyệt, ký và nhắc gia hạn trên một nơi.','CTR'],
- ['tri-thuc','Hỏi đáp tài liệu nội bộ','Phải hỏi người làm lâu năm mới biết quy định.','Hỏi đáp trên tài liệu nội bộ, câu trả lời kèm trích dẫn nguồn.','KMS'],
- ['bao-cao','Báo cáo điều hành','Tổng hợp Excel thủ công vào cuối tháng.','Dashboard cập nhật theo dữ liệu từ chính các quy trình.','BI']];
+ ['phe-duyet','Phê duyệt nhiều cấp','Duyệt theo hạn mức, nhắc hạn tự động, ký ngay trên điện thoại.','OFF'],
+ ['mua-hang','Mua hàng đến thanh toán','Từ đề nghị mua đến thanh toán trên một luồng.','PUR'],
+ ['doi-chieu','Đối chiếu hóa đơn','AI đối chiếu hóa đơn với PO và phiếu nhập kho.','ACC'],
+ ['onboarding','Onboarding nhân sự','Người mới có đủ tài khoản và thiết bị từ ngày đầu.','HRM'],
+ ['sla','Tiếp nhận yêu cầu có SLA','Phân loại, giao việc và cảnh báo trước khi trễ hạn.','SVD'],
+ ['hop-dong','Hợp đồng','Soạn, duyệt, ký và nhắc gia hạn ở một nơi.','CTR'],
+ ['tri-thuc','Hỏi đáp tài liệu nội bộ','Trả lời từ tài liệu nội bộ, kèm trích dẫn nguồn.','KMS'],
+ ['bao-cao','Báo cáo điều hành','Dashboard cập nhật từ chính dữ liệu quy trình.','BI']];
 const JR=[['01','Khảo sát & xác định phạm vi','Chúng tôi khảo sát'],['02','Thiết kế & cấu hình','Doanh nghiệp duyệt thiết kế'],['03','Thử nghiệm & go-live','Người dùng chạy thử'],['04','Mở rộng & tối ưu','Đồng hành mở rộng']];
 const FAQ=[
  ['AgentFlow có phù hợp với ngành của doanh nghiệp tôi không?','AgentFlow là một nền tảng chung với 17 ứng dụng nghiệp vụ trên cùng một lõi dữ liệu. Mỗi ngành chọn ứng dụng và quy trình phù hợp, sau đó cấu hình theo cách doanh nghiệp đang vận hành. Chúng tôi khảo sát trước để đề xuất điểm bắt đầu.'],
@@ -158,11 +155,11 @@ const hero=`<section class="pg-hero">${BOLTO}<div class="wrap"><div class="crumb
  <div class="need"><div class="mono">Bạn đang cần…</div><div class="pills">${UC.map(u=>`<a href="#${u[0]}">${u[1]}</a>`).join('')}</div></div></div></section>`;
 
 const bx=(u,i)=>{
- const ba=`<p class="bf"><b>Trước</b>${u[2]}</p><p class="af"><b>Sau</b>${u[3]}</p>`;
- const go=`<span class="go">Xem ứng dụng ${AN[u[4]]} →</span>`;
- if(i===0)return `<a class="bx big" id="${u[0]}" href="../ung-dung/${AU[u[4]]}/"><span class="mono">Bài toán phổ biến nhất</span><h3>${u[1]}</h3>${ba}
+ const ba=`<p class="ds">${u[2]}</p>`;
+ const go=`<span class="go">Xem ứng dụng ${AN[u[3]]} →</span>`;
+ if(i===0)return `<a class="bx big" id="${u[0]}" href="../ung-dung/${AU[u[3]]}/"><span class="mono">Bài toán phổ biến nhất</span><h3>${u[1]}</h3>${ba}
   <div class="appr" aria-hidden="true"><span class="mono">Tờ trình mua sắm · minh họa</span><div class="st"><i class="d">✓</i>Trưởng phòng đã duyệt<em>09:12</em></div><div class="st"><i class="d">✓</i>AI kiểm tra ngân sách: còn đủ hạn mức<em>09:12</em></div><div class="st"><i class="n">3</i><b>Giám đốc khối duyệt</b><em>Hạn 17:00</em></div><div class="st"><i class="w">4</i>Kế toán lập PO<em>—</em></div></div>${go}</a>`;
- return `<a class="bx${i===1?' wide':''}" id="${u[0]}" href="../ung-dung/${AU[u[4]]}/">${ap(u[4])}<h3>${u[1]}</h3>${ba}${go}</a>`};
+ return `<a class="bx${i===1?' wide':''}" id="${u[0]}" href="../ung-dung/${AU[u[3]]}/">${ap(u[3])}<h3>${u[1]}</h3>${ba}${go}</a>`};
 const bento=`<section class="sec" id="bai-toan" style="padding-bottom:0"><div class="wrap"><div class="sh"><div><div class="eyebrow">Theo bài toán</div><h2>8 bài toán <em>doanh nghiệp hay bắt đầu</em></h2></div><a class="link" href="../demo/">Bài toán khác? Trao đổi với chúng tôi →</a></div><div class="bento">${UC.map(bx).join('')}</div></div></section>`;
 
 const ind=(d,i)=>`<article class="ind${i===0?' on':''}" id="${d[0]}" style="background:${d[6]}" tabindex="0" aria-expanded="${i===0}">${BOLTO}<span class="n">0${i+1}</span><div class="ic">${SV(I[d[1]])}</div>

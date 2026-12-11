@@ -42,6 +42,7 @@
 .sft-trust .go:hover{background:#10CBFF;color:#00104F}
 .sft-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0 28px;font-size:12.5px;color:#7a88ab}
 .sft-bot .nt{color:#5f6d92}
+.sft-bot .lg{display:flex;gap:20px}.sft-bot .lg a{color:#aab6d3}.sft-bot .lg a:hover{color:#fff}
 .sft :focus-visible{outline:2px solid #10CBFF;outline-offset:2px;border-radius:4px}
 [data-theme=dark] .sft{background:radial-gradient(900px 420px at 85% 0%,rgba(35,71,224,.22),transparent 70%),linear-gradient(180deg,#070C26,#03061A);border-top:1px solid #1E2A4D}
 @media(max-width:1080px){.sft-top{grid-template-columns:1fr;gap:40px}.sft-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}

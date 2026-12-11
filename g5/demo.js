@@ -18,7 +18,7 @@
    sel('size','Quy mô nhân sự','Lựa chọn quy mô',['Dưới 50','50 – 200','200 – 1.000','Trên 1.000'],1)+sel('type','Loại hình','Lựa chọn loại hình',['Doanh nghiệp','Cơ quan Nhà nước','Khác'],0)+
    '<label class="df full"><span>Quy trình muốn bắt đầu</span><textarea name="need" rows="2" placeholder="Ví dụ: duyệt đề nghị mua hàng qua nhiều cấp, đối chiếu với PO">'+need+'</textarea></label>'+
    '</div><button class="button dmsub" type="submit">Đặt lịch Demo / Tư vấn</button>'+
-   '<label class="dmok"><input type="checkbox" name="ok"><span>Tôi đồng ý để Innomation liên hệ tư vấn theo thông tin đã cung cấp.</span></label><em class="err ok" data-e="ok"></em>'+
+   '<label class="dmok"><input type="checkbox" name="ok"><span>Tôi đồng ý để Innomation liên hệ tư vấn theo thông tin đã cung cấp.</span></label><em class="err ok" data-e="ok"></em><p class="dmpv">Thông tin của bạn được bảo vệ theo <a href="https://innomation.vn/privacy" target="_blank" rel="noopener">Chính sách bảo mật</a>.</p>'+
    '<p class="dmsim">Bản dựng thử: biểu mẫu chỉ mô phỏng, chưa gửi dữ liệu.</p></form></div>';
   const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const KEY='innoDemoNeed';
