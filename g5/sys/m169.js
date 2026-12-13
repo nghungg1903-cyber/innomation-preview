@@ -12,7 +12,7 @@ const css=`
 .mi .ah .lg{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;width:184px}
 .mi .ah .lg b{width:24px;height:24px;border-radius:7px;background:#001AAD;color:#fff;display:grid;place-items:center;font-size:12px}
 .mi .ah .bc{display:flex;align-items:center;gap:8px;color:#7b869c;font-size:12.5px}.mi .ah .bc svg{width:20px;height:20px}.mi .ah .bc strong{color:#15223d}
-.mi .ah .se{margin-left:auto;width:300px;height:32px;border-radius:8px;border:1px solid #e3e8f2;background:#f8fafd;display:flex;align-items:center;padding:0 12px;color:#9aa5bb;font-size:12.5px;gap:8px}
+.mi .ah .se{margin-left:auto;width:300px;height:32px;border-radius:8px;border:1px solid #e3e8f2;background:#f8fafd;display:flex;align-items:center;padding:0 12px;color:#9aa5bb;font-size:12.5px;gap:8px;white-space:nowrap;overflow:hidden}.se .sq{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .mi .ah .ic{width:32px;height:32px;border-radius:8px;border:1px solid #e9edf5;display:grid;place-items:center;color:#7b869c;position:relative}
 .mi .ah .ic em{position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:#e2557a}
 .mi .ah .me{display:flex;align-items:center;gap:8px;font-size:12px}
@@ -94,7 +94,7 @@ function shell(o){
  return `<div class="m169"><div class="mi">
  <div class="wt"><i></i><i></i><i></i><span class="url">app.agentflow.vn/${o.path}</span><span style="margin-left:auto">Giao diện minh họa</span></div>
  <div class="ah"><div class="lg"><b>A</b>AgentFlow</div><div class="bc">${icon(o.icon||o.app)}<span>${n[0]}</span><span>/</span><strong>${o.crumb}</strong></div>
-  <div class="se">${SV(I.srch).replace('<svg','<svg width="14"')}Tìm khách hàng, cơ hội, chứng từ…  <span style="margin-left:auto;font:500 10px 'IBM Plex Mono',monospace">⌘K</span></div>
+  <div class="se">${SV(I.srch).replace('<svg','<svg width="14"')}<span class="sq">Tìm kiếm…</span><span style="margin-left:auto;font:500 10px 'IBM Plex Mono',monospace">⌘K</span></div>
   <span class="ic">${SV(I.bell).replace('<svg','<svg width="15"')}<em></em></span><span class="ic">${SV(I.grid).replace('<svg','<svg width="15"')}</span><span class="me">${AV((o.me?o.me[2]:'LT'),'#1f5bff')}<span><b>${(o.me||['Lê Thu Lan','Trưởng nhóm KD'])[0]}</b><br><small style="color:#8a94aa">${(o.me||['Lê Thu Lan','Trưởng nhóm KD'])[1]}</small></span></span></div>
  <div class="bd"><div class="sb"><div class="h">${n[0]}</div>${n[1].map(x=>`<a class="${x[0]===o.nav?'on':''}">${SV(I[x[1]])}${x[0]}${x[2]?`<span>${x[2]}</span>`:''}</a>`).join('')}
   <div class="h" style="margin-top:6px">Ứng dụng</div>${(o.apps||['CRM','SAL','CTR','SVD']).filter(a=>a!==o.app).map(a=>`<a>${icon(a).replace('<svg','<svg style="width:16px;height:16px"')}${(NAV[a]?NAV[a][0]:({ACC:'Kế toán',BI:'Báo cáo BI',PTL:'Cổng nội bộ',HRM:'Nhân sự',LOG:'Vận tải',MFG:'Sản xuất',PRJ:'Dự án',BUD:'Ngân sách',AST:'Tài sản'}[a]||a)).replace(' · CRM','')}</a>`).join('')}
