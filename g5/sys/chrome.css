@@ -57,3 +57,13 @@
  .sft-trust{flex-direction:column;align-items:flex-start}.sft-trust .go{margin-left:0;width:100%;justify-content:center}
  .sft-bot{flex-direction:column;gap:6px}
 }
+
+/* Tên + logo 5 phân hệ trong menu */
+.mg-t.sx,.mn-gt.sx{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:-.01em;color:var(--ink,#0B1020)}
+.mg-t.sx .smk{width:34px;height:34px;flex:none}
+.mn-gt.sx{justify-content:flex-start}.mn-gt.sx .smk{width:32px;height:32px;flex:none}
+.sx .sn{display:flex;flex-direction:column;font-size:15px;font-weight:700;line-height:1.2}
+.sx .sn small{font-size:11.5px;font-weight:500;letter-spacing:0;color:#6b7280;margin-top:2px;text-transform:none}
+.mg-tl.sx:hover{text-decoration:none}.mg-tl.sx:hover span{transform:none}.mg-tl.sx:hover .sn{text-decoration:underline}
+.mg-t.sx .sn small,.mn-gt.sx .sn small{display:block}
+[data-theme=dark] .mg-t.sx,[data-theme=dark] .mn-gt.sx{color:#E4EAFF}
