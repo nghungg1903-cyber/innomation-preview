@@ -1,6 +1,6 @@
 /* Khối "Integration + Deployment" dùng chung cho các trang hệ – 3 phương án.
    INTEG.html(v, cfg)  v = 'A' | 'B' | 'C'
-   cfg = {sys:'Hệ Vận hành', h:'Chạy cùng hệ thống đang dùng', p:'…', own:['Máy chấm công',…], std:['Database','RPA','SSO','REST API','MCP']}
+   cfg = {sys:'AgentWork', h:'Chạy cùng hệ thống đang dùng', p:'…', own:['Máy chấm công',…], std:['Database','RPA','SSO','REST API','MCP']}
    INTEG.init(root) cho phương án C (tab triển khai tự chuyển) */
 (function(){
 const css=`

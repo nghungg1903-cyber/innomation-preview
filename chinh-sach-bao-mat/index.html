@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Chính sách bảo mật dữ liệu cá nhân | Innomation</title>
+<meta name="description" content="Cách Innomation Technology Corporation thu thập, sử dụng, lưu trữ, chia sẻ và bảo vệ dữ liệu cá nhân khi bạn dùng website và các kênh liên hệ chính thức.">
+<meta name="theme-color" content="#001AAD"><link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../g5/sys/base.css"><link rel="stylesheet" href="../g5/sys/nav.css"><link rel="stylesheet" href="../g5/sys/dark.css"><link rel="stylesheet" href="../g5/sys/pages.css"><script src="../g5/sys/theme.js"></script><script src="../g5/sys/i18n.js"></script>
+<style>
+/* Banner tối (phương án B) */
+.lgh{position:relative;overflow:hidden;padding:150px 0 64px;background:radial-gradient(900px 420px at 85% 0%,rgba(16,203,255,.18),transparent 60%),linear-gradient(160deg,#0B1440,#001AAD);color:#fff}
+.lgh .bolt-o{position:absolute;right:max(24px,calc(50% - 600px));top:70px;width:230px;fill:none;stroke:#10CBFF;stroke-width:1.1;opacity:.5;pointer-events:none}
+.lgh .crumbs,.lgh .crumbs a{color:rgba(255,255,255,.6)}.lgh .crumbs b{color:#10CBFF}.lgh .crumbs a:hover{color:#fff}
+.lgh h1{color:#fff;font-size:clamp(34px,4.6vw,54px);line-height:1.06;letter-spacing:-.035em;max-width:820px;margin-top:16px}
+.lgh .lede{color:rgba(255,255,255,.8);font-size:17px;line-height:1.6;max-width:640px;margin-top:16px}
+.lgh .meta{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);font-size:13.5px;color:rgba(255,255,255,.62)}
+.lgh .meta b{display:block;color:#fff;font-size:15px;font-weight:600;margin-top:3px}
+/* Thân trang (phương án A) */
+.lgb{display:grid;grid-template-columns:280px minmax(0,1fr);gap:64px;padding:56px 0 0;align-items:start}
+.toc{position:sticky;top:96px}
+.toc .box{border:1px solid var(--line);border-radius:18px;padding:16px 8px 10px;background:var(--white,#fff);max-height:calc(100vh - 200px);overflow:auto}
+.toc .mono{display:block;padding:0 12px 10px}
+.toc a{display:flex;gap:10px;padding:7px 12px;border-radius:10px;font-size:13.5px;color:var(--muted);line-height:1.35;transition:background .15s,color .15s}
+.toc a i{font-style:normal;font:600 11px 'IBM Plex Mono',monospace;color:var(--faint);width:18px;flex:none;margin-top:2px}
+.toc a:hover{color:var(--brand)}
+.toc a.on{background:var(--soft2);color:var(--brand);font-weight:600}.toc a.on i{color:var(--brand)}
+.toc .sw{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:13px 16px;border-radius:14px;font-size:13.5px;font-weight:600;color:var(--brand);border:1px dashed #c9d4ff}
+.toc .sw:hover{background:#f8faff}
+.toc details{display:none}
+.doc{max-width:760px}
+.doc .intro{font-size:17px;line-height:1.7;color:var(--text)}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 8px}
+.sum>div{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--white,#fff)}
+.sum b{display:block;font-size:15px;color:var(--ink);line-height:1.35}.sum small{display:block;font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.doc section{padding:36px 0;border-bottom:1px solid var(--line);scroll-margin-top:96px}
+.doc section:last-of-type{border-bottom:0}
+.doc h2{font-size:24px;letter-spacing:-.02em;line-height:1.25;display:flex;gap:14px;align-items:baseline}
+.doc h2 i{font-style:normal;font:600 13px 'IBM Plex Mono',monospace;color:var(--brand);flex:none}
+.doc p,.doc li{font-size:15.5px;color:var(--text);line-height:1.75}
+.doc p{margin-top:12px}.doc .lab{font-weight:600;color:var(--ink);margin-top:18px}
+.doc ul{margin:10px 0 0;padding-left:20px}.doc li+li{margin-top:6px}
+.doc a{color:var(--brand);font-weight:600}
+.ctb{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+.ctb>div{display:grid;grid-template-columns:1.1fr 1.2fr 2fr .8fr;gap:14px;padding:12px 16px;border-top:1px solid var(--line);color:var(--text)}
+.ctb>div:first-child{border-top:0;background:var(--soft2);font-weight:600;color:var(--ink)}
+.ctb code{font:500 13px 'IBM Plex Mono',monospace;color:var(--brand)}
+.cbox{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;border-radius:22px;padding:28px 30px;background:linear-gradient(150deg,#2347E0,#001AAD);color:#fff;margin-top:20px}
+.cbox .ic{background:rgba(255,255,255,.15);color:#fff}
+.cbox b{display:block;color:#fff;font-size:19px;letter-spacing:-.01em}.cbox span{display:block;color:rgba(255,255,255,.8);font-size:14px;margin-top:4px;line-height:1.5}
+.cbox span a{color:#fff;font-weight:600}
+.doc .cbox .btn{color:var(--brand)}
+[data-theme=dark] .toc a.on{background:#17224D;color:#9db0ff}[data-theme=dark] .doc h2 i,[data-theme=dark] .doc a,[data-theme=dark] .ctb code{color:#9db0ff}
+@media(max-width:1080px){
+ .lgb{grid-template-columns:1fr;gap:0;padding-top:28px}
+ .toc{position:static}.toc .box{display:none}.toc .sw{display:none}
+ .toc details{display:block;border:1px solid var(--line);border-radius:16px;padding:0 6px;background:var(--white,#fff)}
+ .toc summary{list-style:none;cursor:pointer;padding:14px 12px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between}
+ .toc summary::-webkit-details-marker{display:none}.toc summary:after{content:"+";color:var(--brand);font-size:20px;line-height:1}
+ .toc details[open] summary:after{content:"−"}.toc details nav{padding:0 0 10px}
+}
+@media(max-width:720px){
+ .lgh{padding:120px 0 44px}.lgh .bolt-o{width:150px;right:-40px;top:90px;opacity:.3}.lgh .meta{gap:12px 24px}
+ .sum{grid-template-columns:1fr}.doc h2{font-size:21px}
+ .ctb>div{grid-template-columns:1fr 1fr;row-gap:4px}.ctb>div:first-child{display:none}
+ .cbox{grid-template-columns:1fr;padding:24px}
+}
+</style></head><body>
+<script src="../g5/sys/logob.js"></script><script src="../g5/nav.js"></script><script src="../g5/sys/shell.js"></script>
+<main id="root"></main>
+<script>
+(function(){
+const SV=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',lock:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',hand:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'};
+const MAIL='info@innomation.vn';
+const S=[
+ ['Phạm vi áp dụng',[['p','Chính sách áp dụng cho dữ liệu cá nhân mà Innomation xử lý qua website và các kênh liên hệ được nêu trên website (biểu mẫu, email, điện thoại, Messenger). Với các dữ liệu này, Innomation là bên kiểm soát dữ liệu cá nhân.'],['p','Dữ liệu mà khách hàng đưa vào các sản phẩm của Innomation, trong đó có nền tảng AgentFlow, khi triển khai thực tế không thuộc phạm vi chính sách này. Việc xử lý các dữ liệu đó được quy định trong hợp đồng và thỏa thuận xử lý dữ liệu giữa Innomation và khách hàng.']]],
+ ['Dữ liệu chúng tôi thu thập',[['lab','Dữ liệu bạn chủ động cung cấp'],['ul',['Đăng ký demo, yêu cầu tư vấn, liên hệ: họ tên, email, số điện thoại, công ty, phòng ban hoặc chức vụ, ngành nghề, sản phẩm quan tâm và nội dung yêu cầu.','Ứng tuyển: họ tên, email, số điện thoại, vị trí ứng tuyển, đường dẫn hồ sơ năng lực, nguồn biết đến tin tuyển dụng và tệp CV đính kèm cùng mọi thông tin bạn ghi trong CV.','Khi bạn gọi điện hoặc nhắn tin qua Messenger: số điện thoại, tên tài khoản và nội dung trao đổi.']],['lab','Dữ liệu thu thập tự động khi bạn dùng website'],['ul',['Thông tin thiết bị và trình duyệt: loại thiết bị, hệ điều hành, trình duyệt, ngôn ngữ, độ phân giải màn hình, vị trí ước tính theo quốc gia/thành phố.','Hành vi trên website: trang đã xem, thời gian xem, nguồn truy cập, lượt nhấp, thao tác cuộn và di chuyển chuột.','Nhật ký máy chủ: địa chỉ IP, thời điểm truy cập và đường dẫn được yêu cầu, dùng cho vận hành và bảo mật.']],['p','Innomation không yêu cầu bạn cung cấp dữ liệu cá nhân nhạy cảm qua website. Vui lòng không đưa các dữ liệu này vào biểu mẫu hoặc CV nếu không cần thiết.']]],
+ ['Mục đích xử lý',[['ul',['Liên hệ lại, tư vấn, sắp xếp buổi demo và cung cấp thông tin về sản phẩm bạn quan tâm.','Đánh giá hồ sơ ứng tuyển và liên hệ với ứng viên trong quá trình tuyển dụng.','Thống kê lưu lượng truy cập, hiểu cách website được sử dụng để cải thiện nội dung và trải nghiệm.','Vận hành, bảo vệ website và phát hiện, ngăn chặn truy cập trái phép hoặc lạm dụng.','Tuân thủ nghĩa vụ pháp lý và yêu cầu hợp pháp của cơ quan nhà nước có thẩm quyền.']],['p','Dữ liệu thống kê chỉ dùng cho mục đích phân tích nội bộ của Innomation. Chúng tôi không bán dữ liệu cá nhân.']]],
+ ['Cookie và công cụ phân tích',[['p','Website dùng Google Tag Manager để tải Google Analytics 4, và Microsoft Clarity để thống kê truy cập. Các công cụ này đặt cookie trên trình duyệt của bạn. Chúng tôi dùng chế độ che dữ liệu (masking) của Clarity để hạn chế ghi nhận thông tin nhạy cảm trong bản ghi phiên truy cập.'],['ctb',[['Cookie','Cung cấp bởi','Mục đích','Thời hạn'],['_ga, _ga_*','Google Analytics','Phân biệt người dùng và phiên truy cập','2 năm'],['_clck','Microsoft Clarity','Ghi nhớ mã người dùng của Clarity','1 năm'],['_clsk','Microsoft Clarity','Gom các lượt xem trang vào một phiên ghi','1 ngày']]],['p','Phông chữ của website được tải từ Google Fonts, nên trình duyệt của bạn sẽ gửi địa chỉ IP đến máy chủ của Google khi tải trang. Website cũng lưu lựa chọn ngôn ngữ và giao diện sáng/tối trong bộ nhớ trình duyệt (localStorage); thông tin này không được gửi về máy chủ.'],['p','Bạn có thể chặn hoặc xóa cookie trong phần cài đặt của trình duyệt, hoặc cài tiện ích Google Analytics Opt-out (tools.google.com/dlpage/gaoptout). Website vẫn hoạt động bình thường khi các cookie thống kê bị chặn.']]],
+ ['Chia sẻ dữ liệu',[['p','Chúng tôi chỉ chia sẻ dữ liệu ở mức cần thiết cho các mục đích nêu trên, với:'],['ul',['Nhân sự Innomation phụ trách kinh doanh, tư vấn giải pháp hoặc tuyển dụng, tùy loại yêu cầu.','Nhà cung cấp dịch vụ hỗ trợ website: FormSubmit (chuyển nội dung biểu mẫu đến email phụ trách), Google (Tag Manager, Analytics, Fonts), Microsoft (Clarity) và Meta (Messenger, khi bạn chủ động nhắn tin). Các bên này xử lý dữ liệu theo chính sách riêng của họ và theo chỉ dẫn của chúng tôi trong phạm vi dịch vụ.','Cơ quan nhà nước có thẩm quyền, khi pháp luật yêu cầu.','Bên tiếp nhận trong trường hợp tổ chức lại, sáp nhập hoặc chuyển nhượng hoạt động kinh doanh, trong phạm vi pháp luật cho phép.']]]],
+ ['Lưu trữ và chuyển dữ liệu ra nước ngoài',[['p','Website được vận hành trên máy chủ đặt tại Việt Nam. Dữ liệu biểu mẫu được chuyển qua FormSubmit và lưu trong hộp thư email phụ trách. Dữ liệu thống kê và tin nhắn Messenger do Google, Microsoft và Meta xử lý trên hạ tầng của họ, có thể đặt ngoài Việt Nam. Khi việc chuyển dữ liệu ra nước ngoài thuộc trách nhiệm của Innomation, chúng tôi thực hiện các nghĩa vụ tương ứng theo quy định pháp luật, bao gồm lập và lưu hồ sơ đánh giá tác động khi được yêu cầu.']]],
+ ['Thời gian lưu trữ',[['ul',['Yêu cầu demo, tư vấn và liên hệ: tối đa 24 tháng kể từ lần trao đổi gần nhất, trừ khi phát sinh hợp đồng.','Hồ sơ ứng tuyển: tối đa 12 tháng kể từ ngày nhận; lâu hơn nếu bạn đồng ý để chúng tôi liên hệ cho các vị trí sau này.','Dữ liệu thống kê: theo thời hạn cấu hình trong Google Analytics (tối đa 14 tháng với dữ liệu cấp sự kiện) và Microsoft Clarity.']],['p','Hết thời hạn, dữ liệu được xóa hoặc ẩn danh hóa, trừ khi pháp luật yêu cầu lưu lâu hơn.']]],
+ ['Bảo mật dữ liệu',[['p','Innomation áp dụng các biện pháp quản lý và kỹ thuật phù hợp để bảo vệ dữ liệu cá nhân, gồm: mã hóa đường truyền HTTPS, giới hạn quyền truy cập theo nhu cầu công việc, xác thực bằng khóa đối với quản trị máy chủ, tường lửa, theo dõi truy cập bất thường và cập nhật bảo mật định kỳ. Dù vậy, không hệ thống nào an toàn tuyệt đối; nếu phát hiện vấn đề bảo mật, vui lòng báo cho chúng tôi theo thông tin ở mục Liên hệ.']]],
+ ['Quyền của bạn',[['p','Theo pháp luật về bảo vệ dữ liệu cá nhân, bạn có quyền:'],['ul',['Được biết về hoạt động xử lý dữ liệu cá nhân của mình.','Đồng ý, không đồng ý hoặc rút lại sự đồng ý.','Xem, chỉnh sửa hoặc yêu cầu chỉnh sửa dữ liệu.','Yêu cầu cung cấp, xóa hoặc hạn chế xử lý dữ liệu; phản đối việc xử lý.','Khiếu nại, tố cáo, khởi kiện và yêu cầu bồi thường thiệt hại theo quy định pháp luật.','Yêu cầu áp dụng các biện pháp bảo vệ dữ liệu cá nhân của mình.']],['p','Để thực hiện các quyền này, hãy gửi yêu cầu đến email ở mục Liên hệ. Chúng tôi có thể cần xác minh danh tính trước khi xử lý và sẽ phản hồi trong thời hạn pháp luật quy định. Việc rút lại đồng ý không ảnh hưởng đến tính hợp pháp của việc xử lý đã thực hiện trước đó.']]],
+ ['Xử lý vi phạm dữ liệu',[['p','Khi phát hiện vi phạm quy định bảo vệ dữ liệu cá nhân, Innomation sẽ khắc phục, hạn chế thiệt hại và thông báo cho cơ quan chuyên trách bảo vệ dữ liệu cá nhân trong thời hạn luật định. Nếu sự cố có thể ảnh hưởng đến bạn, chúng tôi sẽ thông báo cho bạn khi pháp luật yêu cầu hoặc khi thấy cần thiết.']]],
+ ['Dữ liệu của trẻ em',[['p','Website và sản phẩm của Innomation dành cho doanh nghiệp và người đi làm. Chúng tôi không chủ đích thu thập dữ liệu của trẻ em dưới 16 tuổi. Nếu bạn cho rằng chúng tôi đã nhận dữ liệu của trẻ em, vui lòng liên hệ để chúng tôi xóa.']]],
+ ['Liên kết bên thứ ba',[['p','Website có liên kết đến Facebook, Messenger, LinkedIn và YouTube. Khi bạn rời khỏi website của Innomation, việc xử lý dữ liệu do bên vận hành trang đó chịu trách nhiệm theo chính sách riêng của họ.']]],
+ ['Cập nhật chính sách',[['p','Chúng tôi có thể cập nhật chính sách khi pháp luật, sản phẩm hoặc cách xử lý dữ liệu thay đổi. Phiên bản mới được đăng tại trang này kèm ngày hiệu lực; với thay đổi quan trọng, chúng tôi sẽ thông báo nổi bật trên website.']]],
+ ['Liên hệ',[['p','Mọi câu hỏi, yêu cầu hoặc khiếu nại liên quan đến dữ liệu cá nhân, vui lòng liên hệ Innomation Technology Corporation:'],['cbox']]]
+];
+const nn=i=>String(i+1).padStart(2,'0');
+const blk=b=>b[0]==='p'?`<p>${b[1]}</p>`:b[0]==='lab'?`<p class="lab">${b[1]}</p>`:b[0]==='ul'?`<ul>${b[1].map(x=>`<li>${x}</li>`).join('')}</ul>`
+ :b[0]==='ctb'?`<div class="ctb" role="table">${b[1].map(r=>`<div role="row">${r.map((c,j)=>`<span role="cell">${j===0&&r!==b[1][0]?`<code>${c}</code>`:c}</span>`).join('')}</div>`).join('')}</div>`
+ :`<div class="cbox"><span class="ic">${SV(I.mail)}</span><div><b>Yêu cầu về dữ liệu cá nhân</b><span>Email <a href="mailto:${MAIL}">${MAIL}</a> · Điện thoại <a href="tel:02873099009">028 7309 9009</a></span></div><a class="btn white" href="mailto:${MAIL}">Gửi yêu cầu →</a></div>`;
+const links=S.map((s,i)=>`<a href="#muc-${i+1}"><i>${nn(i)}</i>${s[0]}</a>`).join('');
+const BOLTO='<svg class="bolt-o" viewBox="0 0 100 200" aria-hidden="true"><path d="M62 4 L14 112 H50 L34 196 L90 78 H54 L78 4 Z"/></svg>';
+const hero=`<section class="lgh">${BOLTO}<div class="wrap"><div class="crumbs"><a href="../">Trang chủ</a><span>/</span><b>Chính sách bảo mật</b></div>
+ <h1>Chính sách bảo mật<br>dữ liệu cá nhân</h1>
+ <p class="lede">Cách Innomation thu thập, sử dụng, lưu trữ, chia sẻ và bảo vệ dữ liệu cá nhân khi bạn dùng website và các kênh liên hệ chính thức.</p>
+ <div class="meta"><div>Phiên bản<b>1.0</b></div><div>Hiệu lực từ<b>23/10/2026</b></div><div>Căn cứ<b>Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15</b></div><div>Bên kiểm soát dữ liệu<b>Innomation Technology Corporation</b></div></div></div></section>`;
+const SUM=[['user','Dữ liệu chúng tôi thu thập','Thông tin bạn gửi qua biểu mẫu, hồ sơ ứng tuyển và dữ liệu truy cập website.',2],['target','Dùng để làm gì','Liên hệ, tư vấn, tuyển dụng và cải thiện website.',3],['lock','Không bán dữ liệu cá nhân','Chỉ chia sẻ ở mức cần thiết, với các bên được nêu rõ.',5],['hand','Bạn luôn có quyền','Xem, sửa, xóa hoặc rút lại sự đồng ý bất cứ lúc nào.',9]];
+const body=`<section><div class="wrap lgb"><aside class="toc" aria-label="Mục lục"><div class="box"><span class="mono">Mục lục</span><nav>${links}</nav></div><a class="sw" href="../dieu-khoan-su-dung/">Điều khoản sử dụng <span>→</span></a>
+ <details><summary>Mục lục · ${S.length} mục</summary><nav>${links}</nav></details></aside>
+ <article class="doc"><p class="intro">Chính sách này giải thích Innomation Technology Corporation (“Innomation”, “chúng tôi”) thu thập, sử dụng, lưu trữ, chia sẻ và bảo vệ dữ liệu cá nhân như thế nào khi bạn truy cập website innomation.vn hoặc innomation.com.vn, đăng ký demo, gửi yêu cầu tư vấn, ứng tuyển hoặc liên hệ với chúng tôi. Chính sách được xây dựng theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và các văn bản hướng dẫn thi hành.</p>
+ <div class="sum">${SUM.map(s=>`<div><span class="ic">${SV(I[s[0]])}</span><span><b>${s[1]}</b><small>${s[2]}</small></span></div>`).join('')}</div>
+ ${S.map((s,i)=>`<section id="muc-${i+1}"><h2><i>${nn(i)}</i>${s[0]}</h2>${s[1].map(blk).join('')}</section>`).join('')}</article></div></section>`;
+document.getElementById('root').innerHTML=hero+body;
+shell({active:''});
+/* Mục lục: đánh dấu mục đang đọc */
+const A=[...document.querySelectorAll('.toc .box a')],secs=[...document.querySelectorAll('.doc section')];
+const spy=()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)k=i});A.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',spy,{passive:true});spy();
+document.querySelectorAll('.toc details a').forEach(a=>a.addEventListener('click',()=>a.closest('details').open=false));
+})();
+</script>
+</body></html>

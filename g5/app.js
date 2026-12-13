@@ -319,13 +319,16 @@ function dialogOpen(title,html){$('dialogTitle').textContent=title;$('dialogBody
   const COL=['#4F7CFF','#16A34A','#8B5CF6','#F59E0B','#0EA5E9'],DOM={};domains.forEach((d,i)=>d.apps.forEach(c=>DOM[c]=i));
   const ALL=domains.flatMap(d=>d.apps),g=$('e2g'),fc=$('e2f'),p=$('e2p');
   const URL=['khach-hang/','cung-ung/','tai-chinh/','van-hanh/','tri-thuc/'];
-  g.innerHTML=ALL.map(c=>'<button type="button" class="cc" data-c="'+c+'" style="--c:'+COL[DOM[c]]+'"><span class="o">'+appMark(c)+'</span>'+APPS[c].name+'</button>').join('');
-  fc.innerHTML='<button type="button" class="on" data-f="-1">Tất cả</button>'+domains.map((d,i)=>'<button type="button" data-f="'+i+'">'+d.short+'</button>').join('');
+  const AU={CRM:'crm',SAL:'ban-hang',SVD:'service-desk',PUR:'mua-hang',INV:'kho-hang',LOG:'van-chuyen',MFG:'san-xuat',ACC:'ke-toan',BUD:'ngan-sach',AST:'tai-san',CTR:'hop-dong',HRM:'nhan-su',PRJ:'du-an',OFF:'van-phong-so',KMS:'tri-thuc',BI:'bao-cao',PTL:'cong-thong-tin'};
+  g.innerHTML=ALL.map(c=>'<a class="cc" href="ung-dung/'+AU[c]+'/" data-c="'+c+'" style="--c:'+COL[DOM[c]]+'"><span class="o">'+appMark(c)+'</span>'+APPS[c].name+'</a>').join('');
+  const SN=['AgentCRM','AgentSupply','AgentFin','AgentWork','AgentHub'];
+  fc.innerHTML='<button type="button" class="on" data-f="-1">Tất cả</button>'+domains.map((d,i)=>'<button type="button" data-f="'+i+'"><i class="sm"></i>'+SN[i]+'</button>').join('');
+  addEventListener('DOMContentLoaded',()=>{if(window.suiteMark)fc.querySelectorAll('i.sm').forEach((x,i)=>x.outerHTML=suiteMark(i,'smk'))});
   const DESC={CRM:'Quản lý lead, khách hàng, cơ hội và hoạt động bán hàng',SAL:'Báo giá, đơn bán và giao hàng trên một luồng',SVD:'Tiếp nhận yêu cầu khách hàng và theo dõi SLA xử lý',PUR:'Từ đề nghị mua, hỏi giá đến đơn mua hàng',INV:'Theo dõi tồn kho, nhận hàng và các giao dịch kho',LOG:'Điều phối vận chuyển và giao nhận hàng hóa',MFG:'Định mức, lệnh sản xuất, kiểm soát chất lượng và giá thành',ACC:'Sổ cái, công nợ và hóa đơn điện tử',BUD:'Lập ngân sách và kiểm soát chi theo kế hoạch',AST:'Cấp phát, bảo trì và quản lý vòng đời tài sản',CTR:'Soạn thảo, ký và theo dõi nghĩa vụ hợp đồng',HRM:'Hồ sơ nhân viên, chấm công, lương và onboarding',PRJ:'Quản lý công việc, dự án và nguồn lực',OFF:'Tờ trình, lịch họp và phê duyệt nội bộ',KMS:'Quy trình, chính sách và tài liệu doanh nghiệp',BI:'Chỉ số thống nhất và dashboard điều hành',PTL:'Cổng tự phục vụ cho nhân viên và đối tác'};
   function pop(c){g.querySelectorAll('.cc').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
-   const d=domains[DOM[c]],u=URL[DOM[c]];p.innerHTML=appMark(c)+'<div><b>'+APPS[c].name+' · '+c+'</b><span>'+DESC[c]+'</span></div>'+(u?'<a class="e2lk" href="'+u+'">Xem Hệ '+d.short+' →</a>':'')}
+   const d=domains[DOM[c]],u=URL[DOM[c]];p.innerHTML=appMark(c)+'<div><b>'+APPS[c].name+' · '+c+'</b><span>'+DESC[c]+' · <a class="e2su" href="'+u+'">'+SN[DOM[c]]+'</a></span></div><a class="e2lk" href="ung-dung/'+AU[c]+'/">Xem ứng dụng →</a>'}
   fc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=+b.dataset.f;fc.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));g.querySelectorAll('.cc').forEach(x=>x.classList.toggle('dim',f>=0&&DOM[x.dataset.c]!==f))});
-  g.querySelectorAll('.cc').forEach(b=>{b.addEventListener('click',()=>pop(b.dataset.c));b.addEventListener('mouseenter',()=>pop(b.dataset.c));b.addEventListener('focus',()=>pop(b.dataset.c))});pop('ACC');
+  g.querySelectorAll('.cc').forEach(b=>{b.addEventListener('mouseenter',()=>pop(b.dataset.c));b.addEventListener('focus',()=>pop(b.dataset.c))});pop('ACC');
 })();
 
 /* ===== One connected platform: tấm isometric xếp tầng + callout hai bên ===== */
@@ -485,7 +488,7 @@ function dialogOpen(title,html){$('dialogTitle').textContent=title;$('dialogBody
   const hold=on=>{if(play===!on)return;play=!on;scene.classList.toggle('manual',on);setHint()};
   host.addEventListener('mouseenter',()=>hold(true));host.addEventListener('mouseleave',()=>{if(!host.contains(document.activeElement))hold(false)});
   host.addEventListener('focusin',()=>hold(true));host.addEventListener('focusout',()=>{if(!host.matches(':hover'))hold(false)});
-  pill.innerHTML=F.map((f,i)=>{const d=domains[i];return '<button type="button" role="tab" data-i="'+i+'">'+mark(d.icon,false)+'<span>'+d.short+'</span></button>'}).join('');
+  pill.innerHTML=F.map((f,i)=>{const d=domains[i];return '<button type="button" role="tab" data-i="'+i+'">'+mark(d.icon,false)+'<span>'+['AgentCRM','AgentSupply','AgentFin','AgentWork','AgentHub'][i]+'</span></button>'}).join('');
   pill.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;load(+b.dataset.i);T=0});
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting}),{threshold:.2}).observe(host);
   load(+(new URLSearchParams(location.search).get('flow')||0));setHint();raf=requestAnimationFrame(tick);

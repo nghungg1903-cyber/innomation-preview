@@ -1,4 +1,4 @@
-/* Hệ Tài chính – thêm 3 phương án "Bài toán":
+/* AgentFin – thêm 3 phương án "Bài toán":
    ICEB  (D) Tảng băng ngân sách: con số báo cáo thấy và con số thật
    XRAY  (E) Soi tờ trình duyệt chi: kéo thanh để thấy điều người duyệt không thấy
    PING  (F) Hóa đơn chuyền tay: một tờ hóa đơn đi qua bao nhiêu bàn */
@@ -129,7 +129,7 @@ function ctl(r,before,after,durA,durB,shot){const bt=[...r.querySelectorAll('.tp
 window.ICEB={
  html(c){this.c=c;const L=c.limit,sc=v=>v/L/1.1*100;let x=sc(c.seen[0]);
   const seg=c.hidden.map((h,i)=>{const s=`<div class="ice-sg h" data-w="${sc(h[2])}" style="left:${x}%;width:${sc(h[2])}%;background:${h[3]}"></div>`;x+=sc(h[2]);return s}).join('');
-  return `<div class="ice" id="ice"><div class="tp-top"><span class="tp-cap">${c.capB}</span>${TG('Báo cáo thấy','Hệ Tài chính thấy')}</div>
+  return `<div class="ice" id="ice"><div class="tp-top"><span class="tp-cap">${c.capB}</span>${TG('Báo cáo thấy','AgentFin thấy')}</div>
   <div class="ice-card"><div class="ice-hd"><div><small>${c.k}</small><h3>${c.t}</h3></div><div class="ice-big"><b>${c.pctB}</b><span>${c.subB}</span></div></div>
   <div class="ice-bar"><div class="ice-tr"></div><div class="ice-sg s0" style="width:${sc(c.seen[0])}%">${c.seen[1]}</div>${seg}<div class="ice-lim"><span>Ngân sách ${c.limitTxt}</span></div></div>
   <div class="ice-ax"><span>0</span><span>50%</span><span></span></div>
@@ -144,10 +144,10 @@ window.ICEB={
 
 /* ===== E · XRAY ===== */
 window.XRAY={
- html(c){this.c=c;return `<div class="xr" id="xr"><div class="xr-l"><h3>${c.h}</h3><p>${c.p}</p><div class="xr-lg"><div><i style="background:#fff1f3;color:#c0304a">?</i>Tờ trình: chỉ có số tiền và chữ ký</div><div><i style="background:#eef3ff;color:var(--brand)">✦</i>Hệ Tài chính: đủ căn cứ để quyết định</div></div></div>
+ html(c){this.c=c;return `<div class="xr" id="xr"><div class="xr-l"><h3>${c.h}</h3><p>${c.p}</p><div class="xr-lg"><div><i style="background:#fff1f3;color:#c0304a">?</i>Tờ trình: chỉ có số tiền và chữ ký</div><div><i style="background:#eef3ff;color:var(--brand)">✦</i>AgentFin: đủ căn cứ để quyết định</div></div></div>
  <div class="xr-box" style="--x:50%"><div class="xr-ly xr-p"><div class="t">GIẤY ĐỀ NGHỊ THANH TOÁN</div><div class="s">Số: 1211/ĐNTT · Ngày 03/12/2026</div><div class="f">${c.paper.map(f=>`<span>${f[0]}</span><b>${f[1]}</b>`).join('')}</div><div class="att">Chứng từ kèm theo: xem email ngày 02/12</div><div class="sg"><div>Người đề nghị<em>đã ký</em></div><div>Kế toán trưởng<em>đã ký</em></div><div>Giám đốc Tài chính<span style="color:#aaa">(ký, ghi rõ họ tên)</span></div></div>${c.q.map(q=>`<span class="q" style="left:${q[0]}%;top:${q[1]}%">?</span>`).join('')}</div>
  <div class="xr-ly xr-a"><div class="hd">${IC('ACC')}<b>ĐNTT-1211 · Thiết bị Đông Á</b><span>CHỜ GIÁM ĐỐC TÀI CHÍNH</span></div><div class="am">${c.am.map(a=>`<div><small>${a[0]}</small><b>${a[1]}</b></div>`).join('')}</div><div class="ck">${c.ck.map(k=>`<div class="${k[2]?'w':''}"><i>${k[2]?'!':'✓'}</i><span>${k[0]}</span><small>${k[1]}</small></div>`).join('')}</div><div class="ai">${IC('ACC')}<span>${c.ai}</span></div></div>
- <div class="xr-h"></div><span class="xr-tag l">TỜ TRÌNH GIẤY</span><span class="xr-tag r">VỚI HỆ TÀI CHÍNH</span></div></div>`},
+ <div class="xr-h"></div><span class="xr-tag l">TỜ TRÌNH GIẤY</span><span class="xr-tag r">VỚI AGENTFIN</span></div></div>`},
  init(shot){const r=document.getElementById('xr');if(!r)return;const bx=r.querySelector('.xr-box');let auto=true,raf,t0;
   const set=p=>bx.style.setProperty('--x',Math.max(0,Math.min(100,p))+'%');
   if(shot!=null){set(shot);return}
@@ -160,7 +160,7 @@ window.XRAY={
 /* ===== F · PING ===== */
 window.PING={
  html(c){this.c=c;const n=c.desks.length,X=i=>(i+.5)/n*100;this.X=X;
-  return `<div class="pg" id="pg"><div class="tp-top"><span class="tp-cap">${c.capB}</span>${TG('Cách làm hiện tại','Với hệ Tài chính')}</div>
+  return `<div class="pg" id="pg"><div class="tp-top"><span class="tp-cap">${c.capB}</span>${TG('Cách làm hiện tại','Với AgentFin')}</div>
   <div class="pg-st"><svg class="w" viewBox="0 0 1000 330" preserveAspectRatio="none"></svg>${c.desks.map((d,i)=>`<div class="pg-d" style="left:${X(i)}%">${IC(d[0])}<b>${d[1]}</b><small>${d[2]}</small></div>`).join('').replace(/<div class="pg-d" style="([^"]+)">(<svg[^]*?<\/svg>)/g,'<div class="pg-d" style="$1"><div class="ic">$2</div>')}<div class="pg-dot">HĐĐT</div><div class="pg-bb"><small></small><span></span></div></div>
   <div class="pg-ct"><div><b class="n1">0</b><span>lần chuyển tay</span></div><div><b class="n2">0</b><span>người phải hỏi lại</span></div><div><b class="n3">0</b><span>bản sao chứng từ</span></div></div></div>`},
  init(shot){const r=document.getElementById('pg');if(!r)return;const c=this.c,X=this.X,ds=[...r.querySelectorAll('.pg-d')],dot=r.querySelector('.pg-dot'),bb=r.querySelector('.pg-bb'),sv=r.querySelector('svg.w'),cap=r.querySelector('.tp-cap'),n=[1,2,3].map(i=>r.querySelector('.n'+i));let tm=[];

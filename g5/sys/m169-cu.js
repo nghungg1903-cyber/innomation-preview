@@ -1,4 +1,4 @@
-/* Mockup 16:9 bổ sung cho trang ứng dụng hệ Cung ứng (Mua hàng, Kho hàng, Vận chuyển, Sản xuất). Giao diện minh họa, dữ liệu giả lập. */
+/* Mockup 16:9 bổ sung cho trang ứng dụng AgentSupply (Mua hàng, Kho hàng, Vận chuyển, Sản xuất). Giao diện minh họa, dữ liệu giả lập. */
 (function(){
 const {shell,KP,AV,C,icon,PNH,STP,BAR,ROW}=M169._;
 const G='#087b60',A='#d98a00',N='#c3cad8',B='#1f5bff',T='#0e9f8a';

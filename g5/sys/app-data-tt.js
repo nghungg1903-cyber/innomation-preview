@@ -1,4 +1,4 @@
-/* Nội dung trang ứng dụng hệ Tri thức: KMS, BI, PTL. Cùng cấu trúc với app-data.js */
+/* Nội dung trang ứng dụng AgentHub: KMS, BI, PTL. Cùng cấu trúc với app-data.js */
 Object.assign(window.APPDATA,{
 KMS:{
  h1:'Hỏi là có câu trả lời, <em>kèm nguồn kiểm chứng</em>',

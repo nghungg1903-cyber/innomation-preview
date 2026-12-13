@@ -1,4 +1,4 @@
-/* Hệ Vận hành – 3 phương án "Bài toán":
+/* AgentWork – 3 phương án "Bài toán":
    TRAIL (A) Một tờ trình đi qua các cấp duyệt theo ngày
    FDAY  (B) Ngày đầu đi làm của nhân viên mới
    SLIP  (C) Phiếu lương ghép từ nhiều nguồn */
@@ -126,7 +126,7 @@ function ctl(r,before,after,durA,durB,shot){const bt=[...r.querySelectorAll('.vp
 
 /* ===== A · TRAIL: rows=[[viết tắt, cấp, [[ngày bắt đầu, độ dài, loại w|d, nhãn]] trước, [...] sau]] ===== */
 window.TRAIL={
- html(c){this.c=c;const N=c.days;return `<div class="trl" id="trl" style="--n:${N}"><div class="vp-top"><span class="vp-cap">${c.capB}</span>${TG('Trình bản giấy','Với hệ Vận hành')}</div>
+ html(c){this.c=c;const N=c.days;return `<div class="trl" id="trl" style="--n:${N}"><div class="vp-top"><span class="vp-cap">${c.capB}</span>${TG('Trình bản giấy','Với AgentWork')}</div>
  <div class="vp-card"><div class="trl-l"><small>${c.k}</small><h3>${c.t}</h3><div class="big"><b>${c.totB}</b><span>${c.totLb}</span></div><div class="nt">${c.ntB}</div></div>
  <div class="trl-r"><div class="trl-hd"><span></span><div>${Array.from({length:N},(_,i)=>`<span>${c.dl[i]}</span>`).join('')}</div></div>
  ${c.rows.map(r=>`<div class="trl-row"><div class="who"><i>${r[0]}</i>${r[1]}</div><div class="trl-tk">${r[2].map(b=>`<div class="trl-b ${b[2]}"></div>`).join('')}</div></div>`).join('')}</div></div></div>`},
@@ -137,7 +137,7 @@ window.TRAIL={
 
 /* ===== B · FDAY ===== */
 window.FDAY={
- html(c){this.c=c;return `<div class="fdy" id="fdy"><div class="vp-top"><span class="vp-cap">${c.capB}</span>${TG('Cách làm hiện tại','Với hệ Vận hành')}</div>
+ html(c){this.c=c;return `<div class="fdy" id="fdy"><div class="vp-top"><span class="vp-cap">${c.capB}</span>${TG('Cách làm hiện tại','Với AgentWork')}</div>
  <div class="vp-card"><div class="fdy-l"><div class="fdy-av">${c.ini}</div><small>${c.k}</small><h3>${c.name}</h3><p>${c.role}</p><div class="fdy-clk"><b>08:00</b><span>${c.day}</span></div><div class="fdy-q">${c.qB}</div></div>
  <div class="fdy-r"><div class="fdy-g">${c.tiles.map(t=>`<div class="fdy-t"><span class="ic">${SV(t[0])}</span><b>${t[1]}</b><div class="s"><span class="y">${t[2]}</span><span class="n">${t[3]}</span></div><em data-a="${t[4]}">${c.tagB}</em></div>`).join('')}</div></div></div></div>`},
  init(shot){const r=document.getElementById('fdy');if(!r)return;const c=this.c,ts=[...r.querySelectorAll('.fdy-t')],q=r.querySelector('.fdy-q'),cap=r.querySelector('.vp-cap');let tm=[];const clr=()=>{tm.forEach(clearTimeout);tm=[]};

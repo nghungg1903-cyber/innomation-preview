@@ -1,4 +1,4 @@
-/* Nội dung trang ứng dụng hệ Tài chính: Kế toán, Ngân sách, Tài sản, Hợp đồng. Cùng cấu trúc với app-data.js */
+/* Nội dung trang ứng dụng AgentFin: Kế toán, Ngân sách, Tài sản, Hợp đồng. Cùng cấu trúc với app-data.js */
 Object.assign(window.APPDATA,{
 ACC:{
  h1:'Sổ sách khớp vận hành, <em>khóa sổ nhanh hơn</em>',

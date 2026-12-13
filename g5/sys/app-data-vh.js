@@ -1,4 +1,4 @@
-/* Nội dung trang ứng dụng hệ Vận hành: Nhân sự (HRM), Dự án (PRJ), Văn phòng số (OFF). Cùng cấu trúc với app-data.js. */
+/* Nội dung trang ứng dụng AgentWork: Nhân sự (HRM), Dự án (PRJ), Văn phòng số (OFF). Cùng cấu trúc với app-data.js. */
 Object.assign(window.APPDATA,{
 HRM:{
  h1:'Từ chấm công tới phiếu lương, <em>không làm tay</em>',

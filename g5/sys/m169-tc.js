@@ -1,4 +1,4 @@
-/* Mockup 16:9 bổ sung cho trang ứng dụng hệ Tài chính (Kế toán, Ngân sách, Tài sản, Hợp đồng). Giao diện minh họa, dữ liệu giả lập. */
+/* Mockup 16:9 bổ sung cho trang ứng dụng AgentFin (Kế toán, Ngân sách, Tài sản, Hợp đồng). Giao diện minh họa, dữ liệu giả lập. */
 (function(){
 const {shell,KP,AV,C,icon,PNH,STP,BAR,ROW,NAV}=M169._;
 const G='#087b60',A='#d98a00',N='#c3cad8',P='#7a4ff0',R='#c0304a';

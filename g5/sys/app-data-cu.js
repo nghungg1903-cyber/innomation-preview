@@ -1,4 +1,4 @@
-/* Nội dung trang ứng dụng hệ Cung ứng (PUR, INV, LOG, MFG). Cùng cấu trúc với app-data.js. */
+/* Nội dung trang ứng dụng AgentSupply (PUR, INV, LOG, MFG). Cùng cấu trúc với app-data.js. */
 Object.assign(window.APPDATA,{
 PUR:{
  h1:'Mua đúng, duyệt nhanh, <em>kiểm soát chi trước khi tiền ra</em>',

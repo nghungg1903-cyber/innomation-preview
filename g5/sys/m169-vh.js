@@ -1,4 +1,4 @@
-/* Mockup 16:9 bổ sung cho trang ứng dụng hệ Vận hành (Nhân sự, Dự án, Văn phòng số). Giao diện minh họa, dữ liệu giả lập. */
+/* Mockup 16:9 bổ sung cho trang ứng dụng AgentWork (Nhân sự, Dự án, Văn phòng số). Giao diện minh họa, dữ liệu giả lập. */
 (function(){
 const {shell,KP,AV,C,icon,STP,BAR,ROW}=M169._;
 const G='#087b60',A='#d98a00',N='#c3cad8',P='#e2557a';

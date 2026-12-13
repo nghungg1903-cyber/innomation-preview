@@ -30,8 +30,29 @@
 .sc h4{font-size:19px;line-height:1.35;color:var(--ink);margin:8px 0 8px;letter-spacing:-.01em}
 .sc p{font-size:14.5px;color:var(--muted);margin:0}
 #stories{scroll-margin-top:60px}
+.ft-case{display:grid;grid-template-columns:1.05fr 1fr;border-radius:28px;overflow:hidden;background:var(--white,#fff);border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(0,26,173,.45);margin-top:32px}
+.ft-case .im{position:relative;min-height:520px;background:#0B1020}
+.ft-case .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ft-case .im .chip{position:absolute;left:24px;top:24px;background:rgba(255,255,255,.94);color:var(--ink);font-size:13px;font-weight:700;border-radius:99px;padding:8px 14px}
+.ft-case .im .kp{position:absolute;left:24px;right:24px;bottom:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ft-case .im .kp div{background:rgba(11,16,32,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px 18px;color:#fff}
+.ft-case .im .kp b{display:block;font-size:34px;letter-spacing:-.03em;line-height:1;color:#10CBFF}
+.ft-case .im .kp span{display:block;font-size:13.5px;margin-top:8px;color:rgba(255,255,255,.86)}
+.ft-case .tx{padding:44px 44px 40px;display:flex;flex-direction:column}
+.ft-case .tg{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.ft-case h3{font-size:31px;line-height:1.16;letter-spacing:-.03em;color:var(--ink);margin-top:12px}
+.ft-case blockquote{margin:22px 0 0;padding-left:18px;border-left:3px solid #10CBFF;font-size:16px;line-height:1.6;color:var(--text)}
+.ft-case cite{display:block;font-style:normal;font-size:13px;color:var(--faint);margin-top:10px}
+.ft-case dl{display:grid;grid-template-columns:130px 1fr;gap:10px 16px;margin:26px 0 0;padding-top:22px;border-top:1px solid var(--line);font-size:14px}
+.ft-case dt{color:var(--faint)}.ft-case dd{margin:0;color:var(--ink);font-weight:500}
+.ft-case .go{margin-top:auto;padding-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.more-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:72px}
+.more-h h3{font-size:26px;letter-spacing:-.025em}
+.more-h .tabs{margin-top:0;border-bottom:0}
+.grid{grid-template-columns:repeat(2,1fr)}
+
 .ctabox .ct a{color:inherit}.btn{cursor:pointer}
-@media(max-width:1080px){.ftr .g{grid-template-columns:1fr 1fr}}
+@media(max-width:1080px){.ftr .g{grid-template-columns:1fr 1fr}.ft-case{grid-template-columns:1fr}.ft-case .im{min-height:380px}}
 @media(max-width:720px){
  .wrap{width:calc(100% - 32px)}
  h2{font-size:30px}.sec{padding:60px 0}
@@ -39,6 +60,7 @@
 
  .ban{flex-direction:column;align-items:flex-start;gap:6px;padding:22px}.ban svg{display:none}
  .grid{grid-template-columns:1fr}.hero.hc .btn.line{display:none}
+ .ft-case{grid-template-columns:1fr}.ft-case .im{min-height:300px}.ft-case .im .kp b{font-size:26px}.ft-case .tx{padding:26px 22px}.ft-case h3{font-size:24px}.ft-case dl{grid-template-columns:1fr;gap:2px}.ft-case dd{margin-bottom:10px}.more-h{flex-direction:column;align-items:flex-start;margin-top:48px}
  .ftr .g{grid-template-columns:1fr}.ftr .b{flex-direction:column;gap:8px}
  .ctabox{padding:56px 20px 40px}.ctabox h2{font-size:32px}.ctabox .ct{flex-direction:column;gap:6px}
 }
@@ -56,11 +78,15 @@ const ST=[
  {h:'tc',tg:'Bán lẻ · Kế toán',t:'Cách một chuỗi bán lẻ tự đối soát chứng từ cửa hàng mỗi ngày',d:'Nhập đơn từ email, đối soát doanh thu cửa hàng và đồng bộ tồn kho, có người xử lý ngoại lệ.',m:'bot'},
  {h:'tt',tg:'Cơ quan nhà nước · Tri thức',t:'Cách một cơ quan nhà nước tra cứu văn bản, trả lời kèm nguồn',d:'Quy trình, chính sách và tài liệu được tập trung; mỗi câu trả lời đều dẫn về văn bản gốc.',m:'kb'}];
 const TABS=[['all','Tất cả'],['cu','Cung ứng'],['tc','Tài chính'],['tt','Tri thức']];
-const stories=()=>`<div class="eyebrow">All stories</div><h2>Câu chuyện <em>theo bài toán</em></h2><div class="tabs" role="tablist">${TABS.map((t,i)=>`<button role="tab" aria-selected="${!i}" data-f="${t[0]}">${t[1]}</button>`).join('')}</div><div class="grid">${ST.map(s=>`<article class="card sc" data-h="${s.h}"><div class="th">${M169[s.m]()}</div><div class="bd"><span class="tg">${s.tg}</span><h4>${s.t}</h4><p>${s.d}</p></div></article>`).join('')}</div>`;
+const feat=()=>`<article class="ft-case"><div class="im"><img src="../img/cases/jw-marriott.jpg" alt="JW Marriott Hotel &amp; Suites Saigon" loading="lazy"><span class="chip">JW Marriott Saigon</span><div class="kp"><div><b>100%</b><span>Khuôn viên phủ sóng Wi‑Fi 6</span></div><div><b>−50%</b><span>Thời gian quản trị IT</span></div></div></div>
+ <div class="tx"><span class="tg">Customer story · Khách sạn · Dịch vụ lưu trú</span><h3>JW Marriott Saigon phủ sóng 100% Wi‑Fi 6, giảm 50% thời gian quản trị IT</h3>
+ <blockquote>Phần lớn sự cố mạng nay được phát hiện và xử lý ngay trên dashboard, không cần kỹ thuật viên đi kiểm tra từng tầng.<cite>Theo Giám đốc IT, JW Marriott Hotel &amp; Suites Saigon</cite></blockquote>
+ <dl><dt>Quy mô</dt><dd>565 căn · 760 access point · 90+ switch</dd><dt>Hạng mục</dt><dd>Hạ tầng mạng Wi‑Fi 6, quản trị tập trung trên cloud</dd><dt>Thực hiện bởi</dt><dd>TeraBox Technology (công ty mẹ của Innomation)</dd></dl>
+ <div class="go"><a class="btn" href="https://www.terabox.vn/insight/customer-success/a-five-star-network-upgrade-for-jw-marriott" target="_blank" rel="noopener">Đọc case study →</a></div></div></article>`;
+const stories=()=>`<div class="more-h"><h3>Câu chuyện khác</h3><div class="tabs" role="tablist">${TABS.map((t,i)=>`<button role="tab" aria-selected="${!i}" data-f="${t[0]}">${t[1]}</button>`).join('')}</div></div><div class="grid">${ST.map(s=>`<article class="card sc" data-h="${s.h}"><div class="th">${M169[s.m]()}</div><div class="bd"><span class="tg">${s.tg}</span><h4>${s.t}</h4><p>${s.d}</p></div></article>`).join('')}</div>`;
 const cta=(t,l)=>`<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="ctabox"><svg class="bolt" style="left:50%;top:-60px;height:170px;transform:translateX(-50%)" viewBox="0 0 100 200"><path d="M62 4 L14 112 H50 L34 196 L90 78 H54 L78 4 Z" fill="#10CBFF"/></svg><div class="eyebrow">Let's build your connected enterprise</div><h2>${t}</h2><p class="lede">${l}</p><div style="display:flex;justify-content:center;gap:12px;margin-top:28px"><a class="btn" href="../demo/">Đặt lịch Demo / Tư vấn →</a></div><div class="ct"><span>Điện thoại <a href="tel:02873099009"><b>028 7309 9009</b></a></span><span>Email <a href="mailto:sales@innomation.vn"><b>sales@innomation.vn</b></a></span></div></div></div></section>`;
 document.getElementById('root').innerHTML=hero()+logos()+
- `<section class="sec" style="padding-top:24px"><div class="wrap"><div class="cs-head"><div class="eyebrow">Customer Success</div><h2>Khách hàng <em>của Innomation</em></h2></div><div class="csroot" id="csRoot"></div>${ban()}</div></section>
- <section class="sec soft" id="stories"><div class="wrap">${stories()}</div></section>
+ `<section class="sec" id="stories" style="padding-top:24px"><div class="wrap"><div class="eyebrow">Customer stories</div><h2>Câu chuyện khách hàng</h2>${feat()}${stories()}${ban()}</div></section>
  ${cta('Bài toán của bạn <em>sẽ là câu chuyện tiếp theo</em>','Chúng tôi phân tích quy trình, hệ thống hiện tại và đề xuất lộ trình phù hợp.')}`;
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
@@ -68,5 +94,4 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
 shell({active:'Khách hàng'});
 M169.fit();
 </script>
-<script>window.$=window.$||(id=>document.getElementById(id));</script><script src="../g5/stories.js"></script>
 </body></html>

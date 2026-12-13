@@ -1,4 +1,4 @@
-/* Hệ Tri thức – section "Bài toán", chuyển trạng thái theo cuộn (không có nút chuyển).
+/* AgentHub – section "Bài toán", chuyển trạng thái theo cuộn (không có nút chuyển).
    ASK  (A) Một câu hỏi, ba câu trả lời
    NUM  (B) Một con số, ba phiên bản
    LEAVE(C) Người cũ nghỉ việc, kinh nghiệm đi đâu

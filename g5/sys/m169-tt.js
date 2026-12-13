@@ -1,4 +1,4 @@
-/* Mockup 16:9 bổ sung cho trang ứng dụng hệ Tri thức (Tri thức, Báo cáo, Cổng thông tin). Giao diện minh họa, dữ liệu giả lập. */
+/* Mockup 16:9 bổ sung cho trang ứng dụng AgentHub (Tri thức, Báo cáo, Cổng thông tin). Giao diện minh họa, dữ liệu giả lập. */
 (function(){
 const {shell,KP,AV,C,icon,PNH,STP,BAR,ROW,NAV}=M169._;
 /* nhãn .tg.b không nhận kiểu nút .b */

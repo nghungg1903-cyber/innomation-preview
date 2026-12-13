@@ -87,8 +87,8 @@ const NAV={
  LOG:['Vận chuyển',[['Tổng quan','home'],['Chuyến giao','deal','18'],['Điều phối','cal'],['Đội xe','grid','24'],['Sự cố','bell','1'],['Báo cáo','chart']]],
  MFG:['Sản xuất',[['Tổng quan','home'],['Lệnh sản xuất','doc','12'],['Kế hoạch','cal'],['Định mức (BOM)','grid'],['Kiểm tra QC','tick','3'],['Báo cáo','chart']]],
  ACC:['Kế toán',[['Tổng quan','home'],['Hóa đơn mua','doc','38'],['Đối chiếu','tick','6'],['Công nợ phải trả','deal'],['Thanh toán','sign','4'],['Báo cáo','chart']]],
- HCU:['Hệ Cung ứng',[['Tổng quan hệ','home'],['Việc của tôi','tick','9'],['Chờ tôi duyệt','sign','5'],['Vật tư','grid','4.820'],['Báo cáo','chart']]],
- HKH:['Hệ Khách hàng',[['Tổng quan hệ','home'],['Việc của tôi','tick','12'],['Chờ tôi duyệt','sign','3'],['Khách hàng','user','1.240'],['Báo cáo','chart']]]};
+ HCU:['AgentSupply',[['Tổng quan hệ','home'],['Việc của tôi','tick','9'],['Chờ tôi duyệt','sign','5'],['Vật tư','grid','4.820'],['Báo cáo','chart']]],
+ HKH:['AgentCRM',[['Tổng quan hệ','home'],['Việc của tôi','tick','12'],['Chờ tôi duyệt','sign','3'],['Khách hàng','user','1.240'],['Báo cáo','chart']]]};
 function shell(o){
  const n=NAV[o.app];
  return `<div class="m169"><div class="mi">
@@ -140,7 +140,7 @@ window.M169={
   <div class="pn" style="flex:1"><h5>Phụ lục & tài liệu</h5>${[['Hợp đồng chính · v3.pdf','Đã duyệt pháp chế','g'],['Phụ lục 01 · Phạm vi triển khai.pdf','Đã duyệt','g'],['Phụ lục 02 · SLA hỗ trợ.pdf','Đang rà soát','a']].map(d=>`<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed #edf0f6;font-size:12px"><span class="d" style="width:26px;height:26px;border-radius:7px;background:#f2edff;color:#6a3fe0;display:grid;place-items:center;font-size:10px;font-weight:700">PDF</span><span style="flex:1">${d[0]}</span><span class="tg ${d[2]}">${d[1]}</span></div>`).join('')}</div></div>
   <div style="display:flex;flex-direction:column;gap:10px"><div class="pn"><h5>Trình tự ký</h5><div class="stp">${[['✓','#0e9f8a','Pháp chế duyệt nội dung','03/12 · 14:20'],['✓','#0e9f8a','Giám đốc KD phê duyệt','04/12 · 09:05'],['3','#7a4ff0','Khách hàng ký số','Đã gửi · chờ ký'],['4','#c9d1e2','Innomation ký số','Sau khách hàng'],['5','#c9d1e2','Tạo hóa đơn đợt 1','Tự động']].map(s=>`<div><span class="o" style="background:${s[1]}">${s[0]}</span><div><b>${s[2]}</b><small>${s[3]}</small></div></div>`).join('')}</div></div>
   <div class="ai"><div class="hh"><i>✦</i>AI rà soát điều khoản</div><p>Điều khoản phạt chậm thanh toán khác mẫu chuẩn 2%. Đã đánh dấu cho pháp chế.</p></div></div></div>`})},
- overview(){return shell({app:'HKH',icon:'CRM',path:'he/khach-hang',crumb:'Tổng quan',nav:'Tổng quan hệ',body:`<div class="pt"><h6>Hệ Khách hàng · Tổng quan</h6><span class="tg n">Hôm nay, 05/12</span><div class="ac"><span class="ch">Toàn công ty</span><span class="b">Tùy chỉnh</span><span class="b p">+ Tạo mới</span></div></div>
+ overview(){return shell({app:'HKH',icon:'CRM',path:'he/khach-hang',crumb:'Tổng quan',nav:'Tổng quan hệ',body:`<div class="pt"><h6>AgentCRM · Tổng quan</h6><span class="tg n">Hôm nay, 05/12</span><div class="ac"><span class="ch">Toàn công ty</span><span class="b">Tùy chỉnh</span><span class="b p">+ Tạo mới</span></div></div>
  ${KP([['Lead mới','14','▲ 5 so với hôm qua'],['Pipeline đang mở','5,9 tỷ','10 cơ hội','n'],['Đơn bán tháng','3,2 tỷ','▲ 9%'],['Ticket đang mở','36','2 sắp quá SLA','dn'],['CSAT 30 ngày','4,6/5','▲ 0,1']])}
  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;flex:1;min-height:0">
  <div class="pn"><h5><span style="display:flex;align-items:center;gap:6px">${icon('CRM').replace('<svg','<svg style="width:18px;height:18px"')}Khách hàng · Cơ hội</span><span class="tg b">CRM</span></h5>${[['Tiềm năng',3,'1,9 tỷ',38],['Đã liên hệ',2,'980 tr',24],['Báo giá',3,'1,4 tỷ',30],['Đàm phán',2,'850 tr',20],['Thắng',3,'1,1 tỷ',26]].map(r=>`<div style="display:grid;grid-template-columns:80px 1fr 54px;gap:8px;align-items:center;font-size:11.5px;padding:5px 0"><span style="color:#5e6c84">${r[0]}</span><div style="height:10px;border-radius:4px;background:#eef1f7"><div style="width:${r[3]*2.4}%;height:100%;border-radius:4px;background:#1f5bff"></div></div><b style="text-align:right">${r[2]}</b></div>`).join('')}
@@ -189,12 +189,12 @@ window.M169={
  <div style="display:flex;flex-direction:column;gap:10px"><div class="ai"><div class="hh"><i>✦</i>Ngoại lệ cần xử lý</div><p>Sao kê ngân hàng thứ 4 đổi mẫu file. Bot đã tạm dừng bước nhập và gửi file cho kế toán xác nhận cột số tiền.</p><div style="display:flex;gap:6px"><span class="b p">Xem file</span><span class="b">Bỏ qua</span></div></div>
  <div class="pn"><h5>Lượt chạy theo giờ</h5><div style="display:flex;align-items:end;gap:5px;height:70px">${[30,45,62,80,55,70,90,66,48,72].map(v=>`<span style="flex:1;height:${v}%;background:${v>85?'#10CBFF':'#c9d6ff'};border-radius:3px"></span>`).join('')}</div><div style="display:flex;justify-content:space-between;font-size:10px;color:#8a94aa;margin-top:4px"><span>06:00</span><span>10:00</span></div></div></div></div>`})}
 };
-/* ===== Hệ Cung ứng ===== */
+/* ===== AgentSupply ===== */
 const PNH=(a,t,tag,cls)=>`<h5><span style="display:flex;align-items:center;gap:6px">${icon(a).replace('<svg','<svg style="width:18px;height:18px"')}${t}</span><span class="tg ${cls}">${tag}</span></h5>`;
 const STP=a=>`<div class="stp">${a.map(x=>`<div><span class="o" style="background:${x[0]}">${x[1]}</span><div><b>${x[2]}</b><small>${x[3]}</small></div></div>`).join('')}</div>`;
 const BAR=(p,c)=>`<div style="height:8px;border-radius:4px;background:#eef1f7"><div style="width:${p}%;height:100%;border-radius:4px;background:${c}"></div></div>`;
 Object.assign(window.M169,{
- cuOverview(){return shell({app:'HCU',icon:'INV',path:'he/cung-ung',crumb:'Tổng quan',nav:'Tổng quan hệ',apps:['PUR','INV','LOG','MFG'],me:['Phạm Đức Long','GĐ Chuỗi cung ứng','ĐL'],body:`<div class="pt"><h6>Hệ Cung ứng · Tổng quan</h6><span class="tg n">Hôm nay, 05/12</span><div class="ac"><span class="ch">Tất cả nhà máy</span><span class="b">Tùy chỉnh</span><span class="b p">+ Tạo mới</span></div></div>
+ cuOverview(){return shell({app:'HCU',icon:'INV',path:'he/cung-ung',crumb:'Tổng quan',nav:'Tổng quan hệ',apps:['PUR','INV','LOG','MFG'],me:['Phạm Đức Long','GĐ Chuỗi cung ứng','ĐL'],body:`<div class="pt"><h6>AgentSupply · Tổng quan</h6><span class="tg n">Hôm nay, 05/12</span><div class="ac"><span class="ch">Tất cả nhà máy</span><span class="b">Tùy chỉnh</span><span class="b p">+ Tạo mới</span></div></div>
  ${KP([['Đề nghị mua chờ duyệt','5','2 quá SLA','dn'],['Đơn mua đang mở','63','18,4 tỷ','n'],['Giá trị tồn kho','42,6 tỷ','▼ 3% so với T11'],['Mã dưới tồn tối thiểu','7','cần đặt hàng','dn'],['Giao đúng hẹn 30 ngày','96%','▲ 2 điểm']])}
  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;flex:1;min-height:0">
  <div class="pn">${PNH('PUR','Mua hàng · Chờ duyệt','5','a')}${[['DNM-0418','Hạt nhựa PP · 12 tấn','860 tr','a','Chờ KTT'],['DNM-0412','Lốp xe đầu kéo','1,24 tỷ','a','Chờ GĐ MH'],['DNM-0421','Thùng carton 5 lớp','212 tr','b','Chờ TP']].map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed #edf0f6;font-size:12px"><span><b>${r[0]}</b><br><small style="color:#8a94aa">${r[1]}</small></span><span style="text-align:right"><b>${r[2]}</b><br><span class="tg ${r[3]}">${r[4]}</span></span></div>`).join('')}<div style="display:flex;gap:6px;margin-top:10px"><span class="b p">Duyệt nhanh</span><span class="b">Xem tất cả</span></div></div>
@@ -231,13 +231,13 @@ Object.assign(window.M169,{
  <div class="pn"><h5>Luồng xử lý</h5>${STP([['#087b60','✓','Đọc hóa đơn','Email NCC · tự động'],['#087b60','✓','Khớp đơn mua & phiếu nhập','2/3 dòng khớp'],['#d98a00','!','Xử lý chênh lệch','Kế toán công nợ'],['#c3cad8','4','Lịch thanh toán','Theo hạn hợp đồng']])}</div></div></div>`})}
 });
 
-/* ===== Hệ Tài chính ===== */
+/* ===== AgentFin ===== */
 Object.assign(NAV,{
  BUD:['Ngân sách',[['Tổng quan','home'],['Kế hoạch 2026','grid'],['Theo bộ phận','user','14'],['Đề nghị chi','doc','22'],['Vượt ngưỡng','bell','3'],['Báo cáo','chart']]],
  AST:['Tài sản',[['Tổng quan','home'],['Danh mục','grid','1.326'],['Cấp phát','user','18'],['Bảo trì','gear','6'],['Khấu hao','cal'],['Báo cáo','chart']]],
- HTC:['Hệ Tài chính',[['Tổng quan hệ','home'],['Việc của tôi','tick','11'],['Chờ tôi duyệt','sign','6'],['Thanh toán','deal','24'],['Báo cáo','chart']]]});
+ HTC:['AgentFin',[['Tổng quan hệ','home'],['Việc của tôi','tick','11'],['Chờ tôi duyệt','sign','6'],['Thanh toán','deal','24'],['Báo cáo','chart']]]});
 Object.assign(window.M169,{
- tcOverview(){return shell({app:'HTC',icon:'ACC',path:'he/tai-chinh',crumb:'Tổng quan',nav:'Tổng quan hệ',apps:['ACC','BUD','AST','CTR'],me:['Hoàng Thu Trang','Kế toán trưởng','TT'],body:`<div class="pt"><h6>Hệ Tài chính · Tổng quan</h6><span class="tg n">Tháng 12/2026</span><div class="ac"><span class="ch">Tất cả đơn vị</span><span class="b">Tùy chỉnh</span><span class="b p">+ Đề nghị thanh toán</span></div></div>
+ tcOverview(){return shell({app:'HTC',icon:'ACC',path:'he/tai-chinh',crumb:'Tổng quan',nav:'Tổng quan hệ',apps:['ACC','BUD','AST','CTR'],me:['Hoàng Thu Trang','Kế toán trưởng','TT'],body:`<div class="pt"><h6>AgentFin · Tổng quan</h6><span class="tg n">Tháng 12/2026</span><div class="ac"><span class="ch">Tất cả đơn vị</span><span class="b">Tùy chỉnh</span><span class="b p">+ Đề nghị thanh toán</span></div></div>
  ${KP([['Chi phí tháng này','38,2 tỷ','72% kế hoạch','n'],['Phải trả đến hạn 7 ngày','12,6 tỷ','24 khoản','dn'],['Phải thu quá hạn','4,1 tỷ','▼ 0,8 tỷ'],['Hợp đồng sắp hết hạn','7','trong 60 ngày','dn'],['Đóng sổ T11','Ngày 3/5','đúng lịch']])}
  <div style="display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:12px;flex:1;min-height:0">
  <div class="pn">${PNH('BUD','Ngân sách theo bộ phận','Đã dùng','b')}${[['Kinh doanh',64,'#7a4ff0','64%'],['Sản xuất',78,'#7a4ff0','78%'],['Marketing',86,'#d98a00','86%'],['CNTT',92,'#c0304a','92%'],['Hành chính',51,'#7a4ff0','51%']].map(r=>`<div style="display:grid;grid-template-columns:84px 1fr 38px;gap:8px;align-items:center;font-size:11.5px;padding:5px 0"><span style="color:#5e6c84">${r[0]}</span>${BAR(r[1],r[2])}<b style="text-align:right">${r[3]}</b></div>`).join('')}<div style="border-top:1px solid #eef1f6;margin-top:8px;padding-top:8px;font-size:11.5px;color:#5e6c84">Cảnh báo tự động khi vượt 85%</div></div>
@@ -277,16 +277,16 @@ Object.assign(window.M169,{
  <div class="ai"><div class="hh"><i>✦</i>Còn 2 việc cản đóng sổ</div><p>Hạt nhựa PP lệch 0,8 tấn giữa thẻ kho và sổ kế toán; 3 bút toán điều chỉnh chờ Kế toán trưởng. Các hạng mục khác đã xong.</p><div style="display:flex;gap:6px"><span class="b p">Xem chênh lệch</span><span class="b">Duyệt bút toán</span></div></div></div></div>`})}
 });
 
-/* ===== Hệ Vận hành ===== */
+/* ===== AgentWork ===== */
 Object.assign(NAV,{
  HRM:['Nhân sự',[['Tổng quan','home'],['Hồ sơ','user','1.248'],['Tiếp nhận','tick','6'],['Chấm công','cal'],['Nghỉ phép','bell','14'],['Bảng lương','deal'],['Báo cáo','chart']]],
  PRJ:['Dự án',[['Tổng quan','home'],['Dự án','grid','18'],['Việc của tôi','tick','9'],['Nguồn lực','user'],['Tiến độ','cal'],['Báo cáo','chart']]],
  OFS:['Văn phòng số',[['Tổng quan','home'],['Tờ trình','doc','12'],['Chờ tôi duyệt','sign','5'],['Văn bản đến','mail','8'],['Văn bản đi','deal'],['Sổ văn bản','book']]],
- HVH:['Hệ Vận hành',[['Tổng quan hệ','home'],['Việc của tôi','tick','9'],['Chờ tôi duyệt','sign','7'],['Nhân sự','user','1.248'],['Báo cáo','chart']]]});
+ HVH:['AgentWork',[['Tổng quan hệ','home'],['Việc của tôi','tick','9'],['Chờ tôi duyệt','sign','7'],['Nhân sự','user','1.248'],['Báo cáo','chart']]]});
 if(window.LOGOB&&!LOGOB.OFS)LOGOB.OFS=LOGOB.OFF;
 const ROW=(l,r,c)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed #edf0f6;font-size:12px">${l}${r}</div>`;
 Object.assign(window.M169,{
- vhOverview(){return shell({app:'HVH',icon:'HRM',path:'he/van-hanh',crumb:'Tổng quan',nav:'Tổng quan hệ',apps:['HRM','PRJ','OFS'],me:['Lâm Quốc Bảo','Giám đốc Vận hành','QB'],body:`<div class="pt"><h6>Hệ Vận hành · Tổng quan</h6><span class="tg n">Hôm nay, 08/12</span><div class="ac"><span class="ch">Tất cả đơn vị</span><span class="b">Tùy chỉnh</span><span class="b p">+ Tờ trình</span></div></div>
+ vhOverview(){return shell({app:'HVH',icon:'HRM',path:'he/van-hanh',crumb:'Tổng quan',nav:'Tổng quan hệ',apps:['HRM','PRJ','OFS'],me:['Lâm Quốc Bảo','Giám đốc Vận hành','QB'],body:`<div class="pt"><h6>AgentWork · Tổng quan</h6><span class="tg n">Hôm nay, 08/12</span><div class="ac"><span class="ch">Tất cả đơn vị</span><span class="b">Tùy chỉnh</span><span class="b p">+ Tờ trình</span></div></div>
  ${KP([['Nhân sự','1.248','6 người mới tuần này','n'],['Có mặt hôm nay','96%','48 nghỉ phép','n'],['Đơn từ chờ duyệt','14','3 quá SLA','dn'],['Dự án trễ mốc','2','trên 18 dự án','dn'],['Tờ trình chờ tôi','7','2 hạn hôm nay','dn']])}
  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;flex:1;min-height:0">
  <div class="pn">${PNH('OFF','Tờ trình · Chờ tôi duyệt','7','a')}${[['TTr-0412','Mua sắm thiết bị phòng họp','Hành chính','a','Hạn hôm nay'],['TTr-0409','Điều chỉnh định biên Q1','Nhân sự','b','Cấp 2/3'],['TTr-0415','Gia hạn thuê văn phòng','Tài chính','n','Mới']].map(r=>ROW(`<span><b>${r[0]}</b> · ${r[1]}<br><small style="color:#8a94aa">${r[2]}</small></span>`,`<span class="tg ${r[3]}">${r[4]}</span>`)).join('')}<div style="display:flex;gap:6px;margin-top:10px"><span class="b p">Duyệt nhanh</span><span class="b">Xem tất cả</span></div></div>
@@ -331,13 +331,13 @@ Object.assign(window.M169,{
  <div class="pn"><h5>Văn bản 144/QĐ</h5>${STP([['#087b60','✓','Soạn từ mẫu','Phòng Nhân sự'],['#087b60','✓','Cấp số tự động','144/QĐ-VP'],['#e2557a','3','Ký số','Giám đốc'],['#c3cad8','4','Phát hành, lưu hồ sơ','Tự động']])}</div></div></div>`})}
 });
 
-/* ===== Hệ Tri thức ===== */
+/* ===== AgentHub ===== */
 Object.assign(NAV,{
  BI:['Báo cáo',[['Tổng quan','home'],['Bảng điều hành','chart','12'],['Chỉ số','grid'],['Lịch gửi','cal'],['Nguồn dữ liệu','doc'],['Phân quyền','user']]],
  PTL:['Cổng thông tin',[['Trang chủ','home'],['Tra cứu','book'],['Yêu cầu của tôi','tick','3'],['Thông báo','bell','5'],['Biểu mẫu','doc']]],
- HTT:['Hệ Tri thức',[['Tổng quan hệ','home'],['Hỏi đáp','tick'],['Tài liệu','doc','3.418'],['Đến hạn rà soát','bell','12'],['Báo cáo','chart']]]});
+ HTT:['AgentHub',[['Tổng quan hệ','home'],['Hỏi đáp','tick'],['Tài liệu','doc','3.418'],['Đến hạn rà soát','bell','12'],['Báo cáo','chart']]]});
 Object.assign(window.M169,{
- ttOverview(){return shell({app:'HTT',icon:'KMS',path:'he/tri-thuc',crumb:'Tổng quan',nav:'Tổng quan hệ',apps:['KMS','BI','PTL'],me:['Trần Hải Yến','Trưởng ban Chuyển đổi số','HY'],body:`<div class="pt"><h6>Hệ Tri thức · Tổng quan</h6><span class="tg n">Tuần 49 · 2026</span><div class="ac"><span class="ch">Toàn doanh nghiệp</span><span class="b">Tùy chỉnh</span><span class="b p">+ Tài liệu</span></div></div>
+ ttOverview(){return shell({app:'HTT',icon:'KMS',path:'he/tri-thuc',crumb:'Tổng quan',nav:'Tổng quan hệ',apps:['KMS','BI','PTL'],me:['Trần Hải Yến','Trưởng ban Chuyển đổi số','HY'],body:`<div class="pt"><h6>AgentHub · Tổng quan</h6><span class="tg n">Tuần 49 · 2026</span><div class="ac"><span class="ch">Toàn doanh nghiệp</span><span class="b">Tùy chỉnh</span><span class="b p">+ Tài liệu</span></div></div>
  ${KP([['Tài liệu','3.418','42 tài liệu mới','n'],['Câu hỏi tuần này','1.262','có trích dẫn nguồn','n'],['Chưa có câu trả lời','18','cần bổ sung tài liệu','dn'],['Đến hạn rà soát','12','4 quá hạn','dn'],['Báo cáo điều hành','12','gửi tự động 07:00','n']])}
  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;flex:1;min-height:0">
  <div class="pn">${PNH('KMS','Câu hỏi nhiều nhất tuần','1.262','b')}${[['Định mức công tác phí 2026','86'],['Quy trình đổi trả hàng doanh nghiệp','64'],['Thủ tục nghỉ phép năm','51'],['Mẫu hợp đồng nguyên tắc','38'],['Cấp quyền phần mềm cho người mới','33']].map(r=>ROW(`<span>${r[0]}</span>`,`<span class="tg n">${r[1]} lượt</span>`)).join('')}</div>
