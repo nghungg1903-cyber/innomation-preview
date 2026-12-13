@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <title>Tài nguyên – Kiến thức về AI, quy trình và vận hành | Innomation</title>
 <meta name="description" content="Bài viết, tài liệu, thuật ngữ và câu chuyện khách hàng về AI, tự động hóa quy trình và vận hành doanh nghiệp trên AgentFlow.">
+<link rel="canonical" href="https://innomation.vn/tai-nguyen/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Innomation"><meta property="og:title" content="Tài nguyên – Kiến thức về AI, quy trình và vận hành | Innomation"><meta property="og:description" content="Bài viết, tài liệu, thuật ngữ và câu chuyện khách hàng về AI, tự động hóa quy trình và vận hành doanh nghiệp trên AgentFlow."><meta property="og:url" content="https://innomation.vn/tai-nguyen/"><meta property="og:image" content="https://innomation.vn/img/og-innomation.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#001AAD"><link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../g5/sys/base.css"><link rel="stylesheet" href="../g5/sys/nav.css"><link rel="stylesheet" href="../g5/sys/dark.css"><link rel="stylesheet" href="../g5/sys/pages.css"><script src="../g5/sys/theme.js"></script><script src="../g5/sys/i18n.js"></script>
+<link rel="stylesheet" href="../g5/sys/base.css"><link rel="stylesheet" href="../g5/sys/nav.css"><link rel="stylesheet" href="../g5/sys/dark.css"><link rel="stylesheet" href="../g5/sys/pages.css"><script src="../g5/sys/theme.js"></script><script src="../g5/sys/site.js"></script><script src="../g5/sys/i18n.js"></script>
 <style>
 .pg-hero .srch{max-width:660px;margin:30px auto 0}
 .sg{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
@@ -61,11 +62,11 @@ const BOLTO='<svg class="bolt-o" viewBox="0 0 100 200" aria-hidden="true"><path 
 const I={blog:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/>',cs:'<path d="M4 5h16v11H9l-5 4z"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/>',vid:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',tpl:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/>',faq:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'};
 const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LAB={news:'Tin tức',resources:'Kiến thức'};
-const url=p=>'https://innomation.vn/insight/'+encodeURIComponent(p.slug);
+const url=p=>'../blog/'+encodeURIComponent(EN&&p.slugEn?p.slugEn:p.slug)+'/';
 const img=(p,w,h)=>p.img?`<img src="${p.img}?w=${w}&h=${h}&fit=crop&auto=format" alt="" loading="lazy">`:'';
 const date=p=>p.publishedAt?new Date(p.publishedAt).toLocaleDateString(EN?'en-GB':'vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
 const T=p=>esc(EN?(p.titleEn||p.titleVi):(p.titleVi||p.titleEn)),X=p=>esc(EN?(p.excerptEn||p.excerptVi):(p.excerptVi||p.excerptEn));
-const art=(p,w,h)=>`<a class="art" href="${url(p)}" target="_blank" rel="noopener"><div class="im">${img(p,w,h)}</div><div><span class="badge${p.category==='news'?' news':''}">${LAB[p.category]||'Insight'}</span><h3>${T(p)}</h3><p>${X(p)}</p>${date(p)?`<div class="meta">${date(p)}</div>`:''}</div></a>`;
+const art=(p,w,h)=>`<a class="art" href="${url(p)}"><div class="im">${img(p,w,h)}</div><div><span class="badge${p.category==='news'?' news':''}">${LAB[p.category]||'Insight'}</span><h3>${T(p)}</h3><p>${X(p)}</p>${date(p)?`<div class="meta">${date(p)}</div>`:''}</div></a>`;
 
 const CAT=[['blog','Blog & Insight','Góc nhìn về AI, quy trình và vận hành.','../blog/','Xem bài viết'],
  ['cs','Câu chuyện khách hàng','Doanh nghiệp đang vận hành trên AgentFlow.','../cau-chuyen-khach-hang/','Xem câu chuyện'],
@@ -96,20 +97,22 @@ const feat=`<section class="sec" style="padding-top:56px;padding-bottom:0"><div 
 const cat=`<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="eyebrow">Thư viện</div><h2>Khám phá <em>theo loại</em></h2><div class="cat">${CAT.map(c=>`<a href="${c[3]}"${/^https/.test(c[3])?' target="_blank" rel="noopener"':''}><span class="ic">${SV(I[c[0]])}</span><span><b>${c[1]}</b><small>${c[2]}</small><em>${c[4]} →</em></span></a>`).join('')}</div></div></section>`;
 const mail=d=>'mailto:sales@innomation.vn?subject='+encodeURIComponent('Yêu cầu tài liệu: '+d[0]+' – '+d[1]);
 const docs=`<section class="sec" id="tai-lieu" style="padding-bottom:0;scroll-margin-top:80px"><div class="wrap"><div class="sh"><div><div class="eyebrow">Downloads</div><h2>Tài liệu <em>tải về</em></h2></div><span class="mono">Gửi qua email theo yêu cầu</span></div><div class="docs">${DOCS.map(d=>`<div class="doc"><div class="cover" style="background:${d[3]}" aria-hidden="true">${BOLTF}<img src="../img/logo-white.png" alt=""><span class="mono">${d[0]}</span><b>${d[1]}</b></div><div><span class="badge pdf">PDF · ${d[0]}</span><h3>${d[1]}</h3><p>${d[2]}</p><a class="btn ghost" href="${mail(d)}">Nhận tài liệu →</a></div></div>`).join('')}</div></div></section>`;
-const gl=`<section class="sec" id="thuat-ngu" style="padding-bottom:0;scroll-margin-top:80px"><div class="wrap"><div class="eyebrow">Glossary</div><h2>Thuật ngữ <em>nên biết</em></h2><div class="gl">${GL.map(g=>`<a href="https://innomation.vn/insight/${g[2]}" target="_blank" rel="noopener"><b>${g[0]}</b><small>${g[1]}</small><em>Đọc giải thích →</em></a>`).join('')}</div></div></section>`;
+const gl=`<section class="sec" id="thuat-ngu" style="padding-bottom:0;scroll-margin-top:80px"><div class="wrap"><div class="eyebrow">Glossary</div><h2>Thuật ngữ <em>nên biết</em></h2><div class="gl">${GL.map(g=>`<a href="../blog/${g[2]}/" data-gs="${g[2]}"><b>${g[0]}</b><small>${g[1]}</small><em>Đọc giải thích →</em></a>`).join('')}</div></div></section>`;
 const nl=`<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="nl">${BOLTO}<div><div class="eyebrow">Newsletter</div><h3>Nhận bài viết mới mỗi tháng</h3><p>Góc nhìn về AI, quy trình và vận hành. Có thể hủy bất cứ lúc nào.</p></div><div><form id="nlf" novalidate><input type="email" name="email" placeholder="Email công việc của bạn" aria-label="Email công việc của bạn" required><button class="btn" type="submit">Đăng ký</button></form><p class="pv">Bằng việc đăng ký, bạn đồng ý với <a href="../chinh-sach-bao-mat/">Chính sách bảo mật</a>.</p></div></div></div></section>`;
 const cta=`<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="ctabox"><svg class="bolt" viewBox="0 0 100 200" aria-hidden="true"><path d="M62 4 L14 112 H50 L34 196 L90 78 H54 L78 4 Z" fill="#10CBFF"/></svg><div class="eyebrow">Let's build your connected enterprise</div><h2>Muốn xem AgentFlow chạy <em>trên quy trình của bạn?</em></h2><p class="lede">Mô tả bài toán, chúng tôi chuẩn bị bản demo trên đúng nghiệp vụ của doanh nghiệp.</p><div class="row"><a class="btn" href="../demo/">Đặt lịch Demo / Tư vấn →</a></div><div class="ct"><span>Điện thoại <a href="tel:02873099009"><b>028 7309 9009</b></a></span><span>Email <a href="mailto:sales@innomation.vn"><b>sales@innomation.vn</b></a></span></div></div></div></section>`;
 document.getElementById('root').innerHTML=hero+feat+cat+docs+gl+nl+cta;
 
 fetch('../g5/insight.json').then(r=>r.json()).then(L=>{
+ document.querySelectorAll('a[data-gs]').forEach(a=>{const p=L.find(x=>x.slug===a.dataset.gs||x.slugEn===a.dataset.gs);if(p)a.href=url(p)});
  const f=document.getElementById('feat');
  f.innerHTML=`<div class="big">${art(L[0],1200,675)}</div><div class="side">${L.slice(1,4).map(p=>art(p,480,270)).join('')}</div>`;
 }).catch(()=>{document.getElementById('feat').closest('section').hidden=true});
 
-/* Bản tin: bản dựng thử chỉ ghi nhận tại trình duyệt, chưa gửi đi */
+/* Bản tin: gửi email đăng ký qua FormSubmit */
 document.getElementById('nlf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=f.email.value.trim();
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){f.email.setAttribute('aria-invalid','true');f.email.focus();f.email.placeholder='Email chưa hợp lệ';return}
- f.outerHTML='<p class="ok" role="status">✓ Đã ghi nhận. Đây là bản dựng thử nên email chưa được gửi đi.</p>'});
+ const b=f.querySelector('button');b.disabled=true;
+ (window.innoSubmit?innoSubmit({email:v},'Đăng ký nhận bài viết mới'):Promise.reject()).then(()=>{f.outerHTML='<p class="ok" role="status">✓ Đã đăng ký. Bài viết mới sẽ được gửi tới email của bạn.</p>'}).catch(()=>{b.disabled=false;f.email.value='';f.email.placeholder='Chưa gửi được, vui lòng thử lại';f.email.focus()})});
 shell({active:'Tài nguyên'});
 })();
 </script>

@@ -1,32 +1,38 @@
 [
  {
   "category": "resources",
-  "excerptEn": "Human-in-the-loop (HITL) is an operating model in which a person is a mandatory step within an automated process: AI or a system processes and proposes an output, and a human reviews, confirms, edits, or rejects it before the process continues, especially at sensitive steps.",
-  "excerptVi": "Human-in-the-loop (HITL, con người trong vòng lặp) là mô hình vận hành trong đó con người là một bước bắt buộc của quy trình tự động: AI hoặc hệ thống xử lý và đề xuất, con người xem xét, xác nhận, chỉnh sửa hoặc từ chối trước khi quy trình đi tiếp, nhất là ở những bước nhạy cảm.",
-  "img": "https://cdn.sanity.io/images/vns1pmqd/production/5f8bc8c6d7af51b6c1c449a11e8754da71887fa3-1440x810.png",
-  "publishedAt": null,
-  "slug": "what-is-human-in-the-loop-ai-automation-with-people-still-in-control",
-  "titleEn": "What Is Human-in-the-Loop? AI Automation With People Still in Control",
-  "titleVi": "Human-in-the-loop là gì? AI tự động hóa, con người vẫn kiểm soát"
+  "titleVi": "Agentic Workflow là gì? Quy trình có AI Agent tham gia",
+  "titleEn": "What Is an Agentic Workflow? A Process With AI Agents Taking Part",
+  "excerptVi": "Agentic workflow là quy trình trong đó một hoặc nhiều AI Agent cùng tham gia thực hiện công việc: hiểu yêu cầu, chọn bước tiếp theo và dùng công cụ như tra cứu tài liệu, gọi hệ thống để đạt mục tiêu, trong khung quy tắc và có con người duyệt ở điểm quan trọng.",
+  "excerptEn": "An agentic workflow is a process in which one or more AI agents take part in doing the work: understanding a request, choosing the next step, and using tools such as document lookup or system calls to reach a goal, within a framework of rules and with people reviewing key points.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/fc0e8e1dae1db8ad0fecf3941a62371eda97929c-1440x810.png",
+  "imgEn": "https://cdn.sanity.io/images/vns1pmqd/production/b3da689aa328dedf6fd0dbc0dd0551dc263da519-1440x810.png",
+  "publishedAt": "2026-12-03T08:33:00.000Z",
+  "slug": "agentic-workflow-la-gi",
+  "slugEn": "what-is-an-agentic-workflow-a-process-with-ai-agents-taking-part"
  },
  {
   "category": "resources",
-  "excerptEn": "RAG (Retrieval-Augmented Generation) is a technique that helps an AI model answer based on a business's own documents: the system finds content relevant to a question within a knowledge base, then feeds it to the model to generate an answer, optionally with source citations.",
-  "excerptVi": "RAG (Retrieval-Augmented Generation, tạo sinh tăng cường truy xuất) là kỹ thuật giúp mô hình AI trả lời dựa trên tài liệu của doanh nghiệp: hệ thống tìm các đoạn nội dung liên quan đến câu hỏi trong kho tri thức, rồi đưa chúng cho mô hình để tạo câu trả lời, có thể kèm trích dẫn nguồn.",
-  "img": "https://cdn.sanity.io/images/vns1pmqd/production/6bddf2f64226c1ffdcd0ff01de6b146c0828e268-1440x810.png",
-  "publishedAt": null,
-  "slug": "what-is-rag-how-ai-answers-using-your-company-s-documents",
-  "titleEn": "What Is RAG? How AI Answers Using Your Company's Documents",
-  "titleVi": "RAG là gì? Cách AI trả lời dựa trên tài liệu doanh nghiệp"
+  "titleVi": "Số hóa quy trình là gì? Khác gì chuyển đổi số",
+  "titleEn": "What Is Process Digitalization? How It Differs From Digital Transformation",
+  "excerptVi": "Số hóa quy trình (process digitalization) là việc dùng công nghệ để thay đổi cách một quy trình vận hành: biểu mẫu trực tuyến, luồng duyệt trên hệ thống, thông báo tự động và dữ liệu tập trung một nơi. Khác với số hóa tài liệu, số hóa quy trình thay đổi cách làm việc.",
+  "excerptEn": "Process digitalization means using technology to change how a process runs: online forms, approval flows on a system, automatic notifications, and data kept in one place. Unlike digitizing documents, process digitalization changes the way work is done.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/5a33527aa841e89bb394104bc1d324e4c7860b59-1440x810.png",
+  "imgEn": "https://cdn.sanity.io/images/vns1pmqd/production/1089b9e5702b7088b35ecad2439758f49b98590a-1440x810.png",
+  "publishedAt": "2026-12-03T08:32:00.000Z",
+  "slug": "so-hoa-quy-trinh-la-gi",
+  "slugEn": "what-is-process-digitalization-how-it-differs-from-digital-transformation"
  },
  {
   "category": "resources",
-  "excerptEn": "RPA (Robotic Process Automation) is a technology that uses software bots to mimic human actions on a computer—such as clicking, typing, and copying data between applications—so businesses can automatically carry out repetitive tasks according to clear, predefined rules without manual effort.",
-  "excerptVi": "RPA (Robotic Process Automation, tự động hóa quy trình bằng robot phần mềm) là công nghệ dùng bot phần mềm mô phỏng thao tác của con người trên máy tính, như nhấp chuột, nhập liệu, sao chép dữ liệu giữa các ứng dụng, để tự động thực hiện các tác vụ lặp lại theo quy tắc rõ ràng.",
-  "img": "https://cdn.sanity.io/images/vns1pmqd/production/ddfc1117ab1601d331d547cd7efed2b82ea2ed23-1440x810.png",
-  "publishedAt": null,
-  "slug": "what-is-rpa-how-is-it-different-from-workflow-automation",
-  "titleEn": "What Is RPA? How Is It Different From Workflow Automation?",
-  "titleVi": "RPA là gì? Khác gì Workflow Automation"
+  "titleVi": "3-way matching là gì? Đối chiếu hóa đơn, PO và phiếu nhập kho",
+  "titleEn": "What Is 3-Way Matching? Checking Invoices, POs, and Goods Receipts",
+  "excerptVi": "3-way matching (đối chiếu ba chiều) là bước kiểm soát trước khi thanh toán: đối chiếu hóa đơn nhà cung cấp, đơn mua hàng (PO) và phiếu nhập kho. Khoản thanh toán chỉ được duyệt khi số lượng, đơn giá, tổng tiền và thông tin nhà cung cấp khớp nhau hoặc nằm trong dung sai cho phép.",
+  "excerptEn": "3-way matching is a control step before payment: comparing the supplier invoice, the purchase order (PO), and the goods receipt. A payment is approved only when quantity, unit price, total amount, and supplier details agree, or fall within the allowed tolerance.",
+  "img": "https://cdn.sanity.io/images/vns1pmqd/production/0408607f650f66f8a78372ec09e52140abb25492-1440x810.png",
+  "imgEn": "https://cdn.sanity.io/images/vns1pmqd/production/00d03df2764ef452bcf0ff501970b9e5e08b2885-1440x810.png",
+  "publishedAt": "2026-12-03T08:31:00.000Z",
+  "slug": "3-way-matching-la-gi",
+  "slugEn": "what-is-3-way-matching-checking-invoices-pos-and-goods-receipts"
  }
 ]

@@ -1,0 +1,81 @@
+/* Trang sinh từ Sanity: chi tiết bài viết (blog/<slug>/) và tin tuyển dụng (tuyen-dung/<slug>/) */
+html[lang=en] [data-l=vi],html[lang=vi] [data-l=en]{display:none!important}
+.lgh{position:relative;overflow:hidden;padding:150px 0 64px;background:radial-gradient(900px 420px at 85% 0%,rgba(16,203,255,.18),transparent 60%),linear-gradient(160deg,#0B1440,#001AAD);color:#fff}
+.lgh .bolt-o{position:absolute;right:max(24px,calc(50% - 600px));top:70px;width:230px;fill:none;stroke:#10CBFF;stroke-width:1.1;opacity:.5;pointer-events:none}
+.lgh .crumbs,.lgh .crumbs a{color:rgba(255,255,255,.6)}.lgh .crumbs b{color:#10CBFF}.lgh .crumbs a:hover{color:#fff}
+.lgh .badge{margin-top:22px;background:rgba(255,255,255,.14);color:#fff}
+.lgh h1{color:#fff;font-size:clamp(32px,4.2vw,50px);line-height:1.1;letter-spacing:-.03em;max-width:900px;margin-top:14px;text-wrap:balance}
+.lgh .lede{color:rgba(255,255,255,.8);font-size:17px;line-height:1.6;max-width:720px;margin-top:16px;margin-left:0}
+.lgh .meta{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);font-size:13.5px;color:rgba(255,255,255,.62)}
+.lgh .meta b{display:block;color:#fff;font-size:15px;font-weight:600;margin-top:3px}
+.lgb{display:grid;grid-template-columns:260px minmax(0,1fr);gap:64px;padding:56px 0 0;align-items:start}
+.lgb.job{grid-template-columns:minmax(0,1fr) 400px}
+.toc{position:sticky;top:96px}
+.toc .box{border:1px solid var(--line);border-radius:18px;padding:16px 8px 10px;background:var(--white,#fff);max-height:calc(100vh - 200px);overflow:auto}
+.toc .mono{display:block;padding:0 12px 10px}
+.toc a{display:flex;gap:10px;padding:7px 12px;border-radius:10px;font-size:13.5px;color:var(--muted);line-height:1.35;transition:background .15s,color .15s}
+.toc a i{font-style:normal;font:600 11px 'IBM Plex Mono',monospace;color:var(--faint);width:18px;flex:none;margin-top:2px}
+.toc a:hover{color:var(--brand)}
+.toc a.on{background:var(--soft2);color:var(--brand);font-weight:600}.toc a.on i{color:var(--brand)}
+.toc .back{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:13px 16px;border-radius:14px;font-size:13.5px;font-weight:600;color:var(--brand);border:1px dashed #c9d4ff}
+.toc details{display:none}
+.post{max-width:760px;min-width:0}
+.post .cover{border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:var(--soft2);margin-bottom:8px}
+.post .cover img{width:100%;height:100%;object-fit:cover;display:block}
+.post h2{font-size:26px;letter-spacing:-.02em;line-height:1.25;margin-top:44px;scroll-margin-top:96px}
+.post h3{font-size:20px;letter-spacing:-.015em;line-height:1.3;margin-top:30px}
+.post h4{font-size:17px;margin-top:24px}
+.post p,.post li{font-size:16.5px;color:var(--text);line-height:1.8}
+.post p{margin-top:16px}
+.post ul,.post ol{margin:14px 0 0;padding-left:22px}.post li+li{margin-top:8px}
+.post a{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.post strong{color:var(--ink);font-weight:700}
+.post blockquote{margin:24px 0 0;padding:4px 0 4px 20px;border-left:3px solid #10CBFF;font-size:18px;color:var(--ink)}
+.post figure{margin:28px 0 0}.post figure img{width:100%;height:auto;border-radius:14px;display:block;border:1px solid var(--line)}
+.post figcaption{font-size:13px;color:var(--faint);margin-top:10px;text-align:center}
+.post code{font:500 14px 'IBM Plex Mono',monospace;background:var(--soft2);padding:1px 5px;border-radius:5px}
+.post .sec-h{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-top:44px}
+.post .sec-h:first-child{margin-top:0}
+.share{display:flex;align-items:center;gap:10px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.share a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);color:var(--ink)}
+.share a:hover{border-color:var(--brand);color:var(--brand)}
+.share svg{width:17px;height:17px}
+.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px}
+/* Thẻ ứng tuyển */
+.apply{position:sticky;top:96px;border:1px solid var(--line);border-radius:22px;padding:26px;background:var(--white,#fff);box-shadow:var(--sh-card)}
+.apply h2{font-size:22px;letter-spacing:-.02em}
+.apply>p{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.55}
+.apply form{display:grid;gap:14px;margin-top:20px}
+.apply label{display:grid;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.apply label small{font-weight:400;color:var(--faint)}
+.apply input[type=text],.apply input[type=email],.apply input[type=tel],.apply input[type=url],.apply select{font:inherit;font-size:15px;font-weight:400;color:var(--ink);height:44px;padding:0 14px;border:1px solid var(--line2,var(--line));border-radius:12px;background:var(--white,#fff);width:100%;box-sizing:border-box}
+.apply input:focus,.apply select:focus{outline:2px solid var(--brand);outline-offset:0;border-color:transparent}
+.apply [aria-invalid=true]{border-color:#d33}
+.apply .err{font-size:12.5px;color:#c62828;font-weight:500;min-height:0}
+.apply .file{display:flex;align-items:center;gap:12px;border:1.5px dashed #c9d4ff;border-radius:14px;padding:14px;cursor:pointer;font-weight:500;color:var(--muted);font-size:14px}
+.apply .file b{color:var(--brand)}
+.apply .file input{position:absolute;opacity:0;width:1px;height:1px}
+.apply .file.has{border-style:solid;color:var(--ink)}
+.apply .ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;color:var(--muted);line-height:1.5}
+.apply .ok input{margin-top:3px;flex:none}
+.apply .ok a{color:var(--brand);font-weight:600}
+.apply .btn{width:100%;justify-content:center;height:48px}
+.apply .done{text-align:center;padding:12px 0}
+.apply .done span{display:inline-flex;width:52px;height:52px;border-radius:50%;align-items:center;justify-content:center;background:#e7f7ee;color:#127a45;font-size:24px;font-weight:700}
+.apply .done h2{margin-top:14px}
+.apply .done p{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.55}
+[data-theme=dark] .toc a.on{background:#17224D;color:#9db0ff}[data-theme=dark] .post a{color:#9db0ff}
+[data-theme=dark] .post .sec-h{color:#9db0ff}
+@media(max-width:1080px){
+ .lgb,.lgb.job{grid-template-columns:1fr;gap:28px;padding-top:28px}
+ .toc{position:static}.toc .box{display:none}.toc .back{display:none}
+ .toc details{display:block;border:1px solid var(--line);border-radius:16px;padding:0 6px;background:var(--white,#fff)}
+ .toc summary{list-style:none;cursor:pointer;padding:14px 12px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between}
+ .toc summary::-webkit-details-marker{display:none}.toc summary:after{content:"+";color:var(--brand);font-size:20px;line-height:1}
+ .toc details[open] summary:after{content:"−"}.toc details nav{padding:0 0 10px}
+ .apply{position:static}.rel{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+ .lgh{padding:120px 0 44px}.lgh .bolt-o{width:150px;right:-40px;top:90px;opacity:.3}.lgh .meta{gap:12px 24px}
+ .post h2{font-size:22px}.post p,.post li{font-size:16px}.rel{grid-template-columns:1fr}.apply{padding:20px}
+}

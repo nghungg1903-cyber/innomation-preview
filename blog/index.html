@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <title>Blog & Insight – Góc nhìn về AI, quy trình và vận hành | Innomation</title>
 <meta name="description" content="Bài viết của Innomation về AI Agent, tự động hóa quy trình, human-in-the-loop, RAG và vận hành doanh nghiệp.">
+<link rel="canonical" href="https://innomation.vn/blog/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Innomation"><meta property="og:title" content="Blog & Insight – Góc nhìn về AI, quy trình và vận hành | Innomation"><meta property="og:description" content="Bài viết của Innomation về AI Agent, tự động hóa quy trình, human-in-the-loop, RAG và vận hành doanh nghiệp."><meta property="og:url" content="https://innomation.vn/blog/"><meta property="og:image" content="https://innomation.vn/img/og-innomation.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#001AAD"><link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../g5/sys/base.css"><link rel="stylesheet" href="../g5/sys/nav.css"><link rel="stylesheet" href="../g5/sys/dark.css"><link rel="stylesheet" href="../g5/sys/pages.css"><script src="../g5/sys/theme.js"></script><script src="../g5/sys/i18n.js"></script>
+<link rel="stylesheet" href="../g5/sys/base.css"><link rel="stylesheet" href="../g5/sys/nav.css"><link rel="stylesheet" href="../g5/sys/dark.css"><link rel="stylesheet" href="../g5/sys/pages.css"><script src="../g5/sys/theme.js"></script><script src="../g5/sys/site.js"></script><script src="../g5/sys/i18n.js"></script>
 <style>
 .pg-hero{padding-bottom:48px}
 .bh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:end}
@@ -57,12 +58,13 @@ const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const fold=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
 const LAB={news:'Tin tức',resources:'Kiến thức'};
 const TABS=[['all','Tất cả'],['resources','Kiến thức'],['news','Tin tức']];
-const url=p=>'https://innomation.vn/insight/'+encodeURIComponent(p.slug);
+const url=p=>'./'+encodeURIComponent(EN&&p.slugEn?p.slugEn:p.slug)+'/';
 const T=p=>EN?(p.titleEn||p.titleVi):(p.titleVi||p.titleEn),X=p=>EN?(p.excerptEn||p.excerptVi):(p.excerptVi||p.excerptEn);
 const date=p=>p.publishedAt?new Date(p.publishedAt).toLocaleDateString(EN?'en-GB':'vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
 /* Tô sáng từ khóa, không phân biệt dấu */
 const hl=(t,q)=>{t=String(t||'');if(!q)return esc(t);const f=fold(t),k=fold(q);let o='',i=0,j;while((j=f.indexOf(k,i))>-1){o+=esc(t.slice(i,j))+'<mark>'+esc(t.slice(j,j+k.length))+'</mark>';i=j+k.length}return o+esc(t.slice(i))};
-const card=(p,q)=>`<a class="art" href="${url(p)}" target="_blank" rel="noopener"><div class="im">${p.img?`<img src="${p.img}?w=720&h=405&fit=crop&auto=format" alt="" loading="lazy">`:''}</div><div><span class="badge${p.category==='news'?' news':''}">${LAB[p.category]||'Insight'}</span><h3>${hl(T(p),q)}</h3><p>${hl(X(p),q)}</p>${date(p)?`<div class="meta">${date(p)}</div>`:''}</div></a>`;
+const IM=p=>EN&&p.imgEn?p.imgEn:p.img;
+const card=(p,q)=>`<a class="art" href="${url(p)}"><div class="im">${IM(p)?`<img src="${IM(p)}?w=720&h=405&fit=crop&auto=format" alt="" loading="lazy">`:''}</div><div><span class="badge${p.category==='news'?' news':''}">${LAB[p.category]||'Insight'}</span><h3>${hl(T(p),q)}</h3><p>${hl(X(p),q)}</p>${date(p)?`<div class="meta">${date(p)}</div>`:''}</div></a>`;
 const q0=new URLSearchParams(location.search).get('q')||'';
 const qi=document.getElementById('q');qi.value=q0;
 let ALL=[],cat='all',q=q0,n=9;
@@ -72,7 +74,7 @@ function render(){
  const L=ALL.filter(p=>(cat==='all'||p.category===cat)&&(!k||fold([p.titleVi,p.titleEn,p.excerptVi,p.excerptEn].join(' ')).includes(k)));
  /* Bài đầu tiên làm bài nổi bật khi chưa lọc / tìm */
  const showLead=cat==='all'&&!k&&L.length>0;leadW.hidden=!showLead;
- if(showLead){const p=L[0];leadW.innerHTML=`<a class="lead-post" href="${url(p)}" target="_blank" rel="noopener"><div class="im">${p.img?`<img src="${p.img}?w=1200&h=675&fit=crop&auto=format" alt="">`:''}</div><div><span class="badge">Bài nổi bật</span><h2>${esc(T(p))}</h2><p>${esc(X(p))}</p><span class="go">Đọc bài viết →</span></div></a>`}
+ if(showLead){const p=L[0];leadW.innerHTML=`<a class="lead-post" href="${url(p)}"><div class="im">${IM(p)?`<img src="${IM(p)}?w=1200&h=675&fit=crop&auto=format" alt="">`:''}</div><div><span class="badge">Bài nổi bật</span><h2>${esc(T(p))}</h2><p>${esc(X(p))}</p><span class="go">Đọc bài viết →</span></div></a>`}
  const R=showLead?L.slice(1):L;
  grid.innerHTML=R.length?R.slice(0,n).map(p=>card(p,q.trim())).join(''):(L.length?'':`<div class="empty" style="grid-column:1/-1">Không tìm thấy bài viết phù hợp. <button type="button" id="clr">Xóa bộ lọc</button></div>`);
  more.hidden=R.length<=n;
@@ -89,7 +91,8 @@ document.getElementById('sf').addEventListener('submit',e=>{e.preventDefault();q
 more.addEventListener('click',()=>{n+=9;render()});
 document.getElementById('nlf').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=f.email.value.trim();
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){f.email.setAttribute('aria-invalid','true');f.email.focus();f.email.placeholder='Email chưa hợp lệ';return}
- f.outerHTML='<p class="ok" role="status">✓ Đã ghi nhận. Đây là bản dựng thử nên email chưa được gửi đi.</p>'});
+ const b=f.querySelector('button');b.disabled=true;
+ (window.innoSubmit?innoSubmit({email:v},'Đăng ký nhận bài viết mới'):Promise.reject()).then(()=>{f.outerHTML='<p class="ok" role="status">✓ Đã đăng ký. Bài viết mới sẽ được gửi tới email của bạn.</p>'}).catch(()=>{b.disabled=false;f.email.value='';f.email.placeholder='Chưa gửi được, vui lòng thử lại';f.email.focus()})});
 shell({active:'Tài nguyên'});
 })();
 </script>

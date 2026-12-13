@@ -1,0 +1,17 @@
+[Unit]
+Description=Sinh trang Blog / Tuyển dụng của innomation.vn từ Sanity
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=web
+Group=web
+WorkingDirectory=/var/www/innomation-site
+ExecStart=/usr/bin/node /var/www/innomation-site/tools/build-content.mjs /var/www/innomation-site
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/www/innomation-site
+ProtectHome=read-only
+PrivateTmp=true
+TimeoutStartSec=120
