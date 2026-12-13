@@ -31,6 +31,11 @@ window.navInit=function(R){
     ['cau-chuyen-khach-hang/','Câu chuyện khách hàng','Doanh nghiệp đang dùng AgentFlow','<path d="M4 5h16v11H9l-5 4z"/>'],
     ['tai-nguyen/#tai-lieu','Tài liệu tải về','Brochure, whitepaper, hồ sơ năng lực','<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/>'],
     ['#faq','Câu hỏi thường gặp','Giải đáp nhanh về AgentFlow','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/>']];
+  const CO=[
+    ['ve-innomation/','Về Innomation','Tầm nhìn, hành trình và cam kết dữ liệu','<path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/>'],
+    ['cau-chuyen-khach-hang/','Khách hàng','Câu chuyện doanh nghiệp dùng AgentFlow','<path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9.5" cy="7" r="3.5"/><path d="M21 19v-1a4 4 0 0 0-3-3.9M16 3.1a3.5 3.5 0 0 1 0 6.8"/>'],
+    ['tuyen-dung/','Tuyển dụng','Các vị trí đang mở tại Innomation','<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'],
+    ['ve-innomation/#thong-tin','Liên hệ','028 7309 9009 · sales@innomation.vn','<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>']];
   const AU={CRM:'ung-dung/crm/',SAL:'ung-dung/ban-hang/',SVD:'ung-dung/service-desk/',PUR:'ung-dung/mua-hang/',INV:'ung-dung/kho-hang/',LOG:'ung-dung/van-chuyen/',MFG:'ung-dung/san-xuat/',ACC:'ung-dung/ke-toan/',BUD:'ung-dung/ngan-sach/',AST:'ung-dung/tai-san/',CTR:'ung-dung/hop-dong/',HRM:'ung-dung/nhan-su/',PRJ:'ung-dung/du-an/',OFF:'ung-dung/van-phong-so/',KMS:'ung-dung/tri-thuc/',BI:'ung-dung/bao-cao/',PTL:'ung-dung/cong-thong-tin/'};
   const ic=c=>`<svg viewBox="0 0 96 96" aria-hidden="true">${(typeof LOGOB!=='undefined'&&LOGOB[c])||''}</svg>`;
   const item=([h,t,d,p])=>`<a class="dd-it" href="${u(h)}"><i>${SVG(p)}</i><span><b>${t}</b><small>${d}</small></span></a>`;
@@ -44,6 +49,7 @@ window.navInit=function(R){
   }
   const gp=document.getElementById('mm-gp');if(gp){gp.classList.add('dd2');gp.innerHTML=`<div class="d2c"><a class="d2h" href="${u('giai-phap/#nganh')}">Theo ngành →</a>${SIND.map(x=>`<a href="${u('giai-phap/#'+x[0])}">${x[1]}</a>`).join('')}</div><div class="d2c"><a class="d2h" href="${u('giai-phap/#bai-toan')}">Theo bài toán →</a>${SUC.map(x=>`<a href="${u('giai-phap/#'+x[0])}">${x[1]}</a>`).join('')}</div><div class="d2f"><a href="${u('giai-phap/#trien-khai')}"><i>${SVG(SOL[3][3])}</i>Triển khai &amp; bảo mật</a><a href="${u('giai-phap/')}"><b>Tổng quan giải pháp →</b></a></div>`}
   const tn=document.getElementById('mm-tn');if(tn)tn.innerHTML=RES.map(item).join('');
+  const ct=document.getElementById('mm-ct');if(ct)ct.innerHTML=CO.map(item).join('');
 
   /* Mở / đóng */
   const hdr=document.querySelector('.header');
@@ -76,7 +82,8 @@ window.navInit=function(R){
       <a class="mn-card" href="${u('#platform')}" data-close-link><b>Tùy biến ứng dụng theo nhu cầu</b> →</a>
       <div class="mn-h">Giải pháp</div><div class="mn-links">${SOL.map(lk).join('')}</div>
       <div class="mn-h">Tài nguyên</div><div class="mn-links">${RES.map(lk).join('')}</div>
-      <div class="mn-h">Khám phá</div><div class="mn-links">${lk(['#cta','Bảng giá'])}${lk(['cau-chuyen-khach-hang/','Khách hàng'])}${lk(['ve-innomation/','Về Innomation'])}${lk(['tuyen-dung/','Tuyển dụng'])}${lk(['mailto:sales@innomation.vn','Liên hệ'])}</div>
+      <div class="mn-h">Khám phá</div><div class="mn-links">${lk(['#cta','Bảng giá'])}</div>
+      <div class="mn-h">Công ty</div><div class="mn-links">${CO.map(lk).join('')}</div>
       ${R?`<a class="button" href="${R}demo/" style="width:100%;margin-top:18px">Đặt lịch Demo / Tư vấn</a>`:`<button class="button" data-dialog="demo" style="width:100%;margin-top:18px">Đặt lịch Demo / Tư vấn</button>`}
     </div>`};
 };
