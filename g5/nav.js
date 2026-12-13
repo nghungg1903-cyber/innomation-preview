@@ -38,7 +38,7 @@ window.navInit=function(R){
   const mega=document.getElementById('mm-sp');
   if(!mega||mega.dataset.ok)return;mega.dataset.ok=1;
   {
-    mega.innerHTML=`<div class="mega-in"><div class="mg-cols">${G.map((g,gi)=>`<div class="mg-col">${g[4]?`<a class="mg-t mg-tl sx" href="${u(g[4])}">${suiteMark(gi)}<span class="sn">${SUITES[gi].n}<small>${g[0]}</small></span></a>`:`<div class="mg-t" style="color:${g[1]}">${g[0]}</div>`}<p class="mg-s">${g[2]}</p>${g[3].map(a=>`<a class="mg-it" href="${u(AU[a[0]]||g[4]||'#ecosystem')}">${ic(a[0])}<span><b>${a[1]}</b><small>${a[2]}</small></span></a>`).join('')}</div>`).join('')}</div>
+    mega.innerHTML=`<div class="mega-in"><div class="mg-cols">${G.map((g,gi)=>`<div class="mg-col">${g[4]?`<a class="mg-t mg-tl sx" href="${u(g[4])}">${suiteMark(gi)}<span class="sn">${SUITES[gi].n}<small>${g[0]}</small></span></a>`:`<div class="mg-t" style="color:${g[1]}">${g[0]}</div>`}${g[3].map(a=>`<a class="mg-it" href="${u(AU[a[0]]||g[4]||'#ecosystem')}">${ic(a[0])}<span><b>${a[1]}</b><small>${a[2]}</small></span></a>`).join('')}</div>`).join('')}</div>
     <div class="mg-cards"><a class="mg-card hl" href="${u('#platform')}"><i class="mc-ic">${SVG('<path d="M14.7 6.3a4 4 0 0 0 5 5L12 19l-4 1 1-4 7.7-7.7z"/><path d="M4 4l5 5"/>')}</i><span><b>Tùy biến ứng dụng theo nhu cầu</b><small>Thiết kế thêm ứng dụng, biểu mẫu và quy trình riêng cho doanh nghiệp</small></span><em>Tìm hiểu →</em></a>
     <a class="mg-card" href="${u('#ecosystem')}"><i class="mc-ic">${SVG('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')}</i><span><b>Tất cả ứng dụng AgentFlow</b><small>17 ứng dụng, chung một lõi dữ liệu</small></span><em>Xem →</em></a></div></div>`;
   }
@@ -72,7 +72,7 @@ window.navInit=function(R){
     const lk=([h,t])=>`<a href="${u(h)}" data-close-link>${t}</a>`;
     return `<div class="mnav">
       <div class="mn-h">Sản phẩm · 5 hệ vận hành</div>
-      ${G.map((g,gi)=>`<div class="mn-g">${g[4]?`<a class="mn-gt sx" href="${u(g[4])}" data-close-link>${suiteMark(gi)}<span class="sn">${SUITES[gi].n}<small>${g[0]} · ${g[2]}</small></span></a>`:`<div class="mn-gt" style="color:${g[1]}">${g[0]}<small>${g[2]}</small></div>`}<div class="mn-apps">${g[3].map(a=>`<a href="${u(AU[a[0]]||g[4]||'#ecosystem')}" data-close-link>${ic(a[0])}${a[1]}</a>`).join('')}</div></div>`).join('')}
+      ${G.map((g,gi)=>`<div class="mn-g">${g[4]?`<a class="mn-gt sx" href="${u(g[4])}" data-close-link>${suiteMark(gi)}<span class="sn">${SUITES[gi].n}<small>${g[0]}</small></span></a>`:`<div class="mn-gt" style="color:${g[1]}">${g[0]}<small>${g[2]}</small></div>`}<div class="mn-apps">${g[3].map(a=>`<a href="${u(AU[a[0]]||g[4]||'#ecosystem')}" data-close-link>${ic(a[0])}${a[1]}</a>`).join('')}</div></div>`).join('')}
       <a class="mn-card" href="${u('#platform')}" data-close-link><b>Tùy biến ứng dụng theo nhu cầu</b> →</a>
       <div class="mn-h">Giải pháp</div><div class="mn-links">${SOL.map(lk).join('')}</div>
       <div class="mn-h">Tài nguyên</div><div class="mn-links">${RES.map(lk).join('')}</div>
