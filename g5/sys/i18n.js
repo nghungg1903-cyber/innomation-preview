@@ -38,7 +38,7 @@
     return null}
   var up=0,seg=0,L={},SL=null;function cap(x){return x.charAt(0).toUpperCase()+x.slice(1)}
   var done=new WeakMap();
-  function tx(n){var s=n.nodeValue;if(done.get(n)===s)return;var t=s.replace(/\s+/g,' ').trim(),v=look(t);
+  function tx(n){var s=n.nodeValue;if(done.get(n)===s)return;var t=s.replace(/\s+/g,' ').trim(),cx=n.parentElement&&n.parentElement.closest('[data-i18n-ctx]'),v=cx&&typeof D[t+'@'+cx.getAttribute('data-i18n-ctx')]==='string'?D[t+'@'+cx.getAttribute('data-i18n-ctx')]:look(t);
     if(v!=null){if(VN.test(v)){var v2=look(v);if(v2!=null)v=v2}v=v.replace(/(\d),(\d{1,2})(?![\d,])/g,'$1.$2');var a=s.match(/^\s*/)[0],b=s.match(/\s*$/)[0];n.nodeValue=a+v+b}done.set(n,n.nodeValue)}
   var AT=['placeholder','title','aria-label','alt'];
   function walk(root){if(root.nodeType===3){tx(root);return}if(root.nodeType!==1)return;
@@ -51,7 +51,7 @@
     d.classList.remove('i18n-wait');
     new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')tx(m.target);else if(m.type==='attributes'){var s=m.target.getAttribute(m.attributeName);if(s&&VN.test(s)){var v=look(s.trim());if(v!=null&&v!==s)m.target.setAttribute(m.attributeName,v)}}else m.addedNodes.forEach(walk)})}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT})}
   var x=new XMLHttpRequest();x.open('GET',base+'i18n/en.json');x.onload=function(){try{D=JSON.parse(x.responseText)}catch(e){D={}}SL=D.__slug||null;delete D.__slug;
-    Object.keys(D).forEach(function(k){L[k.toLowerCase()]=D[k];if(k.indexOf('{}')>-1)T.push({k:k,nd:!VN.test(k),re:new RegExp('^'+k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/#/g,'\\d+(?:[.,]\\d+)*').replace(/\{\}/g,'(.+?)')+'$'),v:D[k]})});T.sort(function(a,b){return b.k.length-a.k.length});
+    Object.keys(D).forEach(function(k){if(k.indexOf('@')>0&&!/\s/.test(k.slice(k.lastIndexOf('@'))))return;L[k.toLowerCase()]=D[k];if(k.indexOf('{}')>-1)T.push({k:k,nd:!VN.test(k),re:new RegExp('^'+k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/#/g,'\\d+(?:[.,]\\d+)*').replace(/\{\}/g,'(.+?)')+'$'),v:D[k]})});T.sort(function(a,b){return b.k.length-a.k.length});
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()};
   x.onerror=function(){d.classList.remove('i18n-wait')};x.send();
 })();
