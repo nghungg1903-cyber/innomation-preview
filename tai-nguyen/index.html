@@ -60,7 +60,7 @@ const I={blog:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/>',cs:'<pat
 const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LAB={news:'Tin tức',resources:'Kiến thức'};
 const url=p=>'../blog/'+encodeURIComponent(EN&&p.slugEn?p.slugEn:p.slug)+'/';
-const img=(p,w,h)=>p.img?`<img src="${p.img}?w=${w}&h=${h}&fit=crop&auto=format" alt="" loading="lazy">`:'';
+const img=(p,w,h)=>p.img?`<img src="${EN&&p.imgEn?p.imgEn:p.img}?w=${w}&h=${h}&fit=crop&auto=format" alt="" loading="lazy">`:'';
 const date=p=>p.publishedAt?new Date(p.publishedAt).toLocaleDateString(EN?'en-GB':'vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
 const T=p=>esc(EN?(p.titleEn||p.titleVi):(p.titleVi||p.titleEn)),X=p=>esc(EN?(p.excerptEn||p.excerptVi):(p.excerptVi||p.excerptEn));
 const art=(p,w,h)=>`<a class="art" href="${url(p)}"><div class="im">${img(p,w,h)}</div><div><span class="badge${p.category==='news'?' news':''}">${LAB[p.category]||'Insight'}</span><h3>${T(p)}</h3><p>${X(p)}</p>${date(p)?`<div class="meta">${date(p)}</div>`:''}</div></a>`;
