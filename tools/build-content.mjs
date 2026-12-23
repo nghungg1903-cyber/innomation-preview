@@ -2,6 +2,7 @@
 /* Sinh nội dung từ Sanity cho web tĩnh innomation.vn (đọc công khai, không cần token):
    - blog/<slug>/index.html      chi tiết bài Insight (slug VI và slug EN)
    - tuyen-dung/<slug>/index.html chi tiết tin tuyển dụng, kèm form ứng tuyển
+   - blog/tac-gia/<slug>/ và blog/author/<slug>/  trang tác giả (hồ sơ ở tools/authors.json)
    - g5/insight.json, g5/blogs.json, g5/jobs.json  dữ liệu cho trang Blog, trang chủ, trang Tuyển dụng
    - sitemap.xml, llms.txt
    Cách chạy: node tools/build-content.mjs [thư mục web]   (mặc định: thư mục cha của tools/)
@@ -102,8 +103,7 @@ const hasText = blocks => (blocks || []).some(b => (b.children || []).some(c => 
 
 /* Khung trang dùng chung (trang con 2 cấp: ../../) */
 const BOLT = '<svg class="bolt-o" viewBox="0 0 100 200" aria-hidden="true"><path d="M62 4 L14 112 H50 L34 196 L90 78 H54 L78 4 Z"/></svg>';
-function head({lang, title, desc, url, alt, image, type = 'website', jsonld, force}) {
-  const R = '../../';
+function head({lang, title, desc, url, alt, image, type = 'website', jsonld, force, R = '../../'}) {
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
@@ -133,6 +133,64 @@ const ICON = {
   link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>',
 };
 
+/* ---------- Tác giả ----------
+   Hồ sơ nằm trong tools/authors.json (khóa = slug của tên tác giả trên Sanity).
+   Mục để trống thì không hiện. education / certificates cùng dạng; skills: {"vi": [], "en": []}. "… Team" không có trang riêng.
+   education, certificates: [{"name": "", "issuer": "", "year": "", "url": ""}]
+   photo: đường dẫn trong web, ví dụ "img/tac-gia/hung-nguyen.jpg" */
+const AUTHORS = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'authors.json'), 'utf8'));
+const isPerson = n => !!n && !/\bteam$/i.test(n.trim());
+const initials = n => n.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+const authorPath = (name, lang) => `blog/${lang === 'en' ? 'author' : 'tac-gia'}/${slugify(name)}/`;
+
+function authorPage(name, lang, posts) {
+  const a = AUTHORS[slugify(name)] || {}, en = lang === 'en', R = '../../../';
+  const t = (vi, e) => en ? e : vi;
+  const L = k => (en ? a[k + 'En'] : a[k + 'Vi']) || a[k + 'Vi'] || a[k + 'En'] || '';
+  const who = a.name || name, slug = slugify(name);
+  const url = `${ORIGIN}/${authorPath(name, lang)}`;
+  const vi = `${ORIGIN}/${authorPath(name, 'vi')}`, enUrl = `${ORIGIN}/${authorPath(name, 'en')}`;
+  const role = L('role'), bio = L('bio');
+  const photo = a.photo ? (/^https?:/.test(a.photo) ? a.photo : R + a.photo) : '';
+  const certs = (a.certificates || []).filter(c => c.name), edu = (a.education || []).filter(c => c.name);
+  const skills = a.skills?.[lang]?.length ? a.skills[lang] : a.skills?.vi || [];
+  const creds = list => `<ul>${list.map(c => `<li>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener"><b>${esc(c.name)}</b></a>` : `<b>${esc(c.name)}</b>`}<span>${esc([c.issuer, c.year].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul>`;
+  const tags = list => `<div class="au-tags">${list.map(x => `<span>${esc(x)}</span>`).join('')}</div>`;
+  const side = [[t('Chuyên môn', 'Expertise'), (a.topics || []).length ? tags(a.topics) : ''], [t('Học vấn', 'Education'), edu.length ? creds(edu) : ''], [t('Chứng chỉ', 'Certifications'), certs.length ? creds(certs) : ''], [t('Kỹ năng', 'Skills'), skills.length ? tags(skills) : '']].filter(x => x[1]);
+  const desc = clip(bio || t(`Các bài viết của ${who} trên blog Innomation.`, `Articles by ${who} on the Innomation blog.`), 160);
+  const jsonld = {'@context': 'https://schema.org', '@type': 'ProfilePage', url, inLanguage: lang, mainEntity: {'@type': 'Person', name: who, jobTitle: role || undefined, description: bio || undefined, image: a.photo ? (/^https?:/.test(a.photo) ? a.photo : `${ORIGIN}/${a.photo}`) : undefined, sameAs: a.linkedin ? [a.linkedin] : undefined, worksFor: {'@type': 'Organization', name: 'Innomation Technology Corporation', url: ORIGIN}, hasCredential: certs.length + edu.length ? [...edu, ...certs].map(c => ({'@type': 'EducationalOccupationalCredential', name: c.name, recognizedBy: c.issuer ? {'@type': 'Organization', name: c.issuer} : undefined})) : undefined}};
+  const card = (p, i) => {
+    const s = en && p.slugEn && validSlug(p.slugEn) ? p.slugEn : p.slugVi;
+    const im = img(en ? p.coverEn : p.coverVi, 720);
+    const h = (en ? p.titleEn : p.titleVi) || p.titleVi || p.titleEn, x = (en ? p.excerptEn : p.excerptVi) || p.excerptVi || '';
+    return `<a class="art" href="${R}blog/${s}/"${i >= 9 ? ' hidden' : ''}><div class="im">${im ? `<img src="${im}&h=405&fit=crop" alt="" loading="lazy">` : ''}</div><div><span class="badge${p.category === 'news' ? ' news' : ''}">${p.category === 'news' ? t('Tin tức', 'News') : p.category === 'story' ? t('Câu chuyện khách hàng', 'Customer story') : t('Kiến thức', 'Resources')}</span><h3 data-noi18n>${esc(h)}</h3><p data-noi18n>${esc(x)}</p>${p.readingTime ? `<div class="meta" data-noi18n>${Number(p.readingTime)} ${t('phút đọc', 'min read')}</div>` : ''}</div></a>`;
+  };
+  return head({lang, R, title: `${who}${role ? ' – ' + role : ''} | Innomation`, desc, url, alt: [['vi', vi], ['en', enUrl], ['x-default', vi]], jsonld, type: 'profile', force: {lang, alt: {vi: `../../tac-gia/${slug}/`, en: `../../author/${slug}/`}}}) + `
+<main id="root">
+<section class="lgh au-hero">${BOLT}<div class="wrap" data-noi18n>
+<div class="crumbs"><a href="${R}">${t('Trang chủ', 'Home')}</a><span>/</span><a href="${R}blog/">Blog</a><span>/</span><b>${t('Tác giả', 'Author')}</b></div>
+<div class="au-head">
+${photo ? `<img class="au-ph" src="${esc(photo)}" alt="${esc(who)}">` : `<span class="au-ph" aria-hidden="true">${esc(initials(who))}</span>`}
+<div><h1>${esc(who)}</h1>
+<p class="au-role">${role ? esc(role) + ' · ' : ''}Innomation</p>
+${bio ? `<p class="au-bio">${esc(bio)}</p>` : ''}</div>
+${a.linkedin ? `<a class="au-in" href="${esc(a.linkedin)}" target="_blank" rel="noopener me">${ICON.in}LinkedIn</a>` : ''}
+</div></div></section>
+<div class="wrap au-cols" data-noi18n>
+<aside>${side.map(([h, body]) => `<section><h2>${h}</h2>${body}</section>`).join('')}</aside>
+<section><h2 class="au-h">${t('Bài viết của', 'Articles by')} ${esc(who)}</h2><div class="rel">${posts.map(card).join('')}</div>${posts.length > 9 ? `<button type="button" class="au-load">${t('Xem thêm bài viết', 'Load more articles')}</button>` : ''}</section>
+</div>
+${CTA.replaceAll('../../', R)}
+</main>
+<script>
+const more=document.querySelector('.au-load');more&&more.addEventListener('click',()=>{[...document.querySelectorAll('.rel .art[hidden]')].slice(0,9).forEach(c=>c.hidden=false);if(!document.querySelector('.rel .art[hidden]'))more.remove()});
+shell({active:'Tài nguyên',root:'${R}'});
+${LANG_SWITCH}
+</script>
+</body></html>
+`;
+}
+
 /* ---------- Bài viết ---------- */
 function articlePage(p, lang, all) {
   const distinct = p.slugEn && p.slugEn !== p.slugVi && validSlug(p.slugEn);
@@ -151,7 +209,7 @@ function articlePage(p, lang, all) {
   const desc = clip((lang === 'en' ? p.seoDescriptionEn : p.seoDescriptionVi) || X(L0), 160);
   const alt = distinct ? [['vi', `${ORIGIN}/blog/${p.slugVi}/`], ['en', `${ORIGIN}/blog/${p.slugEn}/`], ['x-default', `${ORIGIN}/blog/${p.slugVi}/`]] : null;
   const force = distinct ? {lang, alt: {vi: `../${p.slugVi}/`, en: `../${p.slugEn}/`}} : null;
-  const jsonld = {'@context': 'https://schema.org', '@type': 'BlogPosting', headline: T(L0), description: desc, image: cover(L0) || undefined, datePublished: p.publishedAt || undefined, dateModified: p._updatedAt || undefined, inLanguage: lang, author: {'@type': 'Organization', name: p.author || 'Innomation'}, publisher: {'@type': 'Organization', name: 'Innomation Technology Corporation', url: ORIGIN}, mainEntityOfPage: url};
+  const jsonld = {'@context': 'https://schema.org', '@type': 'BlogPosting', headline: T(L0), description: desc, image: cover(L0) || undefined, datePublished: p.publishedAt || undefined, dateModified: p._updatedAt || undefined, inLanguage: lang, author: isPerson(p.author) ? {'@type': 'Person', name: p.author, url: `${ORIGIN}/${authorPath(p.author, lang)}`} : {'@type': 'Organization', name: p.author || 'Innomation'}, publisher: {'@type': 'Organization', name: 'Innomation Technology Corporation', url: ORIGIN}, mainEntityOfPage: url};
   const tocHtml = l => tocs[l].map(([id, t], i) => `<a href="#${id}"><i>${String(i + 1).padStart(2, '0')}</i><span>${esc(t)}</span></a>`).join('');
   const rel = all.filter(x => x._id !== p._id && x.category === p.category).concat(all.filter(x => x._id !== p._id && x.category !== p.category)).slice(0, 3);
   const relCard = x => {
@@ -167,7 +225,7 @@ function articlePage(p, lang, all) {
 <span class="badge${p.category === 'news' ? ' news' : ''}">${CAT[p.category] || 'Insight'}</span>
 <h1 data-noi18n>${langs.map(l => wrapL(l, esc(T(l)), 'span')).join('')}</h1>
 ${X(L0) ? `<p class="lede" data-noi18n>${langs.map(l => wrapL(l, esc(X(l)), 'span')).join('')}</p>` : ''}
-<div class="meta">${p.publishedAt ? `<div>Ngày đăng<b>${vnDate(p.publishedAt)}</b></div>` : ''}${p.readingTime ? `<div>Thời gian đọc<b>${Number(p.readingTime)} phút</b></div>` : ''}<div>Tác giả<b data-noi18n>${esc(p.author || 'Innomation Team')}</b></div></div>
+<div class="meta">${p.publishedAt ? `<div>Ngày đăng<b>${vnDate(p.publishedAt)}</b></div>` : ''}${p.readingTime ? `<div>Thời gian đọc<b>${Number(p.readingTime)} phút</b></div>` : ''}<div>Tác giả<b data-noi18n>${isPerson(p.author) ? langs.map(l => wrapL(l, `<a class="au-by" href="../../${authorPath(p.author, l)}">${esc(p.author)}</a>`, 'span')).join('') : esc(p.author || 'Innomation Team')}</b></div></div>
 </div></section>
 <div class="wrap lgb">
 <aside class="toc">${langs.map(l => wrapL(l, tocs[l].length ? `<div class="box"><span class="mono">Nội dung bài viết</span><nav data-noi18n>${tocHtml(l)}</nav></div><details><summary>Nội dung bài viết</summary><nav data-noi18n>${tocHtml(l)}</nav></details>` : '')).join('')}<a class="back" href="../">Tất cả bài viết <span>→</span></a></aside>
@@ -271,7 +329,7 @@ function staticPages() {
   walk('');
   return ['', ...out.sort()];
 }
-function sitemap(posts, jobs) {
+function sitemap(posts, jobs, authors) {
   const u = (loc, lastmod, pr, alts) => `<url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${alts ? alts.map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${h}"/>`).join('') : ''}<priority>${pr}</priority></url>`;
   const rows = staticPages().map(p => u(`${ORIGIN}/${p}`, '', p === '' ? '1.0' : p.split('/').length > 2 ? '0.6' : '0.8'));
   for (const p of posts) {
@@ -279,6 +337,10 @@ function sitemap(posts, jobs) {
     const alts = en ? [['vi', vi], ['en', en], ['x-default', vi]] : null, d = iso(p._updatedAt || p.publishedAt);
     rows.push(u(vi, d, '0.6', alts));
     if (en) rows.push(u(en, d, '0.6', alts));
+  }
+  for (const n of authors) {
+    const vi = `${ORIGIN}/${authorPath(n, 'vi')}`, en = `${ORIGIN}/${authorPath(n, 'en')}`, alts = [['vi', vi], ['en', en], ['x-default', vi]];
+    rows.push(u(vi, '', '0.5', alts), u(en, '', '0.5', alts));
   }
   for (const j of jobs) rows.push(u(`${ORIGIN}/tuyen-dung/${j.slug}/`, iso(j.publishedAt), '0.5'));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows.join('\n')}\n</urlset>\n`;
@@ -334,19 +396,25 @@ for (const p of posts) {
     put(`blog/${p.slugEn}/index.html`, articlePage(p, 'en', posts));
   }
 }
+const authors = [...new Map(posts.filter(p => isPerson(p.author)).map(p => [slugify(p.author), p.author])).values()];
+for (const n of authors) for (const l of ['vi', 'en']) {
+  const rel = authorPath(n, l).slice(0, -1);
+  pages.push(rel);
+  put(`${rel}/index.html`, authorPage(n, l, posts.filter(p => isPerson(p.author) && slugify(p.author) === slugify(n))));
+}
 for (const j of jobs) { pages.push(`tuyen-dung/${j.slug}`); put(`tuyen-dung/${j.slug}/index.html`, jobPage(j)); }
 
 const list = posts.map(p => ({category: p.category, titleVi: p.titleVi, titleEn: p.titleEn, excerptVi: p.excerptVi, excerptEn: p.excerptEn, img: img(p.coverVi), imgEn: img(p.coverEn), publishedAt: p.publishedAt, slug: p.slugVi, slugEn: p.slugEn && p.slugEn !== p.slugVi && validSlug(p.slugEn) ? p.slugEn : null}));
 put('g5/insight.json', JSON.stringify(list, null, 1) + '\n');
 put('g5/blogs.json', JSON.stringify(list.slice(0, 3), null, 1) + '\n');
 put('g5/jobs.json', JSON.stringify(jobs.map(j => ({slug: j.slug, titleVi: j.titleVi, titleEn: j.titleEn, dept: DEPT[j.department] || j.department || '', type: TYPE[j.employmentType] || j.employmentType || 'Toàn thời gian', location: j.location || 'TP. Hồ Chí Minh', summaryVi: clip(j.summaryVi, 170), summaryEn: clip(j.summaryEn || j.summaryVi, 170)})), null, 1) + '\n');
-put('sitemap.xml', sitemap(posts, jobs));
+put('sitemap.xml', sitemap(posts, jobs, authors));
 put('llms.txt', llms(posts, jobs));
 
 /* Gỡ trang của bài / tin không còn trên Sanity */
 const MAN = path.join(SITE, '.content-manifest.json');
 const old = fs.existsSync(MAN) ? JSON.parse(fs.readFileSync(MAN, 'utf8')) : [];
 let removed = 0;
-for (const d of old) if (!pages.includes(d) && /^(blog|tuyen-dung)\/[a-z0-9-]+$/i.test(d)) { fs.rmSync(path.join(SITE, d), {recursive: true, force: true}); removed++; }
+for (const d of old) if (!pages.includes(d) && /^(blog|tuyen-dung|blog\/tac-gia|blog\/author)\/[a-z0-9-]+$/i.test(d)) { fs.rmSync(path.join(SITE, d), {recursive: true, force: true}); removed++; }
 put('.content-manifest.json', JSON.stringify(pages.sort(), null, 1) + '\n');
 console.log(`${new Date().toISOString()} build-content: ${posts.length} bài, ${jobs.length} tin tuyển dụng, ${wrote} file cập nhật, ${removed} trang gỡ`);

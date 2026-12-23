@@ -79,3 +79,32 @@ html[lang=en] [data-l=vi],html[lang=vi] [data-l=en]{display:none!important}
  .lgh{padding:120px 0 44px}.lgh .bolt-o{width:150px;right:-40px;top:90px;opacity:.3}.lgh .meta{gap:12px 24px}
  .post h2{font-size:22px}.post p,.post li{font-size:16px}.rel{grid-template-columns:1fr}.apply{padding:20px}
 }
+
+/* Trang tác giả */
+.lgh.au-hero{padding-bottom:56px}
+.au-head{position:relative;z-index:1;display:flex;gap:32px;align-items:center;margin-top:34px}
+.au-ph{width:112px;height:112px;flex:none;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-size:34px;font-weight:700;color:#fff;background:#001AAD;box-shadow:0 0 0 4px rgba(255,255,255,.14)}
+.au-head h1{color:#fff;font-size:40px;letter-spacing:-.02em;line-height:1.15;margin:0}
+.au-role{margin-top:4px;color:rgba(255,255,255,.75)}
+.au-bio{margin-top:10px;color:#fff;font-size:16px}
+.au-in{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:#0b1776;color:#fff;font-weight:600;font-size:14px}
+.au-in svg{width:15px;height:15px}
+.au-cols{display:grid;grid-template-columns:clamp(230px,28%,300px) minmax(0,1fr);gap:40px;align-items:start;padding-top:48px}
+.au-cols aside section{padding:22px 0;border-top:1px solid rgba(127,139,170,.25)}
+.au-cols aside section:first-child{border-top:2px solid var(--brand)}
+.au-cols aside h2{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.au-cols aside ul{list-style:none;margin:0;padding:0}
+.au-cols aside li{margin-top:14px;padding-left:14px;border-left:2px solid rgba(127,139,170,.25);font-size:14.5px;line-height:1.45}
+.au-cols aside li b{font-weight:600}
+.au-cols aside li span{display:block;font-size:13px;color:var(--muted)}
+.au-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.au-tags span{padding:5px 11px;border:1px solid rgba(127,139,170,.3);border-radius:6px;font-size:13px}
+.au-h{font-size:22px;margin:0}
+.au-cols .rel{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+.au-load{display:block;margin:32px auto 0;padding:11px 22px;border-radius:99px;border:1px solid var(--brand);background:none;color:var(--brand);font:600 14px Inter,sans-serif;cursor:pointer}
+.rel .art[hidden]{display:none}
+.au-by{color:inherit;text-decoration:underline;text-underline-offset:3px}
+[data-theme=dark] .au-cols aside h2,[data-theme=dark] .au-load{color:#8FA6FF}
+[data-theme=dark] .au-cols aside section:first-child{border-top-color:#6E8BFF}
+@media(max-width:760px){.au-cols{grid-template-columns:1fr;gap:36px;padding-top:28px}}
+@media(max-width:700px){.au-head{flex-direction:column;align-items:flex-start;gap:18px}.au-in{margin-left:0}.au-head h1{font-size:30px}.au-cols .rel{grid-template-columns:1fr}}

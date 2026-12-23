@@ -1,0 +1,70 @@
+{
+  "hung-nguyen": {
+    "name": "Hung Nguyen",
+    "photo": "",
+    "roleVi": "Chuyên viên Marketing Sản phẩm",
+    "roleEn": "Product Marketing Specialist",
+    "bioVi": "Simplifying tech. Empowering decisions.",
+    "bioEn": "Simplifying tech. Empowering decisions.",
+    "topics": [
+      "Digital Transformation",
+      "AI",
+      "Customized Solutions"
+    ],
+    "linkedin": "https://www.linkedin.com/in/nghungg/",
+    "certificates": [
+      {
+        "name": "Business Intelligence & Data Analytics",
+        "issuer": "Mastering Data Analytics",
+        "year": "2024"
+      },
+      {
+        "name": "Inbound & Outbound Marketing",
+        "issuer": "HubSpot Academy",
+        "year": "2024"
+      },
+      {
+        "name": "Project Management in Consulting",
+        "issuer": "Udemy",
+        "year": "2026"
+      },
+      {
+        "name": "Professional Service in Consulting",
+        "issuer": "Udemy",
+        "year": "2026"
+      }
+    ],
+    "education": [
+      {
+        "name": "Master of Business Administration",
+        "issuer": "Western Sydney University",
+        "year": "2025–2027"
+      },
+      {
+        "name": "Bachelor of Marketing",
+        "issuer": "University of Greenwich",
+        "year": "2021–2024"
+      }
+    ],
+    "skills": {
+      "vi": [
+        "Power BI",
+        "Tableau",
+        "Google Analytics",
+        "CRM",
+        "Go-to-Market",
+        "Tiếng Việt",
+        "Tiếng Anh"
+      ],
+      "en": [
+        "Power BI",
+        "Tableau",
+        "Google Analytics",
+        "CRM",
+        "Go-to-Market",
+        "Vietnamese",
+        "English"
+      ]
+    }
+  }
+}
