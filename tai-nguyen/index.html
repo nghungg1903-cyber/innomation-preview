@@ -13,14 +13,11 @@
 .sg{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
 .sg a{font-size:13px;font-weight:600;color:var(--muted);background:var(--white,#fff);border:1px solid var(--line);border-radius:999px;padding:6px 13px;transition:color .2s,border-color .2s}
 .sg a:hover{color:var(--brand);border-color:#c9d4ff}
-.feat{display:grid;grid-template-columns:1.45fr 1fr;gap:36px;margin-top:22px}
-.feat .big h3{font-size:30px;line-height:1.18;letter-spacing:-.03em}
-.feat .big p{font-size:15.5px;-webkit-line-clamp:3}
-.feat .side{display:grid;gap:24px;align-content:start}
-.feat .side .art{flex-direction:row;gap:18px;align-items:flex-start}
-.feat .side .art .im{width:190px;flex:none}
-.feat .side .art h3{font-size:16px;margin-top:8px}
-.feat .side .art p{display:none}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:22px}
+.feat .art{flex-direction:row;gap:20px;align-items:center;padding:16px;border:1px solid rgba(127,139,170,.25);border-radius:18px}
+.feat .art .im{width:42%;max-width:240px;flex:none}
+.feat .art h3{font-size:18px;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.feat .art p{display:none}
 .cat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
 .cat a{border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;gap:16px;align-items:flex-start;background:var(--white,#fff);transition:border-color .2s,box-shadow .2s,transform .2s}
 .cat a:hover{border-color:#c9d4ff;box-shadow:var(--sh-card);transform:translateY(-2px)}
@@ -46,7 +43,7 @@
  .feat{grid-template-columns:1fr}.cat{grid-template-columns:1fr 1fr}.docs{grid-template-columns:1fr}.doc{grid-template-columns:120px 1fr}.gl{grid-template-columns:1fr 1fr}
 }
 @media(max-width:720px){
- .feat .big h3{font-size:23px}.feat .side .art .im{width:120px}
+ .feat .art{gap:14px;padding:12px}.feat .art .im{width:112px}.feat .art h3{font-size:15px}
  .cat,.gl{grid-template-columns:1fr}
  .doc{grid-template-columns:112px 1fr;gap:16px}.cover{padding:12px}.cover b{font-size:12.5px}.cover img{height:11px}
 }
@@ -93,7 +90,7 @@ const hero=`<section class="pg-hero c">${BOLTO}<div class="wrap"><div class="cru
  <p class="lede">Bài viết, tài liệu và thuật ngữ về AI, tự động hóa quy trình và vận hành doanh nghiệp.</p>
  <form class="srch" action="../blog/" role="search">${SV(I.search)}<input type="search" name="q" placeholder="Tìm bài viết, thuật ngữ…" aria-label="Tìm bài viết, thuật ngữ…"><button class="btn" type="submit">Tìm</button></form>
  <div class="sg">${SUG.map(s=>`<a href="../blog/?q=${encodeURIComponent(s)}">${s}</a>`).join('')}</div></div></section>`;
-const feat=`<section class="sec" style="padding-top:56px;padding-bottom:0"><div class="wrap"><div class="sh"><div><div class="eyebrow">Nổi bật</div><h2>Bài viết <em>nên đọc</em></h2></div><a class="link" href="../blog/">Xem tất cả bài viết →</a></div><div class="feat" id="feat"><div class="sk"></div><div class="side"></div></div></div></section>`;
+const feat=`<section class="sec" style="padding-top:56px;padding-bottom:0"><div class="wrap"><div class="sh"><div><div class="eyebrow">Nổi bật</div><h2>Bài viết <em>nên đọc</em></h2></div><a class="link" href="../blog/">Xem tất cả bài viết →</a></div><div class="feat" id="feat"><div class="sk"></div><div class="sk"></div></div></div></section>`;
 const cat=`<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="eyebrow">Thư viện</div><h2>Khám phá <em>theo loại</em></h2><div class="cat">${CAT.map(c=>`<a href="${c[3]}"${/^https/.test(c[3])?' target="_blank" rel="noopener"':''}><span class="ic">${SV(I[c[0]])}</span><span><b>${c[1]}</b><small>${c[2]}</small><em>${c[4]} →</em></span></a>`).join('')}</div></div></section>`;
 const mail=d=>'mailto:sales@innomation.vn?subject='+encodeURIComponent('Yêu cầu tài liệu: '+d[0]+' – '+d[1]);
 const docs=`<section class="sec" id="tai-lieu" style="padding-bottom:0;scroll-margin-top:80px"><div class="wrap"><div class="sh"><div><div class="eyebrow">Downloads</div><h2>Tài liệu <em>tải về</em></h2></div><span class="mono">Gửi qua email theo yêu cầu</span></div><div class="docs">${DOCS.map(d=>`<div class="doc"><div class="cover" style="background:${d[3]}" aria-hidden="true">${BOLTF}<img src="../img/logo-white.png" alt=""><span class="mono">${d[0]}</span><b>${d[1]}</b></div><div><span class="badge pdf">PDF · ${d[0]}</span><h3>${d[1]}</h3><p>${d[2]}</p><a class="btn ghost" href="${mail(d)}">Nhận tài liệu →</a></div></div>`).join('')}</div></div></section>`;
@@ -105,7 +102,7 @@ document.getElementById('root').innerHTML=hero+feat+cat+docs+gl+nl+cta;
 fetch('../g5/insight.json').then(r=>r.json()).then(L=>{
  document.querySelectorAll('a[data-gs]').forEach(a=>{const p=L.find(x=>x.slug===a.dataset.gs||x.slugEn===a.dataset.gs);if(p)a.href=url(p)});
  const f=document.getElementById('feat');
- f.innerHTML=`<div class="big">${art(L[0],1200,675)}</div><div class="side">${L.slice(1,4).map(p=>art(p,480,270)).join('')}</div>`;
+ f.innerHTML=L.slice(0,4).map(p=>art(p,480,270)).join('');
 }).catch(()=>{document.getElementById('feat').closest('section').hidden=true});
 
 /* Bản tin: gửi email đăng ký qua FormSubmit */
